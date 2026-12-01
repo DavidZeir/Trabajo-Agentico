@@ -4,13 +4,22 @@ El Director elige el destino de la idea después de conversar con la IA. Las ide
 
 ## Guardar una idea por decidir
 
-Guarda la idea en `Ideas por Decidir.md` con la duda que el Director quiera retomar, si la mencionó. Si ya figura allí, actualiza esa misma entrada con los cambios que indique. Guardar una idea nueva en este archivo no cambia nada más en las bases: no genera una decisión, ni una referencia en el documento dueño, ni una entrada en el Glosario.
+Describe la propuesta en `Ideas por Decidir.md` con el contexto que el Director necesitará para retomarla. Si mencionó una duda, anótala. Incluye las opciones que siguen abiertas y los datos o argumentos que ayuden a elegir, cuando los haya.
+
+Si la idea ya figura allí, actualiza esa misma entrada con los cambios que indique el Director. Guardar una idea nueva en este archivo no cambia nada más en las bases: no genera una decisión, ni una referencia en el documento dueño, ni una entrada en el Glosario.
 
 ## Aprobar una idea
 
-Cuando el Director aprueba una idea, guárdala en `Ideas Aprobadas.md`. Escribe lo aprobado como su especificación, en presente («se guarda», no «se guardará») y como quedaría en el documento dueño, para facilitar el traslado. Anota también por qué puede esperar y en qué documento dueño y sección va a quedar. Incluye solo las preguntas que quedaron abiertas en la conversación. Lo aprobado forma parte del diseño y el proyecto puede funcionar mientras espera su realización.
+Cuando el Director aprueba una idea, guárdala en `Ideas Aprobadas.md`. Escribe la especificación en presente, como si la idea ya estuviera realizada. Antes de guardarla, reléela como la leerá quien consulte el documento dueño sin conocer la conversación. Aplica el mismo criterio cuando la escribas directamente en ese documento.
 
-Registra la aprobación en `Decisiones.md`, con la forma que dice ese archivo. En el documento dueño deja una sola referencia, como "Ver la idea aprobada «Nombre corto» en `Ideas Aprobadas.md`".
+- Describe cómo queda lo aprobado. Quita las comparaciones con la versión anterior y con alternativas que el Director nunca eligió.
+- Conserva las medidas, fórmulas y condiciones que definen el resultado. Omite las mediciones, los cálculos y las pruebas que solo sirvieron para elegirlo.
+- Omite lo que ya dicen las bases, los recordatorios de lo que sigue igual y las observaciones que no cambian el resultado.
+- Si el Director dio una razón para elegir esa solución, recógela en una frase.
+
+En la entrada de `Ideas Aprobadas.md`, anota también por qué puede esperar y en qué documento dueño y sección va a quedar. Incluye solo las preguntas que quedaron abiertas en la conversación. Lo aprobado forma parte del diseño y el proyecto puede funcionar mientras espera su realización.
+
+Registra en `Decisiones.md` lo que la idea decide, como dice `Gestión de Decisiones.md`. En el documento dueño deja una sola referencia, como "Ver la idea aprobada «Nombre corto» en `Ideas Aprobadas.md`".
 
 Si lo aprobado ya está hecho, como lo que encuentra `/revisar-codigo-vs-bases` en el software, o si escribirlo en las bases es todo lo que pide la idea, escríbelo de una vez en su documento dueño, sin pasar por `Ideas Aprobadas.md`.
 
@@ -37,7 +46,7 @@ Cuando a una idea aprobada ya le toca y conviene hacerla como paso, por su tama�
 
 ### Realizarla
 
-Cuando el Director pide realizarla, como con `/realizar-cambio` o `/realizar-ajuste` en el software, la idea permanece en `Ideas Aprobadas.md` mientras se realiza. Si la idea tiene preguntas abiertas, o si al realizarla hace falta cambiar lo aprobado, detente y pídele al Director que lo resuelva antes con `/incluir-idea`. Cuando la idea ya está realizada, haz el traslado y presenta las bases junto con el resultado del trabajo al Director.
+Cuando el Director pide realizarla, como con `/realizar-cambio` o `/realizar-ajuste` en el software, la idea permanece en `Ideas Aprobadas.md` mientras se realiza. Si la idea tiene preguntas abiertas, choca con las bases actuales o al realizarla hace falta cambiar lo aprobado, detente sin tocar el resultado del trabajo y resuélvelo con el Director siguiendo `/incluir-idea` en esa misma sesión. Solo sigue si él aprueba realizarla ahora y todavía cabe en esa vía. Cuando la idea ya está realizada, haz el traslado, comprueba las citas como dice «Comprobar las citas», en `<Trabajo Agéntico>/Habilidades/Gestión de Bases.md`, y presenta las bases junto con el resultado del trabajo al Director.
 
 ### Reconsiderarla
 
@@ -45,7 +54,7 @@ Si el Director vuelve a poner en duda la aprobación de la idea, mueve la idea d
 
 ## Descartar una idea
 
-Cuando el Director descarta una idea después de discutirla a fondo, registra la decisión y su porqué en una o dos líneas en `Decisiones.md`, aunque la idea nunca se haya aprobado. En `Ideas Descartadas.md` no van ideas menores ni lo que se rechazó sin mayor discusión. En cada entrada que corresponda, anota el motivo y cita el número de la decisión. Si el Director aprueba otra idea en su lugar, sigue el apartado «Aprobar una idea». Las alternativas que solo propuso la IA o que se mencionaron de pasada quedan fuera de ambos archivos.
+Cuando el Director descarta una idea después de discutirla a fondo, anota la entrada con el motivo completo en `Ideas Descartadas.md`, citando el número de la decisión, y registra la decisión de forma breve en `Decisiones.md`, como dice `Gestión de Decisiones.md`, enlazando a esa entrada sin repetir el argumento completo, aunque la idea nunca se haya aprobado. En ninguno de los dos archivos van ideas menores, lo que se rechazó sin mayor discusión ni las alternativas que solo propuso la IA o que se mencionaron de pasada. Si el Director aprueba otra idea en su lugar, sigue el apartado «Aprobar una idea».
 
 - Si estaba en `Ideas por Decidir.md`, retira su entrada al descartarla.
 - Si estaba aprobada, retira la entrada de `Ideas Aprobadas.md` y las referencias que apuntaban a ella. Actualiza la aprobación anterior como dice `Gestión de Decisiones.md`.

@@ -1,4 +1,4 @@
-# Cómo funciona esta carpeta
+# Habilidades
 
 Las habilidades propias existen una sola vez, aquí, con una carpeta por habilidad. Aquí se editan y aquí quedan en git.
 
@@ -13,23 +13,45 @@ Ahí, cada habilidad de esta carpeta tiene una carpeta con el mismo nombre que n
 
 Las habilidades de terceros no viven aquí: cada programa las instala en su propia carpeta.
 
+## Las habilidades
+
+Cada habilidad vive en su propia carpeta, con su `SKILL.md` (y un archivo por área, como `Software.md`, cuando trabaja por área). Cómo se conectan las del flujo está dibujado en `Procesos/Mapa de las Habilidades.html`:
+
+- `incluir-idea/`: Incluye una idea nueva en las bases del proyecto, o quita algo del plan, revisando repeticiones, choques y huecos de lógica.
+- `crear-paso/`: Convierte ideas aprobadas y tareas pendientes en pasos de `Pasos Pendientes.md`, con sus criterios de aceptación.
+- `realizar-paso/`: Realiza un paso pendiente por etapas, con pruebas de aceptación protegidas y revisores, hasta dejarlo listo para el Director.
+- `realizar-cambio/`: Realiza un cambio pequeño o corrige un error fuera de los pasos previstos, en una sola sesión, con plan corto y un revisor.
+- `realizar-ajuste/`: Hace un ajuste pequeño que se comprueba con solo mirarlo, sin plan ni revisor (se invoca directo o de manera implícita desde `AGENTS.md`).
+- `limpiar-pruebas/`: Ordena y limpia las pruebas del proyecto, y marca las de errores ya arreglados.
+- `iniciar-subproyecto/`: Crea la carpeta propia de un subproyecto en las bases (y en la raíz, si hace falta) y lo enlaza al índice de arriba.
+- `revisar-bases/`: Revisa en frío las bases del proyecto para detectar contradicciones, vacíos o decisiones técnicas débiles antes de construir.
+- `revisar-codigo-vs-bases/`: Compara el código actual contra las especificaciones vigentes de las bases y reporta diferencias y código muerto o de ideas ya descartadas.
+- `revisar-y-corregir/`: Revisa código con el Revisor Principal y corrige lo bloqueante vuelta tras vuelta, para trabajo hecho fuera de un paso o un cambio.
+- `explorar-marca/`: Explora opciones de marca en rondas con varios agentes hasta que el Director elige una y entra a las bases.
+- `explorar-diseno-web/`: Explora en rondas cómo aplicar la marca a la web del proyecto, empezando por la página principal.
+- `crear-logo/`: Borrador todavía sin hacer, para crear el logo del proyecto a partir de su marca.
+- `use-css/`: Reglas de la arquitectura USE para escribir o editar HTML y CSS.
+- `usar-computador/`: Instrucciones para el control del computador de Codex (solo se enlaza en Codex).
+
 ## Los archivos con instrucciones comunes
 
-Los demás archivos de esta carpeta, fuera de este `Leeme.md`, son instrucciones comunes que usan las habilidades: cada una los nombra en el paso donde los necesita. No son habilidades, así que no se enlazan.
+Los demás archivos de esta carpeta, fuera de este `Índice.md`, son instrucciones comunes que usan las habilidades: cada una los nombra en el paso donde los necesita. No son habilidades, así que no se enlazan.
 
-- `Revisores.md`: Las instrucciones que reciben los revisores en el flujo.
+- `Revisores.md`: El protocolo común que reciben los revisores en cualquier área: los roles generales y cómo reportar y clasificar cada hallazgo.
+- `Revisar Software.md`: Los criterios de revisión propios del software (qué buscar y el rol de `Revisor de Pruebas`). Complementa `Revisores.md` y se envía junto con él en cada revisión de software.
 - `Llamar a Revisores.md`: Cómo se llama a los revisores por la terminal, con el comando de cada programa, lo que va en el pedido y qué hacer si se quedan sin cupo. Su programa, su modelo y su razonamiento salen de las preferencias del Director.
 - `Verificador.md`: Cómo se crea el Verificador de un proyecto. Lo sigue el primer paso con código.
 - `Copias de Trabajo.md`: Cómo se crean los dos comandos de las copias de trabajo de un proyecto, `npm run alistar` y `npm run iniciar`. Lo siguen el primer paso con código y el cambio que le agrega los comandos a un proyecto que ya tiene código. Además, `realizar-paso` sigue su sección «Las copias de un proyecto con subproyectos» en cada paso de un proyecto con subproyectos, para que cada copia de trabajo traiga solo los que toca.
+- `Implementar Software.md`: Reglas comunes de programación que siguen los Implementadores de `realizar-paso` y la sesión de `realizar-cambio` (diseño, linter, pruebas enfocadas, inspección con capturas, `npm run iniciar`, registros y cierre de procesos).
 - `Gestión de Ideas.md`: Cómo se guardan y trasladan las ideas del proyecto. Lo consulta `incluir-idea` al registrar lo que decide el Director, `crear-paso` al trasladar la idea que convierte en paso, y `realizar-cambio` y `realizar-ajuste` al realizar directamente una idea aprobada.
 - `Gestión de Decisiones.md`: Cómo se numera una decisión, también en un subproyecto, cómo se corrige una que todavía no se subió y cómo se cambia una que ya se subió. Lo siguen `Gestión de Ideas.md` e `iniciar-subproyecto` al registrar una decisión, y cualquier sesión que cambie `Decisiones.md`.
 - `Gestión de Tareas.md`: Cómo se guarda una tarea en `Tareas Pendientes.md` y qué se hace al completarla, como pasarla a `Tareas Terminadas.md`. Lo sigue `incluir-idea` al guardar una tarea, y cualquier sesión que complete una.
 - `Gestión de Contactos.md`: Cómo se llena `Contactos.md`, el documento de las bases con las personas del proyecto y los contactos de afuera, qué datos entran y cómo sabe la IA el nombre de quien confirma algo. Lo siguen `Gestión de Pasos.md` y `Gestión de Tareas.md`, y cualquier sesión que guarde un contacto.
 - `Gestión de Pasos.md`: Cómo se resuelve lo que le falta definir a un paso, cómo se marcan sus criterios, incluidos los que confirma una persona, y cómo se cierra. Lo sigue `realizar-paso` al empezar y al cerrar un paso, y cualquier sesión que marque un criterio como terminado.
-- `Comprobar Bases.md`: Cómo comprueban `incluir-idea`, `crear-paso`, `iniciar-subproyecto`, `revisar-bases` y `revisar-codigo-vs-bases` que las bases de un proyecto estén bien citadas, con `Programas/Bases/Comprobar.mjs`, y qué hacen con las citas rotas.
+- `Gestión de Bases.md`: Cómo se actualizan las bases cuando un cambio lo justifica (criterios, choques y valores del Verificador), y cómo comprueban las habilidades que las bases estén bien citadas con `Programas/Bases/Comprobar.mjs`.
 - `Escribir el Resumen.md`: Cómo escriben `realizar-paso` y `realizar-cambio` el resumen de un paso o de un cambio, con sus secciones, y su fila de `Pasos/Métricas.csv`.
 - `Rondas de Diseño.md`: Cómo trabajan `explorar-marca` y `explorar-diseno-web`: en rondas, con un agente por opción, las fuentes de las referencias y la página de comparación.
-- `Llenar las Plantillas.md`: Cuándo y cómo se llena con el Director lo que en las bases de un proyecto todavía es plantilla, entre corchetes dobles. Lo siguen `realizar-paso`, `realizar-cambio` y `explorar-diseno-web` antes de trabajar en la interfaz, y lo nombran el aviso de cada plantilla y `Comprobar Bases.md`.
+- `Llenar las Plantillas.md`: Cuándo y cómo se llena con el Director lo que en las bases de un proyecto todavía es plantilla, entre corchetes dobles. Lo siguen `realizar-paso`, `realizar-cambio` y `explorar-diseno-web` antes de trabajar en la interfaz, y lo nombran el aviso de cada plantilla y `Gestión de Bases.md`.
 - `Comprobar Preferencias.md`: Cómo comprueba una habilidad las preferencias del Director antes de empezar, y qué hace si están mal o si la sesión no es la que piden.
 
 ## Cómo saber que es un enlace
@@ -42,7 +64,7 @@ cmd /c dir "$env:USERPROFILE\.codex\skills"
 
 ## Cómo agregar otra habilidad
 
-1. Crear su carpeta aquí, con su `SKILL.md`.
+1. Crear su carpeta aquí, con su `SKILL.md`, y anotarla en «Las habilidades» de este archivo.
 2. Volver a correr `node "Programas/Agents Global/Instalar.mjs"` en la carpeta de Trabajo Agéntico. Crea en Claude y en Codex los enlaces de las habilidades que todavía no los tienen, después de pedir permiso en una ventana. Se puede correr desde la terminal de Claude o de Codex, porque no instala ningún programa. En los demás computadores se corre después de traer los cambios de Trabajo Agéntico.
 
 ## De dónde sacar habilidades de otros
@@ -65,8 +87,8 @@ cmd /c rmdir "$env:USERPROFILE\.codex\skills\nombre"
 
 Nunca con un borrado recursivo, como `Remove-Item -Recurse` o borrar una carpeta que tenga el enlace adentro: se llevaría también la habilidad de aquí.
 
-Para quitar de una vez los enlaces de todas las habilidades de aquí, junto con lo demás que Trabajo Agéntico conectó a Claude y a Codex, se corre `node "Programas/Agents Global/Restaurar.mjs"`, como explica `Locales/Leeme.md`.
+Para quitar de una vez los enlaces de todas las habilidades de aquí, junto con lo demás que Trabajo Agéntico conectó a Claude y a Codex, se corre `node "Programas/Agents Global/Restaurar.mjs"`, como explica `Programas/Índice.md`.
 
 ## Si se mueve Trabajo Agéntico
 
-Si esta carpeta cambia de lugar o de nombre, los enlaces quedan rotos. Se arreglan volviendo a correr `node "Programas/Agents Global/Instalar.mjs"` desde la carpeta nueva, que cambia cada enlace roto por uno nuevo.
+Se arregla como explica «Si se mueve Trabajo Agéntico», en `Locales/Índice.md`.

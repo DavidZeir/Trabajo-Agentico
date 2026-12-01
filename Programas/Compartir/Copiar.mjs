@@ -1,4 +1,4 @@
-import { execFileSync } from 'node:child_process'; // Hace la copia pública de un proyecto: copia sus archivos, tal como están en su carpeta, a la carpeta de su repositorio público, sin lo que es de Trabajo Agéntico, para compartir el proyecto sin el flujo. Deja fuera las bases, el historial de los pasos, el .ignore y la carpeta Archivos, y quita la sección de Trabajo Agéntico del AGENTS.md y los bloques de las bases y los pasos del .gitignore. Con la carpeta de Trabajo Agéntico hace la copia pública del método: copia lo suyo tal cual, sin sus ideas aprobadas, descartadas ni por decidir ni sus referencias, que son del proceso con que el Director lo hace evolucionar. No prepara, no confirma ni sube nada: lo que llega a la carpeta pública lo revisa, lo confirma y lo sube el Director. Se corre con node "Programas/Compartir/Copiar.mjs" "carpeta del proyecto" "carpeta pública". Solo necesita Node y git.
+import { execFileSync } from 'node:child_process'; // Hace la copia pública de un proyecto: copia sus archivos, tal como están en su carpeta, a la carpeta de su repositorio público, sin lo que es de Trabajo Agéntico, para compartir el proyecto sin el flujo. Deja fuera las bases, el historial de los pasos, el .ignore y la carpeta Archivos, y quita la sección de Trabajo Agéntico del AGENTS.md y los bloques de las bases y los pasos del .gitignore. Con la carpeta de Trabajo Agéntico hace la copia pública del método: copia lo suyo tal cual, sin sus ideas aprobadas, descartadas ni por decidir ni sus referencias, que son del proceso con que el Director lo hace evolucionar, y copia Introducción.md en .github/README.md (con sus enlaces relativos ajustados) para que GitHub muestre la portada sin duplicarla en la raíz. No prepara, no confirma ni sube nada: lo que llega a la carpeta pública lo revisa, lo confirma y lo sube el Director. Se corre con node "Programas/Compartir/Copiar.mjs" "carpeta del proyecto" "carpeta pública". Solo necesita Node y git.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -8,21 +8,24 @@ const [Origen, Destino] = LeerArgumentos(process.argv.slice(2));
 const CarpetaTrabajoAgéntico = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..'); // La carpeta de Trabajo Agéntico, que contiene a Programas.
 const EsTrabajoAgéntico = path.relative(CarpetaTrabajoAgéntico, Origen) === ''; // Si lo que se copia es el mismo Trabajo Agéntico, que no usa el flujo sino que es el flujo. En Windows, path.relative compara sin distinguir mayúsculas, así que reconoce la carpeta aunque se escriba distinto.
 const PlantillaGitignore = path.join(CarpetaTrabajoAgéntico, 'Plantillas', 'Plantilla .gitignore'); // De aquí salen los bloques del flujo que se quitan del .gitignore, con el mismo texto que el inicio de un proyecto copia en el suyo.
-const RutasDelFlujo = ['Bases/', 'Pasos/', '.ignore', 'Archivos/', 'Fuera de Git.md']; // Lo que es solo de Trabajo Agéntico y no se copia. Las que terminan en barra son carpetas. De Archivos, git solo trae su Leeme.md, que le habla al Director del flujo y no al que usa la copia pública. Fuera de Git.md le dice al Director qué copiar o enlazar en otro computador, con sus carpetas personales, como las de OneDrive.
+const RutasDelFlujo = ['Bases/', 'Pasos/', '.ignore', 'Archivos/', 'Fuera de Git.md']; // Lo que es solo de Trabajo Agéntico y no se copia. Las que terminan en barra son carpetas. De Archivos, git solo trae su Índice.md, que le habla al Director del flujo y no al que usa la copia pública. Fuera de Git.md le dice al Director qué copiar o enlazar en otro computador, con sus carpetas personales, como las de OneDrive.
 const RutasDelDesarrolloDelMétodo = ['Ideas Aprobadas.md', 'Ideas Descartadas.md', 'Ideas por Decidir.md', 'Referencias.md']; // Lo de Trabajo Agéntico que no se copia, porque es del proceso con que el Director hace evolucionar el método y no del método.
 const RutasQueNoSeCopian = (EsTrabajoAgéntico ? RutasDelDesarrolloDelMétodo : RutasDelFlujo).map(ruta => ruta.toLowerCase()); // De un proyecto no se copia el flujo, y de Trabajo Agéntico, lo de su desarrollo. Van en minúsculas porque se comparan sin distinguir mayúsculas, para que una variante como bases/ o Ideas por decidir.md tampoco llegue a la copia pública.
-const LoQueNoSeCopia = EsTrabajoAgéntico ? 'del desarrollo del método' : 'del flujo'; // Para los mensajes de error, que en los proyectos dicen lo mismo de siempre.
 const TítuloDeLaSección = '## Trabajo Agéntico'; // El AGENTS.md de un proyecto del flujo empieza con esta sección, que sale de Plantillas/Agents Proyecto.md.
 const LíneaDeGuiones = /^-{10,}\s*$/; // La línea que separa la sección de Trabajo Agéntico de lo propio del proyecto. Puede traer espacios o tabulaciones al final.
 
 ComprobarCarpetas();
 const Archivos = ListarArchivos();
 const Contenidos = new Map(Archivos.map(ruta => [ruta, fs.readFileSync(path.join(Origen, ruta))])); // Todos los archivos se leen antes de vaciar la carpeta pública, para que uno que no se pueda leer, como uno bloqueado por otro programa, detenga la copia sin haberla tocado.
-if (!EsTrabajoAgéntico) { // Trabajo Agéntico se copia tal cual: su AGENTS.md se arma en Locales y no va en git, y su .gitignore no tiene los bloques de la plantilla, que son para los proyectos.
+if (EsTrabajoAgéntico) { // En la copia pública de Trabajo Agéntico, GitHub muestra .github/README.md como portada sin ensuciar la raíz, donde sigue Introducción.md.
+	Contenidos.set('.github/README.md', Buffer.from(AjustarEnlacesParaGithub(LeerDelOrigen('Introducción.md')), 'utf8'));
+} else { // Trabajo Agéntico no tiene AGENTS.md en git ni los bloques de la plantilla en su .gitignore, que son solo de los proyectos.
+
 	Contenidos.set('AGENTS.md', QuitarSecciónDelAgents(LeerDelOrigen('AGENTS.md')));
 	Contenidos.set('.gitignore', QuitarBloquesDelGitignore(LeerDelOrigen('.gitignore')));
+	ComprobarCopia();
+
 }
-ComprobarCopia();
 VaciarDestino(); // Solo se toca la carpeta pública después de preparar y comprobar todo, para que un error no la deje a medias.
 for (const [ruta, contenido] of Contenidos) Escribir(ruta, contenido);
 MostrarResultado();
@@ -63,15 +66,28 @@ function ListarArchivos() { // Los archivos del proyecto como están en su carpe
 	const ignoradosEnGit = new Set(Git(Origen, 'ls-files', '--cached', '--ignored', '--exclude-standard', '-z').split('\0')); // Los que ya estaban en git cuando el .gitignore empezó a ignorarlos. --exclude-standard solo filtra los que no están en git, así que estos se quitan aparte, para que lo ignorado nunca llegue a la copia pública.
 	return [...new Set(listados)].filter(ruta => ruta !== '' && !ignoradosEnGit.has(ruta)
 		&& fs.statSync(path.join(Origen, ruta), { throwIfNoEntry: false })?.isFile() // Sin los borrados que git todavía tiene en su índice, ni los que en la carpeta pasaron a ser una carpeta.
-		&& !RutasQueNoSeCopian.some(noSeCopia => noSeCopia.endsWith('/') ? ruta.toLowerCase().startsWith(noSeCopia)
-			: ruta.toLowerCase() === noSeCopia));
+		&& !NoSeCopia(ruta));
 
 }
 
 
-function LeerDelOrigen(ruta) { // Un archivo de texto del proyecto que hay que cambiar antes de copiarlo. Si no está entre los que se copian, se detiene, porque todo proyecto del flujo lo tiene.
-	if (!Contenidos.has(ruta)) Detener(`No encontré ${ruta}:`, [`${path.join(Origen, ruta)} no existe o lo ignora su .gitignore, y todo proyecto de Trabajo Agéntico lo tiene.`]);
+function NoSeCopia(ruta) { // Si una ruta coincide con las que no se copian. Las que terminan en barra son carpetas y cubren todo lo que tienen adentro, y las demás son archivos exactos, para que un archivo que solo empieza igual no quede fuera.
+	const minúscula = ruta.toLowerCase();
+	return RutasQueNoSeCopian.some(noSeCopia => noSeCopia.endsWith('/') ? minúscula.startsWith(noSeCopia) : minúscula === noSeCopia);
+}
+
+
+function LeerDelOrigen(ruta) { // Un archivo de texto que hay que leer o ajustar antes de copiarlo. Si no está entre los que se copian, se detiene.
+	if (!Contenidos.has(ruta)) Detener(`No encontré ${ruta}:`, [`${path.join(Origen, ruta)} no existe o lo ignora su .gitignore.`]);
 	return Contenidos.get(ruta).toString('utf8');
+}
+
+
+function AjustarEnlacesParaGithub(texto) { // En .github/README.md, GitHub resuelve los enlaces relativos desde .github/ y no desde la raíz, así que los relativos suben un nivel con ../ (sin tocar enlaces externos, anclas ni código).
+	return texto.replace(/```[\s\S]*?```|`[^`\n]+`|\]\(([^)\s]+)([^)]*)\)/g, (coincidencia, destino, resto) => {
+		if (!destino || /^(?:[a-z][a-z0-9+.-]*:|#|\/|\.\.\/)/i.test(destino)) return coincidencia;
+		return `](../${destino}${resto})`;
+	});
 }
 
 
@@ -105,22 +121,15 @@ function QuitarBloquesDelGitignore(texto) { // Quita del .gitignore los bloques 
 }
 
 
-function ComprobarCopia() { // Una última revisión de lo que se va a copiar, por si se coló una ruta que no se copia o, en un proyecto, quedó algo de la sección o de los bloques.
+function ComprobarCopia() { // Una última revisión de lo que se va a copiar en un proyecto, por si en AGENTS.md o en .gitignore quedó algo de la sección o de los bloques del flujo.
 
 	const errores = [];
-	for (const ruta of Archivos)
-		if (RutasQueNoSeCopian.some(noSeCopia => ruta.toLowerCase().startsWith(noSeCopia)))
-			errores.push(`Se iba a copiar ${ruta}, que es ${LoQueNoSeCopia}.`);
-	if (!EsTrabajoAgéntico) {
-
-		const agents = Contenidos.get('AGENTS.md');
-		const gitignore = Contenidos.get('.gitignore');
-		if (agents.includes(TítuloDeLaSección)) errores.push(`El AGENTS.md todavía tiene la sección ${TítuloDeLaSección}.`);
-		if (gitignore.includes('/Bases/') || gitignore.includes('/Pasos/'))
-			errores.push('El .gitignore todavía nombra /Bases/ o /Pasos/.');
-
-	}
-	if (errores.length > 0) Detener(`La copia todavía tiene cosas ${LoQueNoSeCopia}:`, errores);
+	const agents = Contenidos.get('AGENTS.md');
+	const gitignore = Contenidos.get('.gitignore');
+	if (agents.includes(TítuloDeLaSección)) errores.push(`El AGENTS.md todavía tiene la sección ${TítuloDeLaSección}.`);
+	if (gitignore.includes('/Bases/') || gitignore.includes('/Pasos/'))
+		errores.push('El .gitignore todavía nombra /Bases/ o /Pasos/.');
+	if (errores.length > 0) Detener('La copia todavía tiene cosas del flujo:', errores);
 
 }
 
@@ -141,10 +150,10 @@ function MostrarResultado() { // Dice qué cambió en la carpeta pública desde 
 
 	const cambios = Git(Destino, 'status', '--short', '--untracked-files=all');
 	if (cambios === '') {
-		console.log(`La copia pública quedó igual a su último commit: no hay nada nuevo para subir. Se copiaron ${Archivos.length} archivos.`);
+		console.log(`La copia pública quedó igual a su último commit: no hay nada nuevo para subir. Se copiaron ${Contenidos.size} archivos.`);
 	} else {
 
-		console.log(`Se copiaron ${Archivos.length} archivos. Esto cambió en ${Destino}, con ?? para lo nuevo, M para lo cambiado y D para lo borrado:`);
+		console.log(`Se copiaron ${Contenidos.size} archivos. Esto cambió en ${Destino}, con ?? para lo nuevo, M para lo cambiado y D para lo borrado:`);
 		console.log(cambios);
 		console.log('\nNo preparé, no confirmé ni subí nada: revísalo y confírmalo desde la carpeta pública.');
 

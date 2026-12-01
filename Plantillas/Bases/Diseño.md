@@ -6,6 +6,8 @@ Lo que identifica al proyecto y cómo se ve en todos sus medios: su esencia, su 
 
 La marca y el diseño van juntos en este documento. Si el proyecto los maneja con equipos distintos, uno para la marca y otro para sus productos, se puede dividir en dos.
 
+Este documento guarda solo lo que vale para todo el proyecto: lo que comparten sus piezas, como la paleta, las letras y las reglas de los controles. El diseño de algo que vive en un solo lugar, como las pantallas de una función que no se repite en el resto o el empaque de un solo producto, va en el documento de ese lugar, y aquí solo se enlaza. Así este documento no crece con detalles que no necesita quien trabaja en otra pieza. Lo que hoy vive en un solo lugar, pero es parte de la imagen de la marca y se puede usar después en otras piezas, como una ilustración o un patrón de fondo, sí va aquí.
+
 Los valores van solo en las tablas, donde el Verificador los compara con el código. El resto del documento nombra la variable, como `color-primario` o `espacio-m`, y no repite su número, porque un número suelto se queda viejo cuando cambia el código, y nadie lo revisa.
 
 ## La esencia
@@ -221,8 +223,6 @@ Los redondeados, los bordes y las sombras van en números sin unidad, para que e
 | `sombra-m` | 0 4 12 |
 | `sombra-l` | 0 12 32 |
 
-Los números son el desplazamiento horizontal, el vertical y el desenfoque.
-
 ## La interfaz
 
 Lo que comparten todos los medios del proyecto, como la web o una aplicación. Lo propio de cada uno, como sus medidas, está en su sección.
@@ -234,7 +234,7 @@ Lo que comparten todos los medios del proyecto, como la web o una aplicación. L
 
 ### Los controles
 
-Los controles básicos son el botón, el campo y el enlace, con sus estados, como el foco y el desactivado, y siguen «El estilo» de «La esencia». Cada control nuevo sale de ellos, con los mismos bordes, redondeados, sombras y rellenos, para que todo se vea de la misma familia, y solo se crea cuando un paso lo necesita. Esta lista dice en pocas palabras cómo se ve cada uno, con los nombres de las variables y sin repetir sus números, como `color-primario` o `radio-s`, y cada control nuevo se agrega a ella.
+Los controles básicos son el botón, el campo y el enlace, con sus estados, como el foco y el desactivado, y siguen «El estilo» de «La esencia». Cada control nuevo sale de ellos, con los mismos bordes, redondeados, sombras y rellenos, para que todo se vea de la misma familia, y solo se crea cuando un paso lo necesita. Esta lista dice en pocas palabras cómo se ve cada uno, con los nombres de las variables y sin repetir sus números, como `color-primario` o `radio-s`: cada control nuevo que compartan varias piezas se agrega a ella, y el que vive en un solo lugar va en el documento de ese lugar, enlazado desde aquí.
 
 - **Botón:** [[En pocas palabras, su fondo, su texto, su borde, su redondeado y su sombra, y cómo cambia al pasar el puntero, al presionarlo, con el foco y desactivado. Lo calcula la IA en el primer paso que toque la interfaz: hace los controles en «El estilo» de «La esencia», o rehace los que ya traiga el proyecto, y se los muestra al Director.]]
 - **Campo:** [[Lo mismo que el botón, para un campo de texto, también cuando tiene un error. Lo calcula la IA, junto con el botón.]]

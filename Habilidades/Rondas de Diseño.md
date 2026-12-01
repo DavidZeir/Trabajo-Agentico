@@ -68,7 +68,7 @@ Antes de la primera ronda, busca en las fuentes de abajo una referencia distinta
 ## Una ronda
 
 1. Dale a cada opción una dirección distinta, con su referencia, y escríbela en pocas líneas, en `Temporal/diseno/ronda-N/opcion-N/Dirección.md`. En la primera ronda van 5 opciones, salvo que el Director pida otro número.
-2. Lanza un agente por opción, todos al mismo tiempo: un agente de tu propio programa, con el modelo y el razonamiento de `Implementador` en las preferencias. En Claude, lánzalo con la familia, como `sonnet`, y en Codex, con su nombre exacto, el que muestra el comprobador. Cada uno recibe el encargo, su dirección, su referencia, los lineamientos de `Diseño.md` que tocan a su opción y esta sección, y no ve las demás opciones, para que no se parezcan.
+2. Lanza un agente por opción, todos al mismo tiempo: un agente de tu propio programa, con el modelo y el razonamiento de `Implementador` en las preferencias, como dice `Comprobar Preferencias.md`. Cada uno recibe el encargo, su dirección, su referencia, los lineamientos de `Diseño.md` que tocan a su opción y esta sección, y no ve las demás opciones, para que no se parezcan.
 3. Cada agente hace su opción en HTML estático, en su carpeta, sin tocar el código del proyecto:
    - **El contenido:** El real del proyecto, nunca un texto de relleno.
    - **Las variables:** Los colores, las letras y los espacios van como variables de CSS al comienzo, para que después pasen directo al CSS global del proyecto.

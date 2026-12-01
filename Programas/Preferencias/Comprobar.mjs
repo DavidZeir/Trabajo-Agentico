@@ -1,4 +1,4 @@
-import fs from 'node:fs'; // Comprueba Locales/Preferencias.json, con lo que cada Director decide distinto: la familia del modelo y el razonamiento de cada papel, las paradas del flujo, las vueltas máximas de los revisores, si se hacen las pruebas gemelas, desde cuántas líneas una pieza de un paso va en su propia etapa y si las habilidades de diseño sugieren conectar sus MCP gratis. Lo corren Instalar.mjs y las habilidades al empezar. Si algo está mal, lo dice todo y sale con el código 1. Si recibe el modelo y el razonamiento de la sesión, también comprueba que sean los que las preferencias le piden al Líder, y si no, sale con el código 2.
+import fs from 'node:fs'; // Comprueba Locales/Preferencias.json (cuyas claves están detalladas en Locales/Índice.md) contra sus reglas y Modelos.json. Lo corren Instalar.mjs y las habilidades al empezar. Si algo está mal, lo dice todo y sale con el código 1. Si recibe el modelo y el razonamiento de la sesión, también comprueba que sean los que las preferencias le piden al Líder, y si no, sale con el código 2.
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 

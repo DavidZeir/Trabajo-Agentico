@@ -11,13 +11,13 @@ Idea: $ARGUMENTS
 
 Si no viene nada, pregunta qué idea aprobada se convierte en paso, o qué paso hay que corregir.
 
-Un paso es un avance planeado del proyecto, que se logra en una tanda de trabajo y junta en un núcleo de trabajo coherente lo que conviene hacer junto. Su camino completo es este: `/incluir-idea` aprueba la idea, esta habilidad la convierte en paso cuando ya le toca y `/realizar-paso` lo realiza. Lo que es pequeño y no encaja con nada más no necesita paso, y va directo de la idea a su realización.
+El camino completo de un paso es este: `/incluir-idea` aprueba la idea, esta habilidad la convierte en paso cuando ya le toca y `/realizar-paso` lo realiza. Lo que es pequeño y no encaja con nada más no necesita paso, y va directo de la idea a su realización.
 
 Una idea puede dar varios pasos de una vez, como el plan de un proyecto. Esta habilidad también corrige un paso pendiente que no cumple la definición de «Paso» del Glosario, como cuando `/realizar-paso` se detiene por eso, o le suma una idea que encaja en él, como cuando lo propone `/incluir-idea`.
 
 ## 1. Leer antes de escribir
 
-- Lee el `Leeme.md` de las bases, la idea en `Ideas Aprobadas.md`, con su especificación, y lo que diga de ella su documento dueño. Lee también `Pasos Pendientes.md`, para saber dónde va en la cola, y `Pasos Terminados.md`, para seguir su numeración.
+- Lee el `Índice.md` de las bases, la idea en `Ideas Aprobadas.md`, con su especificación, y lo que diga de ella su documento dueño. Lee también `Pasos Pendientes.md`, para saber dónde va en la cola, y `Pasos Terminados.md`, para seguir su numeración.
 - Si es un paso que hay que corregir, lee ese paso y su documento dueño.
 - Lo que se convierte en paso tiene que ser una idea aprobada, y lo que se le suma a uno, una idea aprobada o una tarea puntual de `Tareas Pendientes.md`. Si no lo es, detente: primero va por `/incluir-idea`.
 - Si la idea es de un subproyecto, lee sus documentos junto con los de las carpetas de arriba. Sus pasos van en los `Pasos Pendientes.md` de su carpeta, con su letra, como A1, y si todavía no existen, se crean desde la plantilla de `<Trabajo Agéntico>/Plantillas/Bases/`.
@@ -37,7 +37,7 @@ Escribe cada paso con la forma que dice `Pasos Pendientes.md`:
 
 Un paso no repite la especificación: dice qué piezas junta, en qué documento dueño está cada una y cómo se conectan. Si varios pasos comparten un límite de alcance o una condición de cierre que conviene explicar, basta un párrafo al comienzo de `Pasos Pendientes.md`.
 
-Revisa que cada paso cumpla la definición de «Paso» del Glosario: que esté acotado, que lo que entrega esté relacionado y quepa en una tanda de trabajo, que sea de una sola área y que deje el proyecto funcionando. Si no la cumple, como cuando mezcla un diseño y un informe, propón cómo partirlo en varios pasos, cada uno con sus criterios.
+Revisa que cada paso cumpla la definición de «Paso» del Glosario. Si no la cumple, como cuando mezcla un diseño y un informe, propón cómo partirlo en varios pasos, cada uno con sus criterios.
 
 ## 4. La aprobación
 
@@ -57,6 +57,6 @@ Lo que el Director ya no quiere no vuelve a su lista: una idea se descarta como 
 
 ## 6. Cerrar
 
-1. Comprueba las citas de las bases, como dice `<Trabajo Agéntico>/Habilidades/Comprobar Bases.md`.
+1. Comprueba las citas de las bases, como dice «Comprobar las citas», en `<Trabajo Agéntico>/Habilidades/Gestión de Bases.md`.
 2. No prepares los cambios: el Director revisa el diff y decide cuándo prepararlos.
 3. Resume en pocas líneas qué pasos quedaron en la cola, en qué orden, qué ideas y tareas junta cada uno y en qué archivos.

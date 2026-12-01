@@ -8,20 +8,17 @@ Paso, cambio y ajuste van de mayor a menor: se escoge una según el tamaño y el
 
 ### Paso
 
-- **Qué nombra:** Un avance planeado del proyecto, que se logra en una tanda de trabajo y lo deja funcionando.
 - **Por qué:** «Dar un paso» es avanzar, y su tamaño es el de algo que se hace de una vez, no el de una fase larga.
 - **Lo descartado:**
   - **Etapa:** Ya nombra la parte de un paso que hace un Implementador, con su rama y su copia de trabajo. Además, suena a una fase de algo más grande y planeado desde el principio, más cercana a un subproyecto.
 
 ### Cambio
 
-- **Qué nombra:** Un trabajo directo, fuera de la cola de los pasos, que corrige o agrega algo pequeño y necesita probarse, como una fórmula que hay que probar con varios casos.
 - **Por qué:** Es la palabra más común para ese trabajo, y la que ya usaban los proyectos, también en las filas de `Métricas.csv`.
 - **Lo que se acepta:** Choca con los cambios de git, como en «terminé el cambio, prepara los cambios», y un «cambio» suelto en un documento se puede leer como la vía.
 
 ### Ajuste
 
-- **Qué nombra:** Un trabajo directo que se comprueba con solo mirarlo, como corregir una errata.
 - **Por qué:** En el uso diario, un ajuste es algo pequeño: se ajusta un margen, un texto o un valor. Y es una palabra aparte de cambio, así que las dos vías no se confunden.
 - **Lo que se acepta:** También se dice «ajustar una fórmula», que puede necesitar pruebas. Eso lo resuelve la frontera de la vía: si hace falta una prueba nueva, deja de ser un ajuste. Además, algunos documentos usan «ajuste» en su sentido de siempre, como en «un ajuste fino».
 - **Lo descartado:**
@@ -55,17 +52,31 @@ Paso, cambio y ajuste van de mayor a menor: se escoge una según el tamaño y el
 
 ### Implementador
 
-- **Qué nombra:** El agente que hace una etapa de un paso.
 - **Por qué se queda, aunque las habilidades digan realizar:** Implementa una etapa, y ahí implementar sigue siendo el verbo correcto. «Realizador», en cambio, es quien dirige una película o un programa de televisión.
 
 ## La estructura del proyecto
 
 ### Subproyecto
 
-- **Qué nombra:** Una parte del proyecto con sus propios documentos, como una línea de productos en un negocio o la aplicación de escritorio en un servicio de software. Sus bases van en su propia carpeta dentro de `Bases`, y si tiene código, su carpeta lleva su propio `AGENTS.md` y su Verificador.
 - **Por qué:** Así se piensa un proyecto grande: manejar una empresa es un proyecto, y dentro de él hay proyectos más pequeños, como las compras, el sitio web o el diseño. Además, es un solo término, definido una vez en el Glosario, en vez de una explicación que se repite en cada frase.
 - **Lo que se acepta:** Puede sonar a un proyecto aparte, cuando nace junto al proyecto y sus bases son parte de las de arriba, solo que en archivos separados. Lo aclaran su definición en el Glosario y el aviso «Se lee junto con» al principio de sus documentos.
 - **Lo descartado:**
   - **Cambiarle el nombre al todo, como en Visual Studio, donde una solución tiene proyectos:** Solución suena raro en un documento de negocio, negocio no sirve para un proyecto personal, iniciativa es frío y burocrático, marca se queda corta porque las bases son más que la marca, y producto no le sirve a la promoción. Además, obligaba a cambiar «proyecto» en todo Trabajo Agéntico.
   - **Parte, como palabra normal, sin definirla:** Se regó por todas las habilidades, y no quedaba claro cuándo era el término y cuándo la palabra de siempre.
   - **Subcarpeta o subcarpeta de código:** Dice dónde está, pero no qué es. `Bases` y `Pasos` también son subcarpetas, «subcarpeta de código» era largo, y no serviría para los subproyectos que tienen bases propias sin código.
+
+## Los documentos de entrada y de las carpetas
+
+### Introducción.md
+
+- **Qué nombra:** El único documento de entrada en la raíz de Trabajo Agéntico: presenta el método, cómo funciona, cómo está armado por dentro, dónde va cada cosa y la licencia.
+- **Por qué:** Cualquier persona entiende al verlo que es por donde se empieza. Evita repartir lo mismo entre varios archivos de portada en la raíz. En la copia pública de GitHub, `Programas/Compartir/Copiar.mjs` copia su contenido a `.github/README.md` para que GitHub muestre la portada sin duplicar archivos en la raíz.
+- **Lo descartado:**
+  - **Tener `README.md`, `Presentación.md` y `Leeme.md` separados en la raíz:** Tres puertas para lo mismo, con repeticiones entre ellas y dos archivos que significaban lo mismo en dos idiomas.
+
+### Índice.md
+
+- **Qué nombra:** El archivo que explica qué contiene y cómo se usa una carpeta, tanto en Trabajo Agéntico (`Habilidades/`, `Plantillas/`, `Programas/`, `Conectores/`, `Locales/`) como en los proyectos (`Bases/`, sus subproyectos y `Archivos/`).
+- **Por qué:** Es una palabra de uso común que entiende cualquier persona fuera del software, y describe con exactitud lo que hace el archivo (en `Bases/` ya se le llamaba «el índice», y en `Archivos/` el Director puede adaptarlo como índice real de sus carpetas).
+- **Lo descartado:**
+  - **`Leeme.md`:** Calco directo del `README.md` de programadores, poco natural para otras áreas como finanzas, ventas, diseño o gerencia.

@@ -1,4 +1,4 @@
-import fs from 'node:fs'; // Comprueba las citas de las bases de un proyecto: que cada enlace y cada documento nombrado existan, que cada sección citada esté en su documento, que cada índice nombre los documentos de su carpeta y que cada idea aprobada tenga su enlace en su documento dueño. Con subproyectos, que tienen su propia carpeta dentro de las bases, un documento citado por su nombre se busca primero en la carpeta de quien lo cita y después en las de arriba. No juzga lo que dicen los documentos, porque eso necesita criterio y lo hacen las habilidades. Lo corren incluir-idea, iniciar-subproyecto, revisar-bases y revisar-codigo-vs-bases desde la raíz del proyecto, como dice Habilidades/Comprobar Bases.md. Si algo está mal, lo dice todo y sale con el código 1. También avisa, sin fallar, cuando a un documento le quedan corchetes dobles de su plantilla, que todavía hay que llenar.
+import fs from 'node:fs'; // Comprueba las citas de las bases de un proyecto: que cada enlace y cada documento nombrado existan, que cada sección citada esté en su documento, que cada índice nombre los documentos de su carpeta y que cada idea aprobada tenga su enlace en su documento dueño. Con subproyectos, que tienen su propia carpeta dentro de las bases, un documento citado por su nombre se busca primero en la carpeta de quien lo cita y después en las de arriba. No juzga lo que dicen los documentos, porque eso necesita criterio y lo hacen las habilidades. Lo corren las habilidades listadas en Habilidades/Índice.md desde la raíz del proyecto, como dice Habilidades/Gestión de Bases.md. Si algo está mal, lo dice todo y sale con el código 1. También avisa, sin fallar, cuando a un documento le quedan corchetes dobles de su plantilla, que todavía hay que llenar.
 import path from 'node:path';
 
 
@@ -244,7 +244,7 @@ function AnclasDe(ruta) { // Las anclas de un documento de Markdown: las que ya 
 }
 
 
-function ComprobarNombres() { // Cada documento nombrado entre comillas invertidas, como Pasos Pendientes.md, tiene que existir en las bases o en alguna parte del proyecto. Los que traen su carpeta, como src/Leeme.md, no se revisan, porque pueden ser del código o de un paso que todavía no se hace.
+function ComprobarNombres() { // Cada documento nombrado entre comillas invertidas, como Pasos Pendientes.md, tiene que existir en las bases o en alguna parte del proyecto. Los que traen su carpeta, como src/Índice.md, no se revisan, porque pueden ser del código o de un paso que todavía no se hace.
 
 	const líneasPorNombre = new Map(); // Cada documento que no existe, con las líneas donde se nombra, para decirlo una sola vez por documento que lo nombra y no una por línea.
 	for (const [relativa, documento] of Documentos) {
@@ -294,27 +294,27 @@ function ComprobarSecciones() { // Cada sección citada con su documento, como '
 }
 
 
-function ComprobarÍndice() { // Cada documento de las bases tiene que estar nombrado en su índice, con un enlace o entre comillas invertidas, porque es donde se ve cuál es el documento dueño de cada tema. El índice de la carpeta principal es su Leeme.md, y cada subproyecto puede tener el suyo.
+function ComprobarÍndice() { // Cada documento de las bases tiene que estar nombrado en su índice, con un enlace o entre comillas invertidas, porque es donde se ve cuál es el documento dueño de cada tema. El índice de la carpeta principal es su Índice.md, y cada subproyecto puede tener el suyo.
 
-	if (!Documentos.has('Leeme.md')) Errores.push(
-		'Las bases no tienen su índice, Leeme.md, que dice cuál es el documento dueño de cada tema.');
+	if (!Documentos.has('Índice.md')) Errores.push(
+		'Las bases no tienen su índice, Índice.md, que dice cuál es el documento dueño de cada tema.');
 	const nombrados = new Map(); // Lo que nombra cada índice se calcula una sola vez, porque un índice puede nombrar cientos de documentos.
-	for (const relativa of [...Documentos.keys()].filter(r => r !== 'Leeme.md')) {
+	for (const relativa of [...Documentos.keys()].filter(r => r !== 'Índice.md')) {
 
 		const índice = ÍndiceDe(relativa);
 		if (índice !== undefined && !nombrados.has(índice.relativa)) nombrados.set(índice.relativa, NombradosEn(índice));
 		if (índice !== undefined && !nombrados.get(índice.relativa).has(relativa)) Errores.push(relativa.includes('/') // Un documento de la carpeta principal se reporta como siempre, y uno de una subcarpeta dice cuál índice lo tiene que nombrar.
 			? `${relativa} no está en su índice, ${índice.relativa}, que tiene que nombrar cada documento de su carpeta y el índice de cada subproyecto.`
-			: `${relativa} no está en el índice, Leeme.md, que tiene que nombrar cada documento de las bases.`);
+			: `${relativa} no está en el índice, Índice.md, que tiene que nombrar cada documento de las bases.`);
 
 	}
 
 }
 
 
-function ÍndiceDe(relativa) { // El índice que tiene que nombrar a un documento: el Leeme.md más cercano hacia arriba desde su carpeta. Para el Leeme.md de un subproyecto, la búsqueda empieza en la carpeta de arriba, porque es el índice de arriba el que lleva a él.
+function ÍndiceDe(relativa) { // El índice que tiene que nombrar a un documento: el Índice.md más cercano hacia arriba desde su carpeta. Para el Índice.md de un subproyecto, la búsqueda empieza en la carpeta de arriba, porque es el índice de arriba el que lleva a él.
 	const carpeta = path.posix.dirname(relativa);
-	return HaciaArriba(path.posix.basename(relativa) === 'Leeme.md' ? path.posix.dirname(carpeta) : carpeta, 'Leeme.md');
+	return HaciaArriba(path.posix.basename(relativa) === 'Índice.md' ? path.posix.dirname(carpeta) : carpeta, 'Índice.md');
 }
 
 

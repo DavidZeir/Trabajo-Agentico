@@ -8,7 +8,7 @@ Lo dicen las preferencias del Director, `<Trabajo Agéntico>/Locales/Preferencia
 
 ## Los comandos
 
-Se le llama por la terminal, en solo lectura, con el nombre exacto del modelo en vez de `<modelo>`, el que muestra `Comprobar.mjs` junto a la familia que piden las preferencias, con su razonamiento en vez de `<razonamiento>` y, en Codex, con el archivo donde se guarda su respuesta, como dice «Las respuestas», en vez de `<archivo de la respuesta>`:
+Se le llama por la terminal, en solo lectura, con el nombre exacto del modelo en vez de `<modelo>`, el que muestra `Comprobar.mjs` junto a la familia que piden las preferencias, con su razonamiento en vez de `<razonamiento>` y, en Codex, con el archivo donde se guarda su respuesta, como dice «Hallazgos y correcciones», en vez de `<archivo de la respuesta>`:
 
 - **Claude:**
 
@@ -22,20 +22,22 @@ Se le llama por la terminal, en solo lectura, con el nombre exacto del modelo en
   codex exec -m <modelo> -c 'model_reasoning_effort="<razonamiento>"' -s read-only --color never -o "<archivo de la respuesta>"
   ```
 
-Si el comando no está instalado, avísale al Director, porque él es quien lo instala, y recuérdale que lo instale desde un PowerShell normal, y no desde una terminal de Claude o de Codex. Así queda instalado en el sistema, a la vista de todos los programas, y no encerrado dentro del paquete de una de esas apps. Se instala con `npm install -g @anthropic-ai/claude-code@latest` o con `npm install -g @openai/codex@latest`.
+Si el comando no está instalado, pídele al Director que lo instale desde un PowerShell normal, como pide la regla de herramientas faltantes de `AGENTS.md`, con `npm install -g @anthropic-ai/claude-code@latest` o con `npm install -g @openai/codex@latest`.
 
 Si la llamada falla porque el comando no encuentra el modelo o no lo acepta, no lo cambies por otro modelo ni por una versión anterior. Lo más probable es que el comando esté desactualizado y todavía no conozca los modelos nuevos: detente y pídele al Director que lo actualice desde un PowerShell normal, con el mismo comando con que se instala.
 
 ## El pedido
 
-En cada pedido van el papel del revisor, como «Revisor de Plan» o «Revisor de Etapa», el texto de `<Trabajo Agéntico>/Habilidades/Revisores.md` y lo que tiene que revisar. Los cambios van dentro del pedido, sacados con `git diff`, porque con `claude -p` el revisor no puede correr comandos. Pásale el pedido por la entrada estándar, porque con los cambios adentro puede pasar del largo que Windows permite en un comando. Llámalo desde la carpeta que tiene el código que revisa. No le digas que algo ya fue aprobado ni le pases argumentos a favor.
+En cada pedido van el papel del revisor, como «Revisor de Plan» o «Revisor de Etapa», el texto de `<Trabajo Agéntico>/Habilidades/Revisores.md`, el archivo de revisión del área (en software, `<Trabajo Agéntico>/Habilidades/Revisar Software.md`) y lo que tiene que revisar. Los cambios van dentro del pedido, sacados con `git diff`, porque con `claude -p` el revisor no puede correr comandos. Pásale el pedido por la entrada estándar, porque con los cambios adentro puede pasar del largo que Windows permite en un comando. Llámalo desde la carpeta que tiene el código que revisa. En el primer pedido, no le digas que algo ya fue aprobado ni le pases argumentos a favor: las decisiones y los argumentos van solo en las vueltas siguientes, como respuesta a un hallazgo.
 
 ## Si se queda sin cupo
 
 Si una llamada falla, revisa su salida y su registro para confirmar si fue por el cupo de su suscripción. Si fue por el cupo, el mensaje dice a qué hora vuelve, como «try again at 7:10 AM» en Codex o «resets 1:10am» en Claude. Si faltan 12 horas o menos, espera hasta esa hora y vuelve a llamarlo. Si faltan más, detente y avísale al Director.
 
-## Las respuestas
+## Hallazgos y correcciones
 
 Cada respuesta se guarda con el papel y la vuelta en el nombre, como `Revisor de Plan 1.md` o `Revisor de Etapa 2.md`, en la carpeta que dice la habilidad.
 
-Si crees que un hallazgo bloqueante es un caso teórico o muy poco probable, no lo dejes a un lado por tu cuenta: respóndele al revisor con tus argumentos en la vuelta siguiente. Si te da la razón, lo retira, y si no, lo mantiene. Solo en la última vuelta la última palabra es tuya: si un hallazgo que ya discutieron sigue ahí y tú sigues pensando que es teórico, pásalo a las sugerencias del resumen, con los argumentos de los dos, como pide la regla 'Nada de robustez especulativa' de `AGENTS.md`.
+No aceptes un hallazgo bloqueante ciegamente: comprueba el código y los hechos antes de cambiar algo. Si el revisor muestra un fallo real y todavía quedan vueltas, corrígelo y vuelve a llamarlo. Si se equivoca, malinterpreta una decisión, pide complejidad que no vale la pena o señala un caso teórico o muy poco probable, no lo dejes a un lado por tu cuenta: discútele con firmeza y con pruebas concretas en la vuelta siguiente. Si te da la razón, lo retira, y si no, lo mantiene. Al llegar al techo de vueltas, cierras el ciclo con ese revisor sin seguir corrigiendo y respetas la parada que corresponda si la habilidad tiene una encendida en ese punto. Todo hallazgo bloqueante que quede pendiente, salvo lo que la habilidad mande descartar, pasa a los hallazgos sin resolver del resumen: si hubo desacuerdo, lleva los argumentos de los dos, y si no hubo desacuerdo (era un fallo real que se quedó sin vueltas), va tal cual como pendiente.
+
+Aplica las sugerencias del revisor que corrijan algo que quedó mal con el cambio, incluso en la última vuelta al llegar al techo. La corrección de sugerencias no debe ser robustez especulativa, debe ser puntual, de pocas líneas, de bajo riesgo y estar en línea con el plan, las bases y el propio paso o cambio. Comprueba las correcciones como indica la habilidad, sin volver a llamar al revisor si no hubo bloqueantes.

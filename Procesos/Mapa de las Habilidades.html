@@ -4,165 +4,86 @@
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>Mapa de las Habilidades</title>
+	<link rel="stylesheet" href="Diagramas.css">
 	<style>
-		@layer base, variables, semantica, utilidad, semantica_local, utilidad_local, excepciones; /* Orden de las capas de USE, declarado aquí porque esta página no tiene un CSS global. */
-
-		@layer base {
-
-			:root { /* Base: deja que el navegador use sus colores claros u oscuros según el sistema del Director. */
-				color-scheme: light dark;
-			}
-
-			body { /* Base: fondo y texto del sistema, que cambian solos entre el modo claro y el oscuro. */
-				margin: 0;
-				background: Canvas;
-				color: CanvasText;
-				font-family: system-ui, 'Segoe UI', sans-serif;
-			}
-
-		}
-
 		@layer semantica_local {
 
-			.mapa { /* Contenedor raíz de la página: centra el contenido y declara los colores locales de los diagramas, por eso va en la capa local semántica. */
-				--mapa-texto: #2C2C2A;
-				--mapa-texto-secundario: #5F5E5A;
-				--mapa-borde-tabla: #B4B2A9;
-				--mapa-archivo-fondo: #F1EFE8;
-				--mapa-archivo-borde: #B4B2A9;
-				--mapa-habilidad-fondo: #EEEDFE;
-				--mapa-habilidad-borde: #534AB7;
-				--mapa-habilidad-titulo: #3C3489;
-				--mapa-habilidad-secundario: #534AB7;
-				--mapa-bases-fondo: #FAEEDA;
-				--mapa-bases-borde: #BA7517;
-				--mapa-bases-titulo: #633806;
+			.mapa { /* Estilos exclusivos del mapa de habilidades (cajas propias, flechas de color y tablas); va en semántica local porque solo existen en esta página y reutilizan la paleta global de Diagramas.css. */
+				--mapa-bases-borde: var(--color-ambar-borde);
 				--mapa-bases-secundario: #854F0B;
-				--mapa-linea-principal: #0F6E56;
-				--mapa-linea-segunda: #993C1D;
-				max-width: 980px;
-				margin-inline: auto;
-				padding: 24px 16px 48px;
-				line-height: 1.6;
 
-				@media (prefers-color-scheme: dark) { /* Modo oscuro: fondos oscuros con bordes y textos claros de la misma familia de color, para que todo se siga leyendo. */
-					--mapa-texto: #F1EFE8;
-					--mapa-texto-secundario: #B4B2A9;
-					--mapa-borde-tabla: #5F5E5A;
-					--mapa-archivo-fondo: #2C2C2A;
-					--mapa-archivo-borde: #5F5E5A;
-					--mapa-habilidad-fondo: #3C3489;
-					--mapa-habilidad-borde: #AFA9EC;
-					--mapa-habilidad-titulo: #EEEDFE;
-					--mapa-habilidad-secundario: #CECBF6;
-					--mapa-bases-fondo: #633806;
+				@media (prefers-color-scheme: dark) { /* Modo oscuro local para el tono más claro de borde y subtítulo de las cajas de bases. */
 					--mapa-bases-borde: #FAC775;
-					--mapa-bases-titulo: #FAEEDA;
 					--mapa-bases-secundario: #FAC775;
-					--mapa-linea-principal: #5DCAA5;
-					--mapa-linea-segunda: #F0997B;
 				}
 
-				& h1 { /* Título de la página, más liviano que el del navegador para que no compita con los diagramas. */
-					font-size: 22px;
-					font-weight: 500;
+				& .caja-habilidad { /* Variante S+ local para una habilidad que puede invocar el Director. */
+					fill: var(--color-morado-fondo);
+					stroke: var(--color-morado-borde);
 				}
 
-				& h2 { /* Título de cada sección, más chico que el de la página y con aire arriba para separarla de la anterior. */
-					margin-block: 32px 8px;
-					font-size: 18px;
-					font-weight: 500;
+				& .caja-archivo { /* Variante S+ local para un archivo con instrucciones comunes de Habilidades, que nadie invoca: solo se lee y se sigue. */
+					fill: var(--color-neutro-fondo);
+					stroke: var(--color-neutro-borde);
 				}
 
-				& .diagrama { /* Cada diagrama ocupa todo el ancho disponible y conserva su proporción. */
-					display: block;
-					width: 100%;
-					height: auto;
-				}
-
-				& .caja { /* Base de todas las cajas del diagrama: solo fija el borde fino, el color lo ponen sus variantes. */
-					stroke-width: 0.5;
-				}
-
-				& .caja-habilidad { /* Variante de caja para una habilidad que puede invocar el Director. */
-					fill: var(--mapa-habilidad-fondo);
-					stroke: var(--mapa-habilidad-borde);
-				}
-
-				& .caja-archivo { /* Variante de caja para un archivo con instrucciones comunes de Habilidades, que nadie invoca: solo se lee y se sigue. */
-					fill: var(--mapa-archivo-fondo);
-					stroke: var(--mapa-archivo-borde);
-				}
-
-				& .caja-bases { /* Variante de caja para las bases de cada proyecto, que no son de Trabajo Agéntico: se leen y solo cambian con la aprobación del Director. */
-					fill: var(--mapa-bases-fondo);
+				& .caja-bases { /* Variante S+ local para las bases de cada proyecto, que no son de Trabajo Agéntico: se leen y solo cambian con la aprobación del Director. */
+					fill: var(--color-ambar-fondo);
 					stroke: var(--mapa-bases-borde);
 				}
 
-				& .texto-titulo { /* Base de los títulos dentro de las cajas: tamaño y peso iguales en todos los diagramas. */
-					fill: var(--mapa-texto);
-					font-size: 14px;
-					font-weight: 500;
+				& .texto-titulo-habilidad { /* Variante S+ local de título sobre las cajas moradas. */
+					fill: var(--color-morado-titulo);
 				}
 
-				& .texto-titulo-habilidad { /* Variante de título sobre las cajas moradas, con el tono oscuro de su misma familia. */
-					fill: var(--mapa-habilidad-titulo);
-				}
-
-				& .texto-secundario-habilidad { /* Subtítulo sobre las cajas moradas. */
-					fill: var(--mapa-habilidad-secundario);
+				& .texto-secundario-habilidad { /* Subtítulo local sobre las cajas moradas. */
+					fill: var(--color-morado-secundario);
 					font-size: 12px;
 				}
 
-				& .texto-titulo-bases { /* Variante de título sobre las cajas de las bases. */
-					fill: var(--mapa-bases-titulo);
+				& .texto-titulo-bases { /* Variante S+ local de título sobre las cajas de las bases. */
+					fill: var(--color-ambar-texto);
 				}
 
-				& .texto-secundario-bases { /* Subtítulo sobre las cajas de las bases. */
+				& .texto-secundario-bases { /* Subtítulo local sobre las cajas de las bases. */
 					fill: var(--mapa-bases-secundario);
 					font-size: 12px;
 				}
 
-				& .texto-leyenda { /* Texto de la leyenda de cada dibujo. */
-					fill: var(--mapa-texto-secundario);
+				& .texto-leyenda { /* Texto local de la leyenda de cada dibujo del mapa. */
+					fill: var(--color-texto-secundario);
 					font-size: 12px;
 				}
 
-				& .flecha { /* Base de las conexiones: la habilidad de donde sale lee y sigue lo que hay en la punta. */
-					fill: none;
-					stroke: var(--mapa-linea-principal);
-					stroke-width: 1.2;
+				& .flecha { /* Color principal de las conexiones del mapa: sobrescribe el gris global desde semántica local. */
+					stroke: var(--color-verde-borde);
 				}
 
-				& .flecha-segunda { /* Variante de color para distinguir las flechas de la segunda habilidad de un diagrama donde se cruzan. */
-					stroke: var(--mapa-linea-segunda);
+				& .flecha-segunda { /* Variante S+ local para distinguir las flechas de la segunda habilidad en un dibujo donde se cruzan. */
+					stroke: var(--color-coral-borde);
 				}
 
-				& .cabeza-flecha { /* Punta abierta de las flechas, del mismo color que su línea. */
-					fill: none;
+				& .cabeza-flecha { /* Punta abierta que toma el color de su propia flecha en el mapa: sobrescribe el gris global desde semántica local. */
 					stroke: context-stroke;
-					stroke-width: 1.5;
-					stroke-linecap: round;
-					stroke-linejoin: round;
 				}
 
-				& table { /* Las tablas ocupan todo el ancho, con bordes solo entre filas, para que se lean sin recuadros. */
+				& table { /* Tablas locales del mapa: ocupan todo el ancho con bordes solo entre filas. */
 					width: 100%;
 					border-collapse: collapse;
 				}
 
-				& th, & td { /* Celdas alineadas arriba, porque algunas tienen varias líneas. */
+				& th, & td { /* Celdas locales alineadas arriba porque varias tienen múltiples líneas. */
 					padding: 8px 12px 8px 0;
-					border-bottom: 0.5px solid var(--mapa-borde-tabla);
+					border-bottom: 0.5px solid var(--color-neutro-borde);
 					text-align: left;
 					vertical-align: top;
 				}
 
-				& th { /* Encabezado con el mismo peso de los títulos de las cajas. */
+				& th { /* Encabezado local de tabla con el mismo peso de los títulos de las cajas. */
 					font-weight: 500;
 				}
 
-				& code { /* Los nombres de las habilidades y de las preferencias van en letra de código, un poco más chica que el texto. */
+				& code { /* Nombres de habilidades y preferencias en letra de código, un poco más chica que el texto. */
 					font-size: 0.9em;
 				}
 
@@ -175,12 +96,12 @@
 	<main class="mapa">
 		<h1>Mapa de las Habilidades</h1>
 		<p>Quién sigue a quién, qué usa cada habilidad de las bases, qué le propone al Director y qué se repite, con su techo. Se dibuja a mano a partir de las habilidades, que son las que mandan: si no coinciden, valen las habilidades.</p>
-		<p>Ninguna habilidad se sigue a sí misma ni vuelve a una anterior. Las únicas habilidades que otra sigue en el mismo flujo son <code>limpiar-pruebas</code>, que solo devuelve el control, y <code>use-css</code>, que el Implementador sigue cuando su etapa toca HTML o CSS. Lo demás que se sigue son archivos con instrucciones comunes, que no siguen a ninguna habilidad. Todas solo las invoca el Director, salvo <code>incluir-idea</code>, <code>use-css</code> y <code>usar-computador</code>.</p>
+		<p>Ninguna habilidad se sigue a sí misma ni vuelve a una anterior. Las únicas habilidades que otra sigue en el mismo flujo son <code>limpiar-pruebas</code>, que solo devuelve el control, <code>use-css</code>, que el Implementador sigue cuando su etapa toca HTML o CSS, e <code>incluir-idea</code>, que <code>realizar-cambio</code> sigue antes del plan para revisar las bases (y a la que también remite <code>Gestión de Ideas.md</code> en «Realizarla»). Lo demás que se sigue son archivos con instrucciones comunes, que no siguen a ninguna habilidad. Todas solo las invoca el Director, salvo <code>incluir-idea</code>, <code>realizar-ajuste</code>, <code>use-css</code> y <code>usar-computador</code>.</p>
 		<section>
 			<h2>Implementar</h2>
-			<svg class="diagrama" viewBox="0 0 940 604" role="img" aria-labelledby="titulo-implementar descripcion-implementar"> <!-- Las habilidades que implementan, a la izquierda, con lo que leen y siguen en la columna del medio. -->
+			<svg class="diagrama" viewBox="0 0 940 726" role="img" aria-labelledby="titulo-implementar descripcion-implementar"> <!-- Las habilidades que implementan, a la izquierda, con lo que leen y siguen en la columna del medio. -->
 				<title id="titulo-implementar">Lo que siguen las habilidades que implementan</title>
-				<desc id="descripcion-implementar">realizar-paso sigue Comprobar Preferencias, Verificador, use-css, Copias de Trabajo, Llamar a Revisores, limpiar-pruebas, Escribir el Resumen y Llenar las Plantillas, y Gestión de Pasos al empezar y al cerrar el paso. Gestión de Pasos sigue Gestión de Contactos al anotar quién confirma un criterio, que está en el dibujo de «Revisar e incluir». realizar-cambio sigue Comprobar Preferencias, Copias de Trabajo, Llamar a Revisores, limpiar-pruebas, Escribir el Resumen y Llenar las Plantillas. realizar-cambio y realizar-ajuste también siguen Gestión de Ideas si el Director pide realizar una idea aprobada. Llamar a Revisores sigue Revisores. realizar-paso, realizar-cambio y los revisores leen las bases del proyecto. El ajuste lee la entrada y el documento dueño si parte de una idea aprobada.</desc>
+				<desc id="descripcion-implementar">realizar-paso sigue Comprobar Preferencias, Verificador, use-css, Copias de Trabajo, Implementar Software, Llamar a Revisores, limpiar-pruebas, Escribir el Resumen y Llenar las Plantillas, y Gestión de Pasos al empezar y al cerrar el paso. Gestión de Pasos sigue Gestión de Contactos al anotar quién confirma un criterio, que está en el dibujo de «Revisar e incluir». realizar-cambio sigue Comprobar Preferencias, Copias de Trabajo, Implementar Software, Llamar a Revisores, limpiar-pruebas, Escribir el Resumen, Llenar las Plantillas, incluir-idea antes del plan para revisar las bases (y terminarla con el Director si choca, hay preguntas abiertas o, cuando no viene de Ideas Aprobadas, amerita cuestionarlo), y Gestión de Bases (y Gestión de Decisiones, si corresponde) cuando actualiza las bases. realizar-cambio y realizar-ajuste también siguen Gestión de Ideas si el Director pide realizar una idea aprobada, y Gestión de Ideas sigue Gestión de Bases al trasladar una idea realizada. Llamar a Revisores envía Revisores y Revisar Software juntos, y Revisar Software referencia a Revisores. realizar-paso, realizar-cambio y los revisores leen las bases del proyecto. El ajuste lee la entrada y el documento dueño si parte de una idea aprobada.</desc>
 				<defs>
 					<marker id="cabeza-implementar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="cabeza-flecha" d="M2 1L8 5L2 9"/></marker>
 				</defs>
@@ -191,19 +112,26 @@
 				<line class="flecha" x1="260" y1="120" x2="436" y2="256" marker-end="url(#cabeza-implementar)"/>
 				<line class="flecha" x1="260" y1="120" x2="436" y2="310" marker-end="url(#cabeza-implementar)"/>
 				<line class="flecha" x1="260" y1="120" x2="436" y2="364" marker-end="url(#cabeza-implementar)"/>
+				<line class="flecha" x1="260" y1="120" x2="436" y2="418" marker-end="url(#cabeza-implementar)"/>
 				<line class="flecha flecha-segunda" x1="260" y1="256" x2="436" y2="46" marker-end="url(#cabeza-implementar)"/>
 				<line class="flecha flecha-segunda" x1="260" y1="256" x2="436" y2="208" marker-end="url(#cabeza-implementar)"/>
 				<line class="flecha flecha-segunda" x1="260" y1="256" x2="436" y2="262" marker-end="url(#cabeza-implementar)"/>
 				<line class="flecha flecha-segunda" x1="260" y1="256" x2="436" y2="316" marker-end="url(#cabeza-implementar)"/>
 				<line class="flecha flecha-segunda" x1="260" y1="256" x2="436" y2="370" marker-end="url(#cabeza-implementar)"/>
-				<line class="flecha" x1="260" y1="120" x2="436" y2="418" marker-end="url(#cabeza-implementar)"/>
 				<line class="flecha flecha-segunda" x1="260" y1="256" x2="436" y2="424" marker-end="url(#cabeza-implementar)"/>
-				<line class="flecha" x1="260" y1="120" x2="436" y2="470" marker-end="url(#cabeza-implementar)"/>
+				<line class="flecha" x1="260" y1="120" x2="436" y2="472" marker-end="url(#cabeza-implementar)"/>
 				<line class="flecha flecha-segunda" x1="260" y1="256" x2="436" y2="478" marker-end="url(#cabeza-implementar)"/>
-				<line class="flecha" x1="660" y1="256" x2="756" y2="256" marker-end="url(#cabeza-implementar)"/>
-				<path class="flecha" d="M840 276V476H664" marker-end="url(#cabeza-implementar)"/> <!-- Los revisores leen Diseño.md si el cambio toca la interfaz. -->
+				<line class="flecha" x1="260" y1="120" x2="436" y2="524" marker-end="url(#cabeza-implementar)"/>
+				<line class="flecha flecha-segunda" x1="260" y1="256" x2="436" y2="532" marker-end="url(#cabeza-implementar)"/>
+				<line class="flecha flecha-segunda" x1="260" y1="256" x2="436" y2="588" marker-end="url(#cabeza-implementar)"/>
+				<line class="flecha flecha-segunda" x1="260" y1="256" x2="436" y2="642" marker-end="url(#cabeza-implementar)"/>
+				<line class="flecha" x1="660" y1="306" x2="746" y2="306" marker-end="url(#cabeza-implementar)"/>
+				<line class="flecha" x1="660" y1="316" x2="746" y2="368" marker-end="url(#cabeza-implementar)"/> <!-- Llamar a Revisores envía también el archivo de revisión del área (Revisar Software.md). -->
+				<line class="flecha" x1="836" y1="348" x2="836" y2="334" marker-end="url(#cabeza-implementar)"/> <!-- Revisar Software complementa y referencia a Revisores.md. -->
+				<path class="flecha" d="M836 388V530H664" marker-end="url(#cabeza-implementar)"/> <!-- Los revisores leen Diseño.md si el cambio toca la interfaz. -->
 				<path class="flecha flecha-segunda" d="M40 256H18V456H36" marker-end="url(#cabeza-implementar)"/>
 				<line class="flecha" x1="150" y1="392" x2="150" y2="432" marker-end="url(#cabeza-implementar)"/>
+				<line class="flecha" x1="260" y1="456" x2="436" y2="648" marker-end="url(#cabeza-implementar)"/> <!-- Gestión de Ideas sigue Gestión de Bases al trasladar una idea realizada. -->
 				<rect class="caja caja-archivo" x="40" y="436" width="220" height="40" rx="6"/>
 				<text class="texto-titulo" x="150" y="456" text-anchor="middle" dominant-baseline="central">Gestión de Ideas.md</text>
 				<path class="flecha" d="M40 106H8V516H36" marker-end="url(#cabeza-implementar)"/> <!-- realizar-paso sigue Gestión de Pasos al empezar y al cerrar el paso. -->
@@ -227,43 +155,55 @@
 				<rect class="caja caja-archivo" x="440" y="182" width="220" height="40" rx="6"/>
 				<text class="texto-titulo" x="550" y="202" text-anchor="middle" dominant-baseline="central">Copias de Trabajo.md</text>
 				<rect class="caja caja-archivo" x="440" y="236" width="220" height="40" rx="6"/>
-				<text class="texto-titulo" x="550" y="256" text-anchor="middle" dominant-baseline="central">Llamar a Revisores.md</text>
-				<rect class="caja caja-habilidad" x="440" y="290" width="220" height="40" rx="6"/>
-				<text class="texto-titulo texto-titulo-habilidad" x="550" y="310" text-anchor="middle" dominant-baseline="central">limpiar-pruebas</text>
-				<rect class="caja caja-archivo" x="440" y="344" width="220" height="40" rx="6"/>
-				<text class="texto-titulo" x="550" y="364" text-anchor="middle" dominant-baseline="central">Escribir el Resumen.md</text>
-				<rect class="caja caja-archivo" x="760" y="236" width="160" height="40" rx="6"/>
-				<text class="texto-titulo" x="840" y="256" text-anchor="middle" dominant-baseline="central">Revisores.md</text>
-				<rect class="caja caja-archivo" x="440" y="398" width="220" height="40" rx="6"/> <!-- Solo si el trabajo toca la interfaz. -->
-				<text class="texto-titulo" x="550" y="418" text-anchor="middle" dominant-baseline="central">Llenar las Plantillas.md</text>
-				<rect class="caja caja-bases" x="440" y="452" width="220" height="48" rx="6"/>
-				<text class="texto-titulo texto-titulo-bases" x="550" y="467" text-anchor="middle" dominant-baseline="central">Bases del proyecto</text>
-				<text class="texto-secundario-bases" x="550" y="485" text-anchor="middle" dominant-baseline="central">Pasos, Diseño y más</text>
-				<rect class="caja caja-habilidad" x="215" y="578" width="12" height="12" rx="2"/> <!-- Leyenda de colores, igual en los tres dibujos. -->
-				<text class="texto-leyenda" x="233" y="584" dominant-baseline="central">Habilidad</text>
-				<rect class="caja caja-archivo" x="325" y="578" width="12" height="12" rx="2"/>
-				<text class="texto-leyenda" x="343" y="584" dominant-baseline="central">Archivo con instrucciones comunes</text>
-				<rect class="caja caja-bases" x="550" y="578" width="12" height="12" rx="2"/>
-				<text class="texto-leyenda" x="568" y="584" dominant-baseline="central">Documentos de cada proyecto</text>
+				<text class="texto-titulo" x="550" y="256" text-anchor="middle" dominant-baseline="central">Implementar Software.md</text>
+				<rect class="caja caja-archivo" x="440" y="290" width="220" height="40" rx="6"/>
+				<text class="texto-titulo" x="550" y="310" text-anchor="middle" dominant-baseline="central">Llamar a Revisores.md</text>
+				<rect class="caja caja-habilidad" x="440" y="344" width="220" height="40" rx="6"/>
+				<text class="texto-titulo texto-titulo-habilidad" x="550" y="364" text-anchor="middle" dominant-baseline="central">limpiar-pruebas</text>
+				<rect class="caja caja-archivo" x="440" y="398" width="220" height="40" rx="6"/>
+				<text class="texto-titulo" x="550" y="418" text-anchor="middle" dominant-baseline="central">Escribir el Resumen.md</text>
+				<rect class="caja caja-archivo" x="750" y="290" width="172" height="40" rx="6"/>
+				<text class="texto-titulo" x="836" y="310" text-anchor="middle" dominant-baseline="central">Revisores.md</text>
+				<rect class="caja caja-archivo" x="750" y="348" width="172" height="40" rx="6"/>
+				<text class="texto-titulo" x="836" y="368" text-anchor="middle" dominant-baseline="central">Revisar Software.md</text>
+				<rect class="caja caja-archivo" x="440" y="452" width="220" height="40" rx="6"/> <!-- Solo si el trabajo toca la interfaz. -->
+				<text class="texto-titulo" x="550" y="472" text-anchor="middle" dominant-baseline="central">Llenar las Plantillas.md</text>
+				<rect class="caja caja-bases" x="440" y="506" width="220" height="48" rx="6"/>
+				<text class="texto-titulo texto-titulo-bases" x="550" y="521" text-anchor="middle" dominant-baseline="central">Bases del proyecto</text>
+				<text class="texto-secundario-bases" x="550" y="539" text-anchor="middle" dominant-baseline="central">Pasos, Diseño y más</text>
+				<rect class="caja caja-habilidad" x="440" y="568" width="220" height="40" rx="6"/> <!-- Antes del plan de un cambio, para revisar las bases y resolver choques o dudas. -->
+				<text class="texto-titulo texto-titulo-habilidad" x="550" y="588" text-anchor="middle" dominant-baseline="central">incluir-idea</text>
+				<rect class="caja caja-archivo" x="440" y="622" width="220" height="40" rx="6"/> <!-- Solo si el cambio actualiza las bases. -->
+				<text class="texto-titulo" x="550" y="642" text-anchor="middle" dominant-baseline="central">Gestión de Bases.md</text>
+				<rect class="caja caja-habilidad" x="215" y="700" width="12" height="12" rx="2"/> <!-- Leyenda de colores, igual en los tres dibujos. -->
+				<text class="texto-leyenda" x="233" y="706" dominant-baseline="central">Habilidad</text>
+				<rect class="caja caja-archivo" x="325" y="700" width="12" height="12" rx="2"/>
+				<text class="texto-leyenda" x="343" y="706" dominant-baseline="central">Archivo con instrucciones comunes</text>
+				<rect class="caja caja-bases" x="550" y="700" width="12" height="12" rx="2"/>
+				<text class="texto-leyenda" x="568" y="706" dominant-baseline="central">Documentos de cada proyecto</text>
 			</svg>
 		</section>
 		<section>
 			<h2>Revisar e incluir</h2>
 			<svg class="diagrama" viewBox="0 0 940 496" role="img" aria-labelledby="titulo-revisar descripcion-revisar"> <!-- Las habilidades que revisan o incluyen, con lo que leen y siguen. -->
 				<title id="titulo-revisar">Lo que siguen las habilidades que revisan o incluyen</title>
-				<desc id="descripcion-revisar">revisar-y-corregir sigue Comprobar Preferencias y Llamar a Revisores, que sigue Revisores. revisar-bases, revisar-codigo-vs-bases, incluir-idea, iniciar-subproyecto y crear-paso siguen Comprobar Bases y leen las bases del proyecto. incluir-idea sigue Gestión de Ideas al registrar una idea, y crear-paso, al trasladar la que convierte en paso. incluir-idea sigue Gestión de Tareas al guardar una tarea, y Gestión de Tareas sigue Gestión de Contactos al anotar quién la completó. Gestión de Ideas e iniciar-subproyecto siguen Gestión de Decisiones al registrar una decisión. limpiar-pruebas no sigue nada.</desc>
+				<desc id="descripcion-revisar">revisar-y-corregir sigue Comprobar Preferencias y Llamar a Revisores, que envía Revisores y Revisar Software juntos (y Revisar Software referencia a Revisores), y al final comprueba las bases relacionadas y sigue Gestión de Bases (y Gestión de Decisiones, si corresponde) cuando las actualiza. revisar-bases, revisar-codigo-vs-bases, incluir-idea, iniciar-subproyecto y crear-paso siguen Gestión de Bases y leen las bases del proyecto. incluir-idea sigue Gestión de Ideas al registrar una idea, y crear-paso, al trasladar la que convierte en paso. Gestión de Ideas también sigue Gestión de Bases al trasladar una idea realizada. incluir-idea sigue Gestión de Tareas al guardar una tarea, y Gestión de Tareas sigue Gestión de Contactos al anotar quién la completó. Gestión de Ideas e iniciar-subproyecto siguen Gestión de Decisiones al registrar una decisión. limpiar-pruebas no sigue nada.</desc>
 				<defs>
 					<marker id="cabeza-revisar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="cabeza-flecha" d="M2 1L8 5L2 9"/></marker>
 				</defs>
 				<line class="flecha" x1="260" y1="67" x2="436" y2="40" marker-end="url(#cabeza-revisar)"/>
 				<line class="flecha" x1="260" y1="67" x2="436" y2="94" marker-end="url(#cabeza-revisar)"/>
+				<line class="flecha" x1="260" y1="67" x2="436" y2="180" marker-end="url(#cabeza-revisar)"/>
+				<line class="flecha" x1="260" y1="67" x2="436" y2="242" marker-end="url(#cabeza-revisar)"/>
 				<line class="flecha" x1="260" y1="132" x2="436" y2="186" marker-end="url(#cabeza-revisar)"/>
 				<line class="flecha" x1="260" y1="192" x2="436" y2="192" marker-end="url(#cabeza-revisar)"/>
 				<line class="flecha" x1="260" y1="252" x2="436" y2="198" marker-end="url(#cabeza-revisar)"/>
 				<line class="flecha" x1="260" y1="132" x2="436" y2="248" marker-end="url(#cabeza-revisar)"/>
 				<line class="flecha" x1="260" y1="192" x2="436" y2="256" marker-end="url(#cabeza-revisar)"/>
 				<line class="flecha" x1="260" y1="252" x2="436" y2="264" marker-end="url(#cabeza-revisar)"/>
-				<line class="flecha" x1="660" y1="94" x2="756" y2="94" marker-end="url(#cabeza-revisar)"/>
+				<line class="flecha" x1="660" y1="90" x2="746" y2="90" marker-end="url(#cabeza-revisar)"/>
+				<line class="flecha" x1="660" y1="100" x2="746" y2="152" marker-end="url(#cabeza-revisar)"/> <!-- Llamar a Revisores envía también Revisar Software.md. -->
+				<line class="flecha" x1="836" y1="132" x2="836" y2="118" marker-end="url(#cabeza-revisar)"/> <!-- Revisar Software complementa y referencia a Revisores.md. -->
 				<rect class="caja caja-habilidad" x="40" y="45" width="220" height="44" rx="8"/>
 				<text class="texto-titulo texto-titulo-habilidad" x="150" y="67" text-anchor="middle" dominant-baseline="central">revisar-y-corregir</text>
 				<rect class="caja caja-habilidad" x="40" y="110" width="220" height="44" rx="8"/>
@@ -301,9 +241,11 @@
 				<rect class="caja caja-archivo" x="440" y="74" width="220" height="40" rx="6"/>
 				<text class="texto-titulo" x="550" y="94" text-anchor="middle" dominant-baseline="central">Llamar a Revisores.md</text>
 				<rect class="caja caja-archivo" x="440" y="172" width="220" height="40" rx="6"/>
-				<text class="texto-titulo" x="550" y="192" text-anchor="middle" dominant-baseline="central">Comprobar Bases.md</text>
-				<rect class="caja caja-archivo" x="760" y="74" width="160" height="40" rx="6"/>
-				<text class="texto-titulo" x="840" y="94" text-anchor="middle" dominant-baseline="central">Revisores.md</text>
+				<text class="texto-titulo" x="550" y="192" text-anchor="middle" dominant-baseline="central">Gestión de Bases.md</text>
+				<rect class="caja caja-archivo" x="750" y="74" width="172" height="40" rx="6"/>
+				<text class="texto-titulo" x="836" y="94" text-anchor="middle" dominant-baseline="central">Revisores.md</text>
+				<rect class="caja caja-archivo" x="750" y="132" width="172" height="40" rx="6"/>
+				<text class="texto-titulo" x="836" y="152" text-anchor="middle" dominant-baseline="central">Revisar Software.md</text>
 				<rect class="caja caja-bases" x="440" y="238" width="220" height="48" rx="6"/>
 				<text class="texto-titulo texto-titulo-bases" x="550" y="253" text-anchor="middle" dominant-baseline="central">Bases del proyecto</text>
 				<text class="texto-secundario-bases" x="550" y="271" text-anchor="middle" dominant-baseline="central">Todas</text>
@@ -364,18 +306,19 @@
 				</thead>
 				<tbody>
 					<tr><td><code>realizar-paso</code></td><td>El paso en <code>Pasos Pendientes.md</code>, el <code>Glosario</code>, lo que necesite de las demás y, si la etapa toca la interfaz, <code>Diseño.md</code></td><td>Cierra el paso como dice <code>Gestión de Pasos.md</code>: lo mueve con su fecha de cierre a <code>Pasos Terminados.md</code> o, si le falta un criterio que confirma una persona, marca los demás y lo deja abierto. Antes del plan, resuelve con el Director, por <code>incluir-idea</code>, lo que el paso tenga en «Falta definir», y completa con él lo que falte de <code>Diseño.md</code>, si él quiere. Lo demás se lo propone al Director</td></tr>
-					<tr><td><code>realizar-cambio</code></td><td>Lo que necesite, para saber si el cambio cabe y, si toca la interfaz, <code>Diseño.md</code></td><td>Lo que falte de <code>Diseño.md</code>, con el Director, si él quiere. Si el cambio parte de <code>Ideas Aprobadas.md</code>, traslada la idea al documento dueño</td></tr>
+					<tr><td><code>realizar-cambio</code></td><td>Las bases que lee <code>incluir-idea</code> antes del plan y, si toca la interfaz, <code>Diseño.md</code></td><td>Lo que falte de <code>Diseño.md</code>, con el Director, si él quiere. Si choca, tiene preguntas abiertas o, cuando no viene de <code>Ideas Aprobadas.md</code>, amerita cuestionarlo, termina <code>incluir-idea</code> con el Director y solo sigue si él aprueba realizarla ahora. Si la idea está en <code>Ideas Aprobadas.md</code> (de antes o de esa conversación), la traslada al documento dueño al terminar. Si no y se justifica, actualiza el documento dueño y, si corresponde, <code>Decisiones.md</code> (y antes de verificar si el Verificador compara ese valor contra el código)</td></tr>
 					<tr><td><code>realizar-ajuste</code></td><td>La entrada y el documento dueño si el Director pide realizar una idea aprobada</td><td>En ese caso, traslada la idea al documento dueño</td></tr>
-					<tr><td>Los revisores, con <code>Revisores.md</code></td><td>Si el cambio toca la interfaz, <code>Diseño.md</code>. El de Plan recibe además el paso de <code>Pasos Pendientes.md</code></td><td>Nada: solo leen</td></tr>
-					<tr><td><code>incluir-idea</code></td><td>El <code>Leeme.md</code>, lo relacionado con la idea, <code>Decisiones.md</code>, <code>Ideas por Decidir.md</code>, <code>Ideas Aprobadas.md</code>, <code>Tareas Pendientes.md</code>, <code>Ideas Descartadas.md</code> y <code>Glosario.md</code></td><td><code>Ideas por Decidir.md</code>, <code>Ideas Aprobadas.md</code> o <code>Ideas Descartadas.md</code>, según lo que decida el Director. Al aprobar una idea, la IA deja una referencia en el documento dueño, salvo que ya esté hecha o que escribirla sea todo lo que pide: entonces la escribe de una vez en él. Las tareas van en <code>Tareas Pendientes.md</code>.</td></tr>
-					<tr><td><code>iniciar-subproyecto</code></td><td>El <code>Leeme.md</code> y lo que haya del tema del subproyecto</td><td>Crea su carpeta, con su <code>Leeme.md</code>, su <code>Justificación.md</code> y sus <code>Decisiones.md</code>, le muda lo que ya había del tema y lo agrega al índice y a las <code>Decisiones.md</code> de arriba</td></tr>
+					<tr><td>Los revisores, con <code>Revisores.md</code> y <code>Revisar Software.md</code></td><td>Si el cambio toca la interfaz, <code>Diseño.md</code>. El de Plan recibe además el paso de <code>Pasos Pendientes.md</code></td><td>Nada: solo leen</td></tr>
+					<tr><td><code>incluir-idea</code></td><td>El <code>Índice.md</code>, lo relacionado con la idea, <code>Decisiones.md</code>, <code>Ideas por Decidir.md</code>, <code>Ideas Aprobadas.md</code>, <code>Tareas Pendientes.md</code>, <code>Ideas Descartadas.md</code> y <code>Glosario.md</code></td><td><code>Ideas por Decidir.md</code>, <code>Ideas Aprobadas.md</code> o <code>Ideas Descartadas.md</code>, según lo que decida el Director. Al aprobar una idea, la IA deja una referencia en el documento dueño, salvo que ya esté hecha o que escribirla sea todo lo que pide: entonces la escribe de una vez en él. Las tareas van en <code>Tareas Pendientes.md</code>.</td></tr>
+					<tr><td><code>iniciar-subproyecto</code></td><td>El <code>Índice.md</code> y lo que haya del tema del subproyecto</td><td>Crea su carpeta, con su <code>Índice.md</code>, su <code>Justificación.md</code> y sus <code>Decisiones.md</code>, le muda lo que ya había del tema y lo agrega al índice y a las <code>Decisiones.md</code> de arriba</td></tr>
 					<tr><td><code>crear-paso</code></td><td>La idea en <code>Ideas Aprobadas.md</code>, su documento dueño, las demás ideas aprobadas, <code>Tareas Pendientes.md</code>, <code>Pasos Pendientes.md</code> y <code>Pasos Terminados.md</code></td><td>Propone qué otras ideas y tareas van en el mismo paso. Con la aprobación del Director, anota los pasos en <code>Pasos Pendientes.md</code>, traslada las ideas a sus documentos dueños y saca de <code>Tareas Pendientes.md</code> las tareas puntuales que entraron. También corrige un paso que no cumple la definición, o le suma una idea</td></tr>
-					<tr><td><code>revisar-bases</code></td><td>Todas, desde su <code>Leeme.md</code>, excepto <code>Ideas por Decidir.md</code></td><td>Nada: lo que el Director acepte va por <code>incluir-idea</code></td></tr>
-					<tr><td><code>revisar-codigo-vs-bases</code></td><td>Todos los documentos de <code>Bases</code>, empezando por <code>Leeme.md</code>, excepto los archivos de ideas y <code>Pasos Terminados.md</code>. De <code>Pasos Pendientes.md</code> saca lo que falta construir, que no cuenta como diferencia.</td><td>Nada: lo que el Director acepte va por <code>incluir-idea</code></td></tr>
+					<tr><td><code>revisar-bases</code></td><td>Todas, desde su <code>Índice.md</code>, excepto <code>Ideas por Decidir.md</code></td><td>Nada: lo que el Director acepte va por <code>incluir-idea</code></td></tr>
+					<tr><td><code>revisar-codigo-vs-bases</code></td><td>Todos los documentos de <code>Bases</code>, empezando por <code>Índice.md</code>, excepto los archivos de ideas y <code>Pasos Terminados.md</code>. De <code>Pasos Pendientes.md</code> saca lo que falta construir, que no cuenta como diferencia.</td><td>Nada: lo que el Director acepte va por <code>incluir-idea</code></td></tr>
 					<tr><td><code>explorar-marca</code></td><td>Para qué existe el proyecto, para quién es y con qué carácter</td><td>Por <code>incluir-idea</code>, <code>Diseño.md</code>. Copia la opción elegida en <code>Bases/Diseño/</code></td></tr>
 					<tr><td><code>explorar-diseno-web</code></td><td><code>Diseño.md</code> y para quién es el proyecto</td><td>Lo que falte de <code>Diseño.md</code>, con el Director, si él quiere. Por <code>incluir-idea</code>, <code>Diseño.md</code>. Copia la opción elegida en <code>Bases/Diseño/</code></td></tr>
 					<tr><td><code>crear-logo</code> (borrador)</td><td><code>Diseño.md</code></td><td>Su sección «El logo»</td></tr>
-					<tr><td><code>limpiar-pruebas</code>, <code>revisar-y-corregir</code>, <code>use-css</code> y <code>usar-computador</code></td><td>Nada: no las usan</td><td>Nada</td></tr>
+					<tr><td><code>revisar-y-corregir</code></td><td>Busca en las bases lo relacionado con lo que cambió</td><td>Si justifica actualizarlas y no choca ni tiene preguntas abiertas, actualiza el documento dueño y, si corresponde, <code>Decisiones.md</code>. Si choca o hay dudas, no las edita y propone <code>incluir-idea</code></td></tr>
+					<tr><td><code>limpiar-pruebas</code>, <code>use-css</code> y <code>usar-computador</code></td><td>Nada: no las usan</td><td>Nada</td></tr>
 				</tbody>
 			</table>
 		</section>
@@ -388,10 +331,10 @@
 				</thead>
 				<tbody>
 					<tr><td><code>realizar-paso</code></td><td><code>crear-paso</code>, <code>incluir-idea</code> y <code>explorar-marca</code></td><td><code>crear-paso</code>, si el paso no cumple su definición. <code>incluir-idea</code>, al final, para corregir las bases o llevar la retroalimentación. <code>explorar-marca</code>, si el paso toca la interfaz y falta casi toda la marca.</td></tr>
-					<tr><td><code>realizar-cambio</code></td><td><code>incluir-idea</code>, <code>crear-paso</code> y después <code>realizar-paso</code>, o <code>explorar-marca</code></td><td>Las tres primeras, si el cambio no cabe en esa vía. <code>explorar-marca</code>, si el cambio toca la interfaz y falta casi toda la marca.</td></tr>
-					<tr><td><code>realizar-ajuste</code></td><td><code>realizar-cambio</code>, <code>incluir-idea</code>, <code>crear-paso</code> y después <code>realizar-paso</code>, o <code>revisar-y-corregir</code></td><td><code>realizar-cambio</code>, si no es un ajuste o crece. <code>incluir-idea</code>, <code>crear-paso</code> y <code>realizar-paso</code>, si toca la base de datos o la arquitectura. <code>revisar-y-corregir</code>, al final, si al Director le parece necesario que lo revise el Revisor Principal.</td></tr>
+					<tr><td><code>realizar-cambio</code></td><td><code>incluir-idea</code>, <code>crear-paso</code> y después <code>realizar-paso</code>, o <code>explorar-marca</code></td><td>Las tres primeras, si el cambio no cabe por tamaño, base de datos o arquitectura (o solo <code>crear-paso</code> y <code>realizar-paso</code> si ya actualizó las bases al resolver un choque). <code>explorar-marca</code>, si el cambio toca la interfaz y falta casi toda la marca.</td></tr>
+					<tr><td><code>realizar-ajuste</code></td><td><code>realizar-cambio</code>, <code>incluir-idea</code> o <code>revisar-y-corregir</code></td><td><code>realizar-cambio</code>, si hace falta una prueba nueva, toca la seguridad o lógica nueva repartida en varios archivos. <code>incluir-idea</code> (para tarea o para seguir a <code>crear-paso</code> y <code>realizar-paso</code>), si toca la base de datos o la arquitectura, o es un cambio grande que agrega una nueva característica completa. <code>revisar-y-corregir</code>, al final, después de varios ajustes.</td></tr>
 					<tr><td><code>incluir-idea</code></td><td><code>crear-paso</code></td><td>Si la idea encaja en un paso de la cola, o si ya le toca y conviene hacerla como paso.</td></tr>
-					<tr><td><code>revisar-y-corregir</code></td><td><code>realizar-cambio</code></td><td>Para las sugerencias que el Director quiera.</td></tr>
+					<tr><td><code>revisar-y-corregir</code></td><td><code>realizar-cambio</code> e <code>incluir-idea</code></td><td><code>realizar-cambio</code>, para las sugerencias que el Director quiera. <code>incluir-idea</code>, si al final encuentra un choque o una pregunta abierta en las bases.</td></tr>
 					<tr><td><code>revisar-bases</code></td><td><code>incluir-idea</code></td><td>Para las respuestas que el Director quiera incluir.</td></tr>
 					<tr><td><code>revisar-codigo-vs-bases</code></td><td><code>incluir-idea</code>, y después <code>realizar-cambio</code></td><td>Por cada diferencia que el Director decida corregir.</td></tr>
 					<tr><td><code>explorar-marca</code></td><td><code>incluir-idea</code>, <code>crear-logo</code> y <code>explorar-diseno-web</code></td><td>Al final, con la marca elegida.</td></tr>
@@ -413,7 +356,8 @@
 					<tr><td>Revisor de Puerta</td><td><code>realizar-paso</code></td><td>3 vueltas, <code>RevisorPuerta</code></td></tr>
 					<tr><td>Revisor Final</td><td><code>realizar-paso</code></td><td>5 vueltas, <code>RevisorFinal</code></td></tr>
 					<tr><td>Revisor Principal</td><td><code>revisar-y-corregir</code></td><td>5 vueltas, <code>RevisarYCorregir</code></td></tr>
-					<tr><td>Verificador, mientras se trabaja</td><td><code>realizar-paso</code>, <code>realizar-cambio</code>, <code>realizar-ajuste</code> y <code>revisar-y-corregir</code></td><td>10 vueltas, y avisa</td></tr>
+					<tr><td>Verificador, mientras se trabaja</td><td><code>realizar-paso</code>, <code>realizar-cambio</code> y <code>revisar-y-corregir</code></td><td>10 vueltas, y avisa</td></tr>
+					<tr><td>Comprobación de un ajuste</td><td><code>realizar-ajuste</code></td><td>3 vueltas, y avisa</td></tr>
 					<tr><td>Verificador, en la revisión integrada</td><td><code>realizar-paso</code></td><td>3 vueltas, y avisa</td></tr>
 					<tr><td>Verificador, después de limpiar</td><td><code>limpiar-pruebas</code></td><td>Sin número: si la limpieza lo rompe, se arregla o se deshace</td></tr>
 					<tr><td>Correcciones del plan</td><td><code>realizar-paso</code> y <code>realizar-cambio</code></td><td>El Director, si la parada <code>AprobarElPlan</code> está encendida</td></tr>

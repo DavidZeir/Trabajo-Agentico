@@ -17,7 +17,7 @@ Quitar algo del plan también es una idea, y pasa por este mismo proceso.
 ## 1. Leer antes de opinar
 
 - Las bases están en la carpeta `Bases`, en la raíz del proyecto. Si no existe, detente y avísale al Director.
-- Lee su índice (normalmente `Leeme.md`): cuál es el documento dueño de cada tema y dónde va cada cosa.
+- Lee su índice (normalmente `Índice.md`): cuál es el documento dueño de cada tema y dónde va cada cosa.
 - Lee los documentos relacionados con la idea, y también `Decisiones.md`, `Ideas Aprobadas.md`, `Ideas por Decidir.md`, `Tareas Pendientes.md`, `Ideas Descartadas.md` y `Glosario.md` si existen.
 - Busca las palabras clave de la idea en todos los `.md` de `Bases`, para encontrar lo relacionado que esté en otra parte.
 - Si la idea es de un subproyecto, con su propia carpeta dentro de `Bases`, lee sus documentos junto con los de las carpetas de arriba, como si fueran uno solo. La idea se escribe en su carpeta, y su documento dueño también es de su carpeta: si cambia un documento de arriba, es una idea de arriba, y va en las ideas de arriba. Y como un subproyecto solo agrega lo suyo, también choca con lo decidido si contradice las bases de arriba.
@@ -39,7 +39,7 @@ No hagas ningún cambio todavía. Responde corto, y solo con lo que aplique:
 
 Si es una tarea, el Director decide la clasificación a partir de tu propuesta. Si es periódica, sugiere una frecuencia cuando tengas motivos para hacerlo.
 
-Si es una idea, cierra tu retroalimentación preguntando «¿Quieres que sea una idea aprobada o una idea por decidir? ¿Con qué prioridad?». Las ideas que se guardan en `Ideas por Decidir.md` o en `Ideas Aprobadas.md` llevan prioridad alta, media o baja. El Director puede decidir en ese momento, cambiar lo que había sugerido o seguir conversando. Si quiere seguir, continúa afinando la idea con él y espera su decisión antes de escribir en las bases.
+Si es una idea, cierra tu retroalimentación preguntando «¿Quieres que sea una idea aprobada o una idea por decidir? ¿Con qué prioridad?». Las ideas que se guardan en `Ideas por Decidir.md` o en `Ideas Aprobadas.md` llevan prioridad alta, media o baja. El Director puede decidir en ese momento, cambiar lo que había sugerido o seguir conversando. Si quiere seguir, continúa afinando la idea con él y espera su decisión antes de escribir en las bases. Antes de registrar una idea como aprobada, resuelve con el Director las contradicciones, las repeticiones, lo ya descartado y los huecos de lógica de fondo (una idea aprobada sí puede conservar preguntas abiertas ya identificadas, y una por decidir, la duda que se quiere retomar).
 
 ## 3. Escribir
 
@@ -52,6 +52,6 @@ Si es una idea, cierra tu retroalimentación preguntando «¿Quieres que sea una
 ## 4. Cerrar
 
 - Busca otra vez las palabras clave en todos los documentos de `Bases`, y corrige lo que haya quedado contradicho o desactualizado.
-- Comprueba las citas de las bases, como dice `<Trabajo Agéntico>/Habilidades/Comprobar Bases.md`.
+- Comprueba las citas de las bases, como dice «Comprobar las citas», en `<Trabajo Agéntico>/Habilidades/Gestión de Bases.md`.
 - No prepares los cambios: el Director revisa el diff y decide cuándo prepararlos.
 - Resume en pocas líneas qué cambió y en qué archivos.

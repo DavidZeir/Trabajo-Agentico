@@ -1,201 +1,18 @@
 <!doctype html>
-<html lang="es"> <!-- Vista solo para el Director, dibujada desde Realizar Paso.md: las IAs leen el .md y no este archivo, salvo para volver a dibujarlo cuando el .md cambie. -->
+<html lang="es"> <!-- Vista solo para el Director, dibujada a partir de Habilidades/realizar-paso/Software.md y Realizar Paso.md: las IAs no leen este archivo, salvo para volver a dibujarlo cuando cambien. -->
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>Realizar Paso</title>
+	<link rel="stylesheet" href="Diagramas.css">
 	<style>
-		@layer base, variables, semantica, utilidad, semantica_local, utilidad_local, excepciones; /* Orden de las capas de USE, declarado aquí porque esta página no tiene un CSS global. */
-
-		@layer base {
-
-			:root { /* Base: deja que el navegador use sus colores claros u oscuros según el sistema del Director. */
-				color-scheme: light dark;
-			}
-
-			body { /* Base: fondo y texto del sistema, que cambian solos entre el modo claro y el oscuro. */
-				margin: 0;
-				background: Canvas;
-				color: CanvasText;
-				font-family: system-ui, 'Segoe UI', sans-serif;
-			}
-
-		}
-
 		@layer semantica_local {
 
-			.flujo { /* Contenedor raíz de la página: centra el contenido y declara los colores locales de los diagramas, por eso va en la capa local semántica. */
-				--flujo-texto: #2C2C2A;
-				--flujo-texto-secundario: #5F5E5A;
-				--flujo-linea: #888780;
-				--flujo-neutro-fondo: #F1EFE8;
-				--flujo-neutro-borde: #B4B2A9;
-				--flujo-director-fondo: #EEEDFE;
-				--flujo-director-borde: #534AB7;
-				--flujo-director-titulo: #3C3489;
-				--flujo-director-secundario: #534AB7;
-				--flujo-misma-empresa-fondo: #E1F5EE;
-				--flujo-misma-empresa-borde: #0F6E56;
-				--flujo-misma-empresa-titulo: #085041;
-				--flujo-misma-empresa-secundario: #0F6E56;
-				--flujo-otra-empresa-fondo: #FAECE7;
-				--flujo-otra-empresa-borde: #993C1D;
-				--flujo-otra-empresa-titulo: #712B13;
-				--flujo-otra-empresa-secundario: #993C1D;
-				--flujo-preferencia-fondo: #FAEEDA;
-				--flujo-preferencia-borde: #BA7517;
-				--flujo-preferencia-texto: #633806;
-				max-width: 980px;
-				margin-inline: auto;
-				padding: 24px 16px 48px;
-				line-height: 1.6;
+			.flujo { /* Extensión local de Realizar Paso: solo agrega la variante de parada apagada, que no existe en los demás diagramas. */
 
-				@media (prefers-color-scheme: dark) { /* Modo oscuro: fondos oscuros con bordes y textos claros de la misma familia de color, para que todo se siga leyendo. */
-					--flujo-texto: #F1EFE8;
-					--flujo-texto-secundario: #B4B2A9;
-					--flujo-linea: #888780;
-					--flujo-neutro-fondo: #2C2C2A;
-					--flujo-neutro-borde: #5F5E5A;
-					--flujo-director-fondo: #3C3489;
-					--flujo-director-borde: #AFA9EC;
-					--flujo-director-titulo: #EEEDFE;
-					--flujo-director-secundario: #CECBF6;
-					--flujo-misma-empresa-fondo: #085041;
-					--flujo-misma-empresa-borde: #5DCAA5;
-					--flujo-misma-empresa-titulo: #E1F5EE;
-					--flujo-misma-empresa-secundario: #9FE1CB;
-					--flujo-otra-empresa-fondo: #712B13;
-					--flujo-otra-empresa-borde: #F0997B;
-					--flujo-otra-empresa-titulo: #FAECE7;
-					--flujo-otra-empresa-secundario: #F5C4B3;
-					--flujo-preferencia-fondo: #633806;
-					--flujo-preferencia-borde: #EF9F27;
-					--flujo-preferencia-texto: #FAEEDA;
-				}
-
-				& h1 { /* Título de la página, más liviano que el del navegador para que no compita con los diagramas. */
-					font-size: 22px;
-					font-weight: 500;
-				}
-
-				& h2 { /* Título de cada diagrama, más chico que el de la página y con aire arriba para separar los dos diagramas. */
-					margin-block: 32px 8px;
-					font-size: 18px;
-					font-weight: 500;
-				}
-
-				& .diagrama { /* Cada diagrama ocupa todo el ancho disponible y conserva su proporción. */
-					display: block;
-					width: 100%;
-					height: auto;
-				}
-
-				& .caja { /* Base de todas las cajas de los diagramas: solo fija el borde fino, el color lo ponen sus variantes. */
-					stroke-width: 0.5;
-				}
-
-				& .caja-director { /* Variante de caja para lo que hace el Director: encabezado, aprobaciones, revisiones y leyenda. */
-					fill: var(--flujo-director-fondo);
-					stroke: var(--flujo-director-borde);
-				}
-
-				& .caja-misma-empresa { /* Variante de caja para las IAs de la misma empresa del Líder, sea Claude o Codex: el Líder, los Implementadores y la sesión de un cambio. */
-					fill: var(--flujo-misma-empresa-fondo);
-					stroke: var(--flujo-misma-empresa-borde);
-				}
-
-				& .caja-otra-empresa { /* Variante de caja para los revisores, que por lo general son la IA de la otra empresa. */
-					fill: var(--flujo-otra-empresa-fondo);
-					stroke: var(--flujo-otra-empresa-borde);
-				}
-
-				& .caja-neutra { /* Variante de caja para el Verificador, que es un programa sin IA, y para las franjas de cada fase. */
-					fill: var(--flujo-neutro-fondo);
-					stroke: var(--flujo-neutro-borde);
-				}
-
-				& .texto-titulo { /* Base de los títulos dentro de las cajas: tamaño y peso iguales en todos los diagramas. */
-					fill: var(--flujo-texto);
-					font-size: 14px;
-					font-weight: 500;
-				}
-
-				& .texto-titulo-director { /* Variante de título sobre las cajas moradas, con el tono oscuro de su misma familia. */
-					fill: var(--flujo-director-titulo);
-				}
-
-				& .texto-titulo-misma-empresa { /* Variante de título sobre las cajas de la misma empresa. */
-					fill: var(--flujo-misma-empresa-titulo);
-				}
-
-				& .texto-titulo-otra-empresa { /* Variante de título sobre las cajas de la otra empresa. */
-					fill: var(--flujo-otra-empresa-titulo);
-				}
-
-				& .texto-secundario { /* Base del texto pequeño: subtítulos, mensajes entre actores, franjas, notas y leyenda. */
-					fill: var(--flujo-texto-secundario);
-					font-size: 12px;
-				}
-
-				& .texto-secundario-director { /* Variante de subtítulo sobre las cajas moradas. */
-					fill: var(--flujo-director-secundario);
-				}
-
-				& .texto-secundario-misma-empresa { /* Variante de subtítulo sobre las cajas de la misma empresa. */
-					fill: var(--flujo-misma-empresa-secundario);
-				}
-
-				& .texto-secundario-otra-empresa { /* Variante de subtítulo sobre las cajas de la otra empresa. */
-					fill: var(--flujo-otra-empresa-secundario);
-				}
-
-				& .linea-de-vida { /* Línea vertical punteada de cada actor, que marca su columna a lo largo del tiempo. */
-					fill: none;
-					stroke: var(--flujo-linea);
-					stroke-width: 0.5;
-					stroke-dasharray: 3 3;
-				}
-
-				& .flecha { /* Base de los mensajes entre actores: una línea continua es un pedido. */
-					fill: none;
-					stroke: var(--flujo-texto-secundario);
-					stroke-width: 1.2;
-				}
-
-				& .flecha-respuesta { /* Variante de flecha punteada: es la respuesta a un pedido. */
-					stroke-dasharray: 4 3;
-				}
-
-				& .cabeza-flecha { /* Punta abierta de las flechas, del mismo color que su línea. */
-					fill: none;
-					stroke: var(--flujo-texto-secundario);
-					stroke-width: 1.5;
-					stroke-linecap: round;
-					stroke-linejoin: round;
-				}
-
-				& .marco-ciclo { /* Recuadro punteado de un ciclo que se repite hasta cumplir su condición, o de un bloque que solo pasa si hace falta. */
-					fill: none;
-					stroke: var(--flujo-linea);
-					stroke-width: 0.5;
-					stroke-dasharray: 6 4;
-				}
-
-				& .caja-apagada { /* Variante de caja para una parada del Director que está apagada de forma predeterminada en sus preferencias: el borde punteado y el fondo tenue dicen que solo pasa si él la enciende. */
+				& .caja-apagada { /* Variante S+ local para una parada del Director apagada de forma predeterminada en sus preferencias; va en semántica local porque solo la usa este diagrama. */
 					fill-opacity: 0.4;
 					stroke-dasharray: 4 3;
-				}
-
-				& .bola-preferencia { /* Círculo que marca lo que el Director ajusta en sus preferencias, con un número que explica la lista de debajo del diagrama. Es local porque solo lo usan estos diagramas. */
-					fill: var(--flujo-preferencia-fondo);
-					stroke: var(--flujo-preferencia-borde);
-					stroke-width: 1;
-				}
-
-				& .texto-preferencia { /* Número dentro de la bola de una preferencia, con el tono oscuro de su misma familia de color. */
-					fill: var(--flujo-preferencia-texto);
-					font-size: 11px;
-					font-weight: 600;
 				}
 
 			}
@@ -207,14 +24,14 @@
 	<main class="flujo">
 		<h1>Realizar Paso</h1>
 		<p>Cada columna es un actor y el tiempo corre hacia abajo. Las flechas continuas son pedidos, y las punteadas, respuestas. Los recuadros punteados son ciclos que se repiten hasta cumplir su condición, o bloques que solo pasan si hace falta.</p>
-		<p>Las flechas al Verificador que dicen «completo» corren el Verificador completo, con todas las pruebas y la revisión de sus tipos. Las demás corren el Verificador ligero, que salta esa revisión, las pruebas de interfaz, las de errores ya arreglados y las pesadas, que son las pruebas que tardan más de 1 segundo.</p>
-		<p>Este diagrama se dibuja a partir de Realizar Paso.md, que es el que manda: si no coinciden, vale el .md.</p>
+		<p>Las flechas al Verificador que dicen «completo» corren el Verificador completo, con todas las pruebas y la revisión de sus tipos. Las demás corren el Verificador ligero, que salta esa revisión, las pruebas de interfaz, las de errores ya arreglados y las pesadas, que son las pruebas que tardan más de 0,3 segundos. En el primer paso con código de un proyecto o subproyecto, cada flecha al Verificador se omite mientras todavía no exista en la copia correspondiente.</p>
+		<p>Este diagrama se dibuja a partir de Habilidades/realizar-paso/Software.md y Realizar Paso.md: si hay diferencias en lo operativo, vale la habilidad, y en el resto, la explicación.</p>
 		<p>Muestra el área del software. Cada paso es de una sola área, y cada área tiene sus instrucciones en su propio archivo, en la carpeta de /realizar-paso.</p>
 		<section>
 			<h2>Cómo se realiza un paso</h2>
 			<svg class="diagrama" viewBox="0 0 940 4176" role="img" aria-labelledby="titulo-paso descripcion-paso"> <!-- Diagrama de secuencia con seis actores en columnas: un paso, desde su plan hasta su cierre. -->
 				<title id="titulo-paso">Quién habla con quién al realizar un paso</title>
-				<desc id="descripcion-paso">Realizar un paso: con /realizar-paso el Líder revisa que la rama principal no tenga cambios sin confirmar y que el paso cumpla la definición de paso, o le propone al Director corregirlo. Si el paso tiene «Falta definir», lo resuelve con el Director con /incluir-idea. Después escribe los planes, que revisa el Revisor de Plan y aprueba el Director, y luego las pruebas de aceptación, que corre para comprobar que fallan y que revisa el Revisor de Pruebas, hasta su techo de vueltas, sin pasar por el Director. Las pruebas se confirman en la rama de integración y quedan protegidas. Antes de las etapas, la rama principal tiene que pasar el Verificador completo. Cada etapa, en paralelo o en serie, la programa un Implementador en su propia rama y su propia copia de trabajo, que alista con npm run alistar: corre solo las pruebas enfocadas mientras programa, y las de interfaz solo en Chromium, mira la aplicación con capturas y registros, corre el Verificador ligero hasta que pase, con un techo de 10 vueltas, confirma en su rama y conversa con el Revisor de Etapa hasta que apruebe. Si necesita una decisión del Director, pregunta a través del Líder. En la puerta de cada etapa, el Líder vuelve a correr el Verificador ligero, corre las gemelas de sus pruebas de aceptación, con otros datos, si están encendidas, y llama al Revisor de Puerta, y corrige él mismo lo que encuentren, hasta que el revisor le da vía libre. Después la fusiona y corre el Verificador ligero sobre la integración. Con todas fusionadas corre el Verificador completo, y el Revisor Final revisa todo a ciegas. El Líder descarta lo que fue a propósito, discute lo teórico, que solo en la última vuelta puede pasar a sugerencias, y corrige lo demás. Al final limpia las pruebas con /limpiar-pruebas, incluidas las de aceptación, y corre el Verificador completo. Después escribe el resumen, que es el registro completo de lo que pasó, anota sus cifras en Métricas.csv y dibuja la vista del código. La fusión, que la hace el Líder, deja todo sin preparar en la rama principal, con los archivos del paso en Pasos/, y el Líder corre el Verificador completo sobre esa combinación. Después le enlaza al Director el resumen y la vista, sin repetir el resumen en el chat, y el Director lleva las correcciones que elija, una a una, a /incluir-idea. Después prepara, confirma, sube y despliega. Cuando el paso termina, da su retroalimentación, el Líder propone ajustes y reglas para el Verificador, revisa las bases contra el código, mueve la entrada de Pasos Pendientes.md al principio de la lista de Pasos Terminados.md, con la fecha y borra las copias de trabajo, las ramas y las respuestas de los revisores. Las bolas numeradas marcan lo que el Director ajusta en sus preferencias, y los recuadros punteados del Director, las paradas apagadas de forma predeterminada.</desc>
+				<desc id="descripcion-paso">Realizar un paso: con /realizar-paso el Líder revisa que la rama principal no tenga cambios sin confirmar y que el paso cumpla la definición de paso, o le propone al Director corregirlo. Si el paso tiene «Falta definir», lo resuelve con el Director con /incluir-idea. Después escribe los planes, que revisa el Revisor de Plan y aprueba el Director si AprobarElPlan está encendida, y luego, si algún criterio es comprobable por programa, las pruebas de aceptación, que corre para comprobar que fallan y que revisa el Revisor de Pruebas hasta su techo de vueltas (pasan por el Director solo si enciende RevisarLasPruebas). Las pruebas se confirman en la rama de integración y quedan protegidas. Antes de las etapas, si ya existe el Verificador, la rama principal tiene que pasar el Verificador completo. Cada etapa, en paralelo o en serie, la programa un Implementador en su propia rama y su propia copia de trabajo, que alista con npm run alistar (si ya existe): corre solo las pruebas enfocadas mientras programa, y las de interfaz solo en Chromium, mira la aplicación con capturas y registros, corre el Verificador ligero hasta que pase, con un techo de 10 vueltas, confirma en su rama y conversa con el Revisor de Etapa hasta que apruebe o llegue a su techo de vueltas. Si necesita una decisión del Director, pregunta a través del Líder. En la puerta de cada etapa, el Líder vuelve a correr el Verificador ligero, corre las gemelas de sus pruebas de aceptación, con otros datos, si están encendidas, y llama al Revisor de Puerta, y corrige él mismo lo que encuentren, hasta que el revisor apruebe o llegue a su techo de vueltas. Después la fusiona y corre el Verificador ligero sobre la integración. Con todas fusionadas corre el Verificador completo, y el Revisor Final revisa todo a ciegas. El Líder descarta lo que fue a propósito, corrige o discute los bloqueantes mientras queden vueltas (al llegar al techo, todo bloqueante pendiente va a hallazgos sin resolver, con los argumentos de los dos si hubo desacuerdo) y aplica las sugerencias que correspondan y deja para el Director las que requieren su decisión. Al final limpia las pruebas con /limpiar-pruebas, incluidas las de aceptación, y corre el Verificador completo. Después escribe el resumen con lo que el Director necesita para revisar y decidir, anota sus cifras en Métricas.csv y dibuja la vista del código. La fusión, que la hace el Líder, deja todo sin preparar en la rama principal, con los archivos del paso en Pasos/, y el Líder corre el Verificador completo sobre esa combinación. Después le enlaza al Director el resumen y la vista, sin repetir el resumen en el chat, y el Director lleva las correcciones que elija, una a una, a /incluir-idea. Si pide correcciones en la rama principal antes de confirmar, el Líder las hace ahí y vuelve a pasar el Verificador completo y el Revisor Final. Después prepara, confirma, sube y despliega. Cuando el paso termina, da su retroalimentación, el Líder propone ajustes y reglas para el Verificador, revisa las bases contra el código y, si no falta ninguna confirmación de una persona, mueve la entrada de Pasos Pendientes.md al principio de la lista de Pasos Terminados.md, con la fecha. Cuando el Director confirma los cambios en la rama principal, el Líder borra las copias de trabajo, las ramas y las respuestas de los revisores. Las bolas numeradas marcan lo que el Director ajusta en sus preferencias, y los recuadros punteados del Director, las paradas apagadas de forma predeterminada. En el primer paso con código de un proyecto o subproyecto, cada corrida de npm run alistar y del Verificador se omite mientras todavía no existan en la copia correspondiente.</desc>
 				<defs>
 					<marker id="cabeza-paso" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="cabeza-flecha" d="M2 1L8 5L2 9"/></marker>
 				</defs>
@@ -246,7 +63,7 @@
 				<text class="texto-titulo texto-titulo-otra-empresa" x="845" y="38" text-anchor="middle" dominant-baseline="central">Revisor Principal</text>
 				<text class="texto-secundario texto-secundario-otra-empresa" x="845" y="56" text-anchor="middle" dominant-baseline="central">Otra empresa</text>
 				<g><title>Preferencia: el programa, el modelo y el razonamiento del Revisor Principal, que puede ser de la misma empresa si hay una sola suscripción.</title><circle class="bola-preferencia" cx="913" cy="20" r="9"/><text class="texto-preferencia" x="913" y="20" text-anchor="middle" dominant-baseline="central">1</text></g>
-				<rect class="caja caja-neutra" x="20" y="88" width="900" height="22" rx="4"/> <!-- Punto 1: el plan principal y el de cada etapa, revisados por el Revisor de Plan hasta el visto bueno del Director. -->
+				<rect class="caja caja-neutra" x="20" y="88" width="900" height="22" rx="4"/> <!-- Plan: el plan principal y el de cada etapa, revisados por el Revisor de Plan hasta el visto bueno del Director. -->
 				<text class="texto-secundario" x="32" y="99" dominant-baseline="central">Planear el paso, con /realizar-paso</text>
 				<text class="texto-secundario" x="170" y="134" text-anchor="middle">/realizar-paso</text>
 				<line class="flecha" x1="99" y1="142" x2="241" y2="142" marker-end="url(#cabeza-paso)"/>
@@ -269,8 +86,8 @@
 				<g><title>Preferencia: aprobar el plan. Encendida o apagada, y de forma predeterminada está encendida.</title><circle class="bola-preferencia" cx="163" cy="364" r="9"/><text class="texto-preferencia" x="163" y="364" text-anchor="middle" dominant-baseline="central">2</text></g>
 				<text class="texto-secundario" x="170" y="452" text-anchor="middle">Aprobado</text>
 				<line class="flecha" x1="99" y1="460" x2="241" y2="460" marker-end="url(#cabeza-paso)"/>
-				<rect class="caja caja-neutra" x="20" y="476" width="900" height="22" rx="4"/> <!-- Punto 2: las pruebas de aceptación, que no pasan por el Director y que, después de confirmadas, nadie puede cambiar. -->
-				<text class="texto-secundario" x="32" y="487" dominant-baseline="central">Pruebas de aceptación</text>
+				<rect class="caja caja-neutra" x="20" y="476" width="900" height="22" rx="4"/> <!-- Pruebas de aceptación: no pasan por el Director por defecto y, después de confirmadas, quedan protegidas hasta la limpieza final. -->
+				<text class="texto-secundario" x="32" y="487" dominant-baseline="central">Pruebas de aceptación (si algún criterio es comprobable por programa)</text>
 				<rect class="marco-ciclo" x="20" y="512" width="900" height="188" rx="6"/> <!-- Ciclo de las pruebas: el Líder escribe o corrige, comprueba que fallan y el Revisor de Pruebas busca huecos, hasta su techo de vueltas, sin pasar por el Director. -->
 				<text class="texto-secundario" x="470" y="530" text-anchor="middle">Hasta que no queden</text>
 				<text class="texto-secundario" x="470" y="546" text-anchor="middle">huecos, o las vueltas máximas</text>
@@ -289,13 +106,13 @@
 				<text class="texto-titulo texto-titulo-director" x="95" y="740" text-anchor="middle" dominant-baseline="central">Revisa</text>
 				<text class="texto-secundario texto-secundario-director" x="95" y="757" text-anchor="middle" dominant-baseline="central">las pruebas</text>
 				<g><title>Preferencia: revisar las pruebas. Encendida o apagada, y de forma predeterminada está apagada.</title><circle class="bola-preferencia" cx="47" cy="724" r="9"/><text class="texto-preferencia" x="47" y="724" text-anchor="middle" dominant-baseline="central">3</text></g>
-				<rect class="caja caja-neutra" x="20" y="790" width="900" height="22" rx="4"/> <!-- Punto 3: antes de las etapas, el Líder corre el Verificador completo sobre la rama principal y, si ya falla, le avisa al Director antes de seguir. -->
-				<text class="texto-secundario" x="32" y="801" dominant-baseline="central">Antes de empezar, comprobar la rama principal</text>
+				<rect class="caja caja-neutra" x="20" y="790" width="900" height="22" rx="4"/> <!-- Antes de las etapas: el Líder corre el Verificador completo sobre la rama principal y, si ya falla, le avisa al Director antes de seguir. -->
+				<text class="texto-secundario" x="32" y="801" dominant-baseline="central">Antes de empezar, comprobar la rama principal (si ya existe el Verificador)</text>
 				<text class="texto-secundario" x="320" y="836" text-anchor="middle">Corre el completo</text>
 				<line class="flecha" x1="249" y1="844" x2="541" y2="844" marker-end="url(#cabeza-paso)"/>
 				<text class="texto-secundario" x="470" y="866" text-anchor="middle">Pasa</text>
 				<line class="flecha flecha-respuesta" x1="541" y1="874" x2="249" y2="874" marker-end="url(#cabeza-paso)"/>
-				<rect class="caja caja-neutra" x="20" y="890" width="900" height="22" rx="4"/> <!-- Puntos 3 y 4: cada etapa la programa un Implementador en su propia rama y su propia copia de trabajo. -->
+				<rect class="caja caja-neutra" x="20" y="890" width="900" height="22" rx="4"/> <!-- Implementación y revisión por etapa: cada etapa la programa un Implementador en su propia rama y su propia copia de trabajo. -->
 				<text class="texto-secundario" x="32" y="901" dominant-baseline="central">Cada etapa, en paralelo o en serie, en su propia rama y su propia copia de trabajo</text>
 				<text class="texto-secundario" x="320" y="936" text-anchor="middle">Etapa y su plan</text>
 				<line class="flecha" x1="249" y1="944" x2="391" y2="944" marker-end="url(#cabeza-paso)"/>
@@ -339,9 +156,9 @@
 				<line class="flecha flecha-respuesta" x1="249" y1="1634" x2="391" y2="1634" marker-end="url(#cabeza-paso)"/>
 				<text class="texto-secundario" x="320" y="1672" text-anchor="middle">Etapa lista</text>
 				<line class="flecha" x1="391" y1="1680" x2="249" y2="1680" marker-end="url(#cabeza-paso)"/>
-				<rect class="caja caja-neutra" x="20" y="1696" width="900" height="22" rx="4"/> <!-- Punto 5: el Líder vuelve a correr el Verificador ligero, corre las gemelas, el Revisor de Puerta le da vía libre a la etapa y, después de fusionarla, el Verificador ligero corre sobre la rama de integración. -->
+				<rect class="caja caja-neutra" x="20" y="1696" width="900" height="22" rx="4"/> <!-- Revisión integrada (puerta): el Líder vuelve a correr el Verificador ligero, corre las gemelas si están encendidas, el Revisor de Puerta revisa la etapa y, después de fusionarla, el Verificador ligero corre sobre la rama de integración. -->
 				<text class="texto-secundario" x="32" y="1707" dominant-baseline="central">Puerta de cada etapa</text>
-				<rect class="marco-ciclo" x="140" y="1732" width="780" height="302" rx="6"/> <!-- Ciclo de la puerta: el Verificador ligero, las gemelas, el Revisor de Puerta y, si hay hallazgos, el Líder los corrige él mismo, en la copia de trabajo de la etapa. Lo teórico se discute, y solo en la última vuelta puede ir a las sugerencias. -->
+				<rect class="marco-ciclo" x="140" y="1732" width="780" height="302" rx="6"/> <!-- Ciclo de la puerta: el Verificador ligero, las gemelas, el Revisor de Puerta y, si hay hallazgos, el Líder los corrige él mismo, en la copia de trabajo de la etapa, o los discute con el revisor. -->
 				<text class="texto-secundario" x="470" y="1750" text-anchor="middle">Hasta la vía libre</text>
 				<text class="texto-secundario" x="470" y="1766" text-anchor="middle">o las vueltas máximas</text>
 				<g><title>Preferencia: las vueltas máximas del Revisor de Puerta. Su valor predeterminado es 3.</title><circle class="bola-preferencia" cx="140" cy="1732" r="9"/><text class="texto-preferencia" x="140" y="1732" text-anchor="middle" dominant-baseline="central">6</text></g>
@@ -371,9 +188,9 @@
 				<line class="flecha" x1="249" y1="2128" x2="541" y2="2128" marker-end="url(#cabeza-paso)"/>
 				<text class="texto-secundario" x="470" y="2150" text-anchor="middle">Pasa</text>
 				<line class="flecha flecha-respuesta" x1="541" y1="2158" x2="249" y2="2158" marker-end="url(#cabeza-paso)"/>
-				<rect class="caja caja-neutra" x="20" y="2174" width="900" height="22" rx="4"/> <!-- Punto 5: con todas las etapas fusionadas, el Verificador completo y la revisión a ciegas del conjunto, por el Revisor Final, sin el plan ni los requisitos. -->
+				<rect class="caja caja-neutra" x="20" y="2174" width="900" height="22" rx="4"/> <!-- Revisión integrada (conjunto): con todas las etapas fusionadas, el Verificador completo y la revisión a ciegas del conjunto, por el Revisor Final, sin el plan ni los requisitos. -->
 				<text class="texto-secundario" x="32" y="2185" dominant-baseline="central">Integración, con todas las etapas fusionadas</text>
-				<rect class="marco-ciclo" x="140" y="2210" width="780" height="316" rx="6"/> <!-- Ciclo de la integración: el Verificador completo, el Revisor Final a ciegas y, si hay defectos, el Líder descarta lo que fue a propósito, discute lo teórico, que solo en la última vuelta puede pasar a las sugerencias, y corrige él mismo lo demás. -->
+				<rect class="marco-ciclo" x="140" y="2210" width="780" height="316" rx="6"/> <!-- Ciclo de la integración: el Verificador completo, el Revisor Final a ciegas y, si hay bloqueantes, el Líder descarta lo que fue a propósito y corrige o discute los demás bloqueantes mientras queden vueltas. -->
 				<text class="texto-secundario" x="470" y="2228" text-anchor="middle">Hasta que no queden</text>
 				<text class="texto-secundario" x="470" y="2244" text-anchor="middle">defectos, o las vueltas máximas</text>
 				<g><title>Preferencia: las vueltas máximas del Revisor Final. Su valor predeterminado es 5.</title><circle class="bola-preferencia" cx="140" cy="2210" r="9"/><text class="texto-preferencia" x="140" y="2210" text-anchor="middle" dominant-baseline="central">6</text></g>
@@ -386,13 +203,13 @@
 				<text class="texto-secundario" x="770" y="2364" text-anchor="middle">Defectos y sugerencias</text>
 				<line class="flecha flecha-respuesta" x1="841" y1="2372" x2="249" y2="2372" marker-end="url(#cabeza-paso)"/>
 				<rect class="caja caja-misma-empresa" x="152" y="2386" width="186" height="62" rx="6"/>
-				<text class="texto-titulo texto-titulo-misma-empresa" x="245" y="2402" text-anchor="middle" dominant-baseline="central">Descarta</text>
-				<text class="texto-secundario texto-secundario-misma-empresa" x="245" y="2419" text-anchor="middle" dominant-baseline="central">lo que fue a propósito</text>
-				<text class="texto-secundario texto-secundario-misma-empresa" x="245" y="2435" text-anchor="middle" dominant-baseline="central">lo teórico, tras discutir</text>
+				<text class="texto-titulo texto-titulo-misma-empresa" x="245" y="2402" text-anchor="middle" dominant-baseline="central">Filtra hallazgos</text>
+				<text class="texto-secundario texto-secundario-misma-empresa" x="245" y="2419" text-anchor="middle" dominant-baseline="central">descarta lo del plan</text>
+				<text class="texto-secundario texto-secundario-misma-empresa" x="245" y="2435" text-anchor="middle" dominant-baseline="central">discute los desacuerdos</text>
 				<rect class="caja caja-misma-empresa" x="180" y="2462" width="130" height="48" rx="6"/>
 				<text class="texto-titulo texto-titulo-misma-empresa" x="245" y="2478" text-anchor="middle" dominant-baseline="central">Corrige</text>
 				<text class="texto-secundario texto-secundario-misma-empresa" x="245" y="2495" text-anchor="middle" dominant-baseline="central">lo demás</text>
-				<rect class="caja caja-neutra" x="20" y="2542" width="900" height="22" rx="4"/> <!-- Punto 6: la limpieza de las pruebas con /limpiar-pruebas, que termina con el Verificador completo, el resumen completo de lo que pasó, su fila en Métricas.csv y la vista del código, la fusión a la rama principal, que deja todo sin preparar, con los archivos del paso en Pasos/, seguida del Verificador completo en la carpeta principal, y las correcciones que el Director incluye una a una. -->
+				<rect class="caja caja-neutra" x="20" y="2542" width="900" height="22" rx="4"/> <!-- Final: la limpieza de las pruebas con /limpiar-pruebas, que termina con el Verificador completo, el resumen con lo que el Director necesita para revisar y decidir, su fila en Métricas.csv y la vista del código, la fusión a la rama principal, que deja todo sin preparar, con los archivos del paso en Pasos/, seguida del Verificador completo en la carpeta principal, y las correcciones que el Director incluye una a una. -->
 				<text class="texto-secundario" x="32" y="2553" dominant-baseline="central">Final</text>
 				<rect class="caja caja-misma-empresa" x="152" y="2580" width="186" height="48" rx="6"/> <!-- Con el código ya terminado, el Líder limpia con /limpiar-pruebas las pruebas que agregó o cambió el paso, incluidas las de aceptación: deja las que nunca se borran, borra las que siempre se borran, decide las de la zona gris según si cuidan más de lo que cuestan y ordena las que quedan por clase y por tema. Al terminar corre el Verificador completo, porque la limpieza puede tocar cualquier prueba, también las pesadas y las de interfaz. -->
 				<text class="texto-titulo texto-titulo-misma-empresa" x="245" y="2596" text-anchor="middle" dominant-baseline="central">Limpia las pruebas</text>
@@ -401,7 +218,7 @@
 				<line class="flecha" x1="249" y1="2660" x2="541" y2="2660" marker-end="url(#cabeza-paso)"/>
 				<text class="texto-secundario" x="470" y="2682" text-anchor="middle">Pasa</text>
 				<line class="flecha flecha-respuesta" x1="541" y1="2690" x2="249" y2="2690" marker-end="url(#cabeza-paso)"/>
-				<rect class="caja caja-misma-empresa" x="150" y="2704" width="190" height="48" rx="6"/> <!-- El resumen es el registro completo de lo que pasó: lo que se construyó, lo que cambió frente a los planes, las decisiones del camino, las revisiones vuelta por vuelta, los archivos, las pruebas, las cifras y lo que queda por decidir. -->
+				<rect class="caja caja-misma-empresa" x="150" y="2704" width="190" height="48" rx="6"/> <!-- El resumen muestra solo lo que el Director necesita para revisar y decidir, omitiendo secciones vacías: lo que se construyó, decisiones y cambios frente al plan, estado breve de revisiones, limpieza breve de pruebas, cifras y lo que queda por decidir. -->
 				<text class="texto-titulo texto-titulo-misma-empresa" x="245" y="2720" text-anchor="middle" dominant-baseline="central">Escribe el resumen</text>
 				<text class="texto-secundario texto-secundario-misma-empresa" x="245" y="2737" text-anchor="middle" dominant-baseline="central">y la fila de Métricas.csv</text>
 				<rect class="caja caja-misma-empresa" x="168" y="2768" width="154" height="48" rx="6"/> <!-- Vista del Código.html, solo para el Director: dos dibujos en Mermaid, dónde está cada cosa y qué decide el sistema, con un diagrama de rombos por cada regla de negocio nueva o cambiada. -->
@@ -431,7 +248,7 @@
 				<text class="texto-titulo texto-titulo-director" x="95" y="3254" text-anchor="middle" dominant-baseline="central">Confirma, sube</text>
 				<text class="texto-secundario texto-secundario-director" x="95" y="3271" text-anchor="middle" dominant-baseline="central">y despliega</text>
 				<g><title>Preferencia: aprobar antes de subir. Siempre encendida: no se puede apagar.</title><circle class="bola-preferencia" cx="170" cy="3238" r="9"/><text class="texto-preferencia" x="170" y="3238" text-anchor="middle" dominant-baseline="central">5</text></g>
-				<rect class="caja caja-neutra" x="20" y="3304" width="900" height="22" rx="4"/> <!-- Punto 7: los tropiezos se vuelven ajustes, y el Líder revisa que las bases sigan describiendo el código, mueve la entrada de Pasos Pendientes.md al principio de la lista de Pasos Terminados.md, con la fecha y borra las copias de trabajo, las ramas y las respuestas de los revisores. -->
+				<rect class="caja caja-neutra" x="20" y="3304" width="900" height="22" rx="4"/> <!-- Retroalimentación y cierre: los tropiezos se vuelven ajustes, y el Líder revisa que las bases sigan describiendo el código, mueve la entrada de Pasos Pendientes.md al principio de la lista de Pasos Terminados.md, con la fecha y borra las copias de trabajo, las ramas y las respuestas de los revisores. -->
 				<text class="texto-secundario" x="32" y="3315" dominant-baseline="central">Retroalimentar y cerrar el paso</text>
 				<text class="texto-secundario" x="170" y="3350" text-anchor="middle">Retroalimentación</text>
 				<line class="flecha" x1="99" y1="3358" x2="241" y2="3358" marker-end="url(#cabeza-paso)"/>
@@ -446,28 +263,28 @@
 				<rect class="caja caja-misma-empresa" x="134.5" y="3530" width="221" height="48" rx="6"/>
 				<text class="texto-titulo texto-titulo-misma-empresa" x="245" y="3546" text-anchor="middle" dominant-baseline="central">Revisa las bases</text>
 				<text class="texto-secundario texto-secundario-misma-empresa" x="245" y="3563" text-anchor="middle" dominant-baseline="central">contra el código</text>
-				<rect class="caja caja-misma-empresa" x="165" y="3594" width="160" height="48" rx="6"/>
-				<text class="texto-titulo texto-titulo-misma-empresa" x="245" y="3610" text-anchor="middle" dominant-baseline="central">Pone el paso primero</text>
-				<text class="texto-secundario texto-secundario-misma-empresa" x="245" y="3627" text-anchor="middle" dominant-baseline="central">en Pasos Terminados</text>
+				<rect class="caja caja-misma-empresa" x="125" y="3594" width="240" height="48" rx="6"/>
+				<text class="texto-titulo texto-titulo-misma-empresa" x="245" y="3610" text-anchor="middle" dominant-baseline="central">Pone el paso en Terminados</text>
+				<text class="texto-secundario texto-secundario-misma-empresa" x="245" y="3627" text-anchor="middle" dominant-baseline="central">primero, si no faltan confirmaciones</text>
 				<rect class="caja caja-misma-empresa" x="145" y="3658" width="200" height="48" rx="6"/>
 				<text class="texto-titulo texto-titulo-misma-empresa" x="245" y="3674" text-anchor="middle" dominant-baseline="central">Borra lo temporal</text>
 				<text class="texto-secundario texto-secundario-misma-empresa" x="245" y="3691" text-anchor="middle" dominant-baseline="central">copias de trabajo, ramas y revisores</text>
 				<text class="texto-secundario" x="470" y="3746" text-anchor="middle">En el primer paso con código, el plan crea el Verificador, los registros y los comandos de las copias de trabajo, y llena las subsecciones del AGENTS.md.</text> <!-- Notas de lo que no cabe en las flechas: lo que pasa cuando algo falla y lo que solo pasa a veces. -->
 				<text class="texto-secundario" x="470" y="3768" text-anchor="middle">Mientras el paso corre, el Director no toca la rama principal ni suspende el computador. Para seguirlo desde el celular, puede activar el control remoto.</text>
-				<text class="texto-secundario" x="470" y="3790" text-anchor="middle">Si al aprobar el plan el Director pide ver un resultado intermedio, el Líder se detiene ahí y se lo muestra.</text>
-				<text class="texto-secundario" x="470" y="3812" text-anchor="middle">Cuando el proyecto se llena de pruebas, el Director corre /limpiar-pruebas sobre todo el proyecto.</text>
-				<text class="texto-secundario" x="470" y="3834" text-anchor="middle">↻ Si la rama principal tiene cambios sin confirmar, el Líder le avisa al Director y no empieza.</text>
-				<text class="texto-secundario" x="470" y="3856" text-anchor="middle">↻ Si el paso no cumple la definición del Glosario, el Líder se detiene y le propone al Director corregirlo con /crear-paso.</text>
-				<text class="texto-secundario" x="470" y="3878" text-anchor="middle">↻ Si el paso tiene «Falta definir», el Líder lo resuelve con el Director con /incluir-idea antes de escribir los planes.</text>
-				<text class="texto-secundario" x="470" y="3900" text-anchor="middle">↻ Si faltan las Bases, o el Verificador con sus dos modos, alistar o iniciar, y no es el primer paso con código, el Líder se detiene y le avisa al Director.</text>
-				<text class="texto-secundario" x="470" y="3922" text-anchor="middle">↻ Si una prueba de aceptación necesita un navegador u otro programa que el Verificador no corre, el Líder le pide al Director agregarlo.</text>
-				<text class="texto-secundario" x="470" y="3944" text-anchor="middle">↻ Si una etapa tocó algo protegido (las pruebas o el Verificador), el Líder reversa el cambio, detiene el paso y le avisa al Director.</text>
-				<text class="texto-secundario" x="470" y="3966" text-anchor="middle">↻ Si la rama principal ya falla antes de empezar, el Líder le avisa al Director antes de seguir.</text>
-				<text class="texto-secundario" x="470" y="3988" text-anchor="middle">↻ Si el proyecto todavía no tiene registros, el Implementador le avisa al Líder, que se lo pasa al Director.</text>
-				<text class="texto-secundario" x="470" y="4010" text-anchor="middle">↻ Si algo no pasa en la puerta o en la integración, el Líder lo corrige él mismo.</text>
-				<text class="texto-secundario" x="470" y="4032" text-anchor="middle">↻ Si un revisor llega a su techo, lo que quede va a «Hallazgos sin resolver» y el paso sigue, salvo con el Verificador: ahí le avisa al Director.</text>
-				<text class="texto-secundario" x="470" y="4054" text-anchor="middle">↻ Si un revisor se queda sin cupo, el Líder lo vuelve a llamar a la hora que dice su mensaje, o le avisa al Director si faltan más de 12 horas.</text>
-				<text class="texto-secundario" x="470" y="4076" text-anchor="middle">↻ Si hay que corregir las bases o un ajuste toca el diseño, entra por /incluir-idea.</text>
+				<text class="texto-secundario" x="470" y="3790" text-anchor="middle">Cuando el proyecto se llena de pruebas, el Director corre /limpiar-pruebas sobre todo el proyecto.</text>
+				<text class="texto-secundario" x="470" y="3812" text-anchor="middle">↻ Si la rama principal tiene cambios sin confirmar, el Líder le avisa al Director y no empieza.</text>
+				<text class="texto-secundario" x="470" y="3834" text-anchor="middle">↻ Si el paso no cumple la definición del Glosario, el Líder se detiene y le propone al Director corregirlo con /crear-paso.</text>
+				<text class="texto-secundario" x="470" y="3856" text-anchor="middle">↻ Si el paso tiene «Falta definir», el Líder lo resuelve con el Director con /incluir-idea antes de escribir los planes.</text>
+				<text class="texto-secundario" x="470" y="3878" text-anchor="middle">↻ Si falta Bases, o (salvo el primer paso con código del proyecto o subproyecto) el Verificador (dos modos), alistar o iniciar, el Líder se detiene y avisa.</text>
+				<text class="texto-secundario" x="470" y="3900" text-anchor="middle">↻ Si una prueba de aceptación necesita un navegador u otro programa que el Verificador no corre, el Líder le pide al Director agregarlo.</text>
+				<text class="texto-secundario" x="470" y="3922" text-anchor="middle">↻ Si una etapa alteró sin permiso algo protegido (las pruebas o el Verificador), el Líder reversa el cambio, detiene el paso y le avisa al Director.</text>
+				<text class="texto-secundario" x="470" y="3944" text-anchor="middle">↻ Si la rama principal ya falla antes de empezar, el Líder le avisa al Director antes de seguir.</text>
+				<text class="texto-secundario" x="470" y="3966" text-anchor="middle">↻ Si el proyecto todavía no tiene registros, el Implementador le avisa al Líder, que se lo pasa al Director.</text>
+				<text class="texto-secundario" x="470" y="3988" text-anchor="middle">↻ Si algo no pasa en la puerta o en la integración, el Líder lo corrige él mismo.</text>
+				<text class="texto-secundario" x="470" y="4010" text-anchor="middle">↻ Al llegar al techo de un revisor, lo pendiente va al resumen (y a la parada activa, si hay) y el paso sigue, salvo el Verificador: ahí avisa.</text>
+				<text class="texto-secundario" x="470" y="4032" text-anchor="middle">↻ Si un revisor se queda sin cupo, el Líder lo vuelve a llamar a la hora que dice su mensaje, o le avisa al Director si faltan más de 12 horas.</text>
+				<text class="texto-secundario" x="470" y="4054" text-anchor="middle">↻ Si hay que corregir las bases o un ajuste toca el diseño, entra por /incluir-idea.</text>
+				<text class="texto-secundario" x="470" y="4076" text-anchor="middle">↻ Si tras la fusión el Director pide correcciones antes de confirmar, el Líder las hace ahí y vuelve a pasar el Verificador completo y el Revisor Final.</text>
 				<text class="texto-secundario" x="470" y="4098" text-anchor="middle">El Líder puede pedir Computer Use para revisar aplicaciones de escritorio.</text>
 				<rect class="caja caja-director" x="213" y="4128" width="12" height="12" rx="2"/> <!-- Leyenda de colores de los actores de este diagrama. -->
 				<text class="texto-secundario" x="231" y="4134" dominant-baseline="central">Director</text>

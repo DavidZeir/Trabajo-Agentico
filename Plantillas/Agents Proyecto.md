@@ -2,13 +2,15 @@
 
 > **Aviso para la IA:** Esta plantilla está sin llenar. Lo que va entre corchetes dobles se llena con el Director, como dice `<Trabajo Agéntico>/Habilidades/Llenar las Plantillas.md`. Cuando no quede ninguno, borra este aviso.
 
-Este proyecto se desarrolla con el flujo de Trabajo Agéntico. Las bases están en la carpeta `Bases`, en la raíz del proyecto, y su `Leeme.md` dice dónde está cada tema. La carpeta `Pasos/` es el historial de los pasos y los cambios, y no es la fuente de verdad, que son las `Bases` y el resultado del trabajo. No la leas ni busques en ella, salvo la carpeta del paso o del cambio en que estás trabajando. Si crees que el historial te sirve, por ejemplo para saber por qué se hizo algo que no explican ni las `Bases` ni el resultado del trabajo, pídeme permiso.
+Este proyecto se desarrolla con el flujo de Trabajo Agéntico. Las bases están en la carpeta `Bases`, en la raíz del proyecto, y su `Índice.md` dice dónde está cada tema. La carpeta `Pasos/` es el historial de los pasos y los cambios, y no es la fuente de verdad, que son las `Bases` y el resultado del trabajo. No la leas ni busques en ella, salvo la carpeta del paso o del cambio en que estás trabajando. Si crees que el historial te sirve, por ejemplo para saber por qué se hizo algo que no explican ni las `Bases` ni el resultado del trabajo, pídeme permiso.
 
 La carpeta `Archivos/` tiene lo del proyecto que no va en git: mis notas, referencias y recursos, las entregas, como un programa compilado o un informe enviado, y, en las áreas donde el resultado del trabajo es un archivo pesado, como un diseño o un video, el resultado mismo. La organizo yo: no la leas, no busques, no escribas ni borres en ella por tu cuenta, salvo lo que yo te pida o lo que cite una base. Algunas carpetas de `Archivos/` pueden ser enlaces a carpetas compartidas con otras personas. En ellas no cambies, muevas ni borres nada sin que yo te lo autorice, aunque te haya pedido leerlas o una base las cite, porque lo que cambies ahí les llega a esas personas y git no lo puede deshacer.
 
 Si el proyecto tiene código, su Verificador ligero se corre con `npm run verificador ligero`, el completo, con `npm run verificador completo`, y la aplicación se inicia con `npm run iniciar`, en la raíz, o en el subproyecto que tocas. Antes de trabajar en un subproyecto, lee su `AGENTS.md`, si tiene.
 
-Si te pido una habilidad y no la tienes, no la improvises: avísame, porque es posible que en este equipo falte configurar las habilidades de Trabajo Agéntico, como explica su `Habilidades/Leeme.md`.
+Si te pido una habilidad y no la tienes, no la improvises: avísame, porque es posible que en este equipo falte configurar las habilidades de Trabajo Agéntico, como explica su `Habilidades/Índice.md`.
+
+Si te pido cambiar código en una conversación normal, sin que esté corriendo otra habilidad, sigue la habilidad `realizar-ajuste` (`<Trabajo Agéntico>/Habilidades/realizar-ajuste/SKILL.md`) de manera implícita.
 
 ### Subproyectos
 
@@ -34,7 +36,7 @@ Estos archivos deciden si el código pasa el Verificador, así que en `/realizar
 [[Se dejan las líneas de lo que tiene el Verificador del proyecto, y se agregan las que falten, como las pruebas de interfaz.]]
 
 - **Pruebas de aceptación:** [[Sus carpetas, una por cada clase de prueba que tenga el proyecto, dentro de la carpeta de esa clase, como `pruebas/ligeras/aceptacion/`, `pruebas/pesadas/aceptacion/` y `pruebas/interfaz/aceptacion/`.]]
-- **Comandos:** [[Los `package.json` con el comando `verificador` y el programa que corre sus dos modos, como `verificador.mjs`, que con la palabra `ligero` salta la revisión de los tipos de las pruebas, `pruebas/pesadas/`, `pruebas/interfaz/` y las pruebas cuyo nombre empieza con «Error arreglado:».]]
+- **Comandos:** [[Los `package.json` con el comando `verificador` y el programa que corre sus dos modos, como `verificador.mjs`.]]
 - **Pruebas enfocadas:** [[Cómo se corre solo una parte de las pruebas mientras se programa: un archivo, una carpeta o una prueba por su nombre. Si el proyecto tiene varios tipos de pruebas, cómo se enfoca cada uno, como `npx vitest run pruebas/ligeras/archivo.test.ts`, `npx playwright test pruebas/interfaz/archivo.interfaz.ts --project=chromium` o `dotnet test --filter NombreDeLaPrueba`. Y dónde se corre.]]
 - **Pruebas:** [[Su configuración, como `vitest.config.mts` y `playwright.config.ts`.]]
 - **Linter:** [[Su configuración y sus reglas.]]

@@ -1,7 +1,7 @@
 ## Glosario
 
 - **Carpeta de Trabajo Agéntico:** En este computador, `<Trabajo Agéntico>` representa `[[Ruta de Trabajo Agéntico]]`.
-- **Director:** Yo. Dirijo el trabajo en su conjunto: defino los objetivos, decido, apruebo y priorizo. Las IAs y los agentes me proponen. Así me llaman la documentación y las habilidades, nunca me llaman 'el humano'.
+- **Director:** Quien dirige a sus agentes en cada sesión (en esta sesión, yo). Define los objetivos, decide, aprueba y prioriza lo de su parte, y los agentes le proponen. En un proyecto pueden trabajar varios Directores a la vez. Así nos llaman la documentación y las habilidades, nunca 'el humano'.
 - **Usuario:** Quien usa el resultado del trabajo, como una aplicación, una web, un manual o un servicio. A mí no se me llama así.
 - **Resultado del trabajo:** Lo que produce el trabajo de un proyecto, sea del área que sea. Puede ser código, un documento, un informe, una presentación, una plantilla, un diseño, un video, una hoja de cálculo o un tablero de indicadores.
 - **Líder:** La sesión principal de la IA en un paso o en un cambio, con el modelo y el razonamiento que piden mis preferencias, en `<Trabajo Agéntico>/Locales/Preferencias.json`. Planea, reparte las etapas, las junta, corrige lo que encuentran los revisores y me reporta.
@@ -44,6 +44,7 @@ No hagas nada con git que no sea una simple lectura por tu cuenta. Solo actúa c
 
 - 'Prepara los cambios': Agrégalos al área de preparación (Staged), sin confirmarlos. Por lo general los preparo yo, y esta frase es para cuando quiero que lo hagas tú.
 - 'Sube los cambios': Si hay algo en el área de preparación (Staged), confírmalo, sin preparar nada más ni tocar los cambios que quedan sin preparar. En git esto se llama commit, pero al hablarme di siempre 'confirmar'. Después, trae lo nuevo que tenga esa rama en el remoto y sube (en git es un `pull --no-rebase --no-edit --no-autostash` y un `push`). Si git no deja traer lo nuevo, porque cambia un archivo que tengo sin preparar, o si hay conflictos, no subas nada y dime qué archivos chocan y cómo los resolverías. Si hubo conflictos, anota qué archivos chocan y después cancela la mezcla (`merge --abort`). Las confirmaciones quedan en este computador hasta que yo decida. Si no había nada preparado ni confirmaciones por subir, avísame. Nunca subas a la fuerza (`push --force`).
+- 'Revisa y sube los cambios': Revisa brevemente lo preparado con `git diff --cached`. Busca errores, contradicciones con las bases, referencias rotas, comentarios desactualizados, problemas de estilo y secretos. Si un hallazgo afecta el resultado, detente antes de confirmar o subir y dime qué encontraste. Si todo está bien o solo hay detalles menores, sigue la regla 'Sube los cambios'. Después de subir, corrige los detalles menores que hayas encontrado y déjalos sin preparar para que yo los revise. Al terminar, dime en una línea cómo salió la revisión y qué corregiste, si fue el caso.
 - 'Baja los cambios': Trae lo nuevo que tenga la rama en el remoto, pero solo si se puede sin mezclar nada (en git es un `pull --ff-only`). Si git no lo deja, porque aquí hay cambios que chocan con los del remoto o porque la rama se separó, no hagas nada más y avísame. Si llegó algo, dime en pocas líneas qué llegó y quién lo hizo, agrupado por tema, como unas novedades. Si no llegó nada, dime que ya estaba al día.
 
 Antes de empezar una tarea que va a cambiar archivos de un repositorio con remoto, haz lo mismo que con 'Baja los cambios'.
@@ -63,7 +64,7 @@ No agregues ninguna atribución a Claude ni a Codex: ni la línea 'Co-Authored-B
 
 - Si una decisión mía sobre algo ya hecho te parece mala, contradíceme con razones: explica por qué razón la pude haber tomado en su momento, qué argumentos hay en contra y cuál es tu recomendación. No descartes una solución solo porque un comentario o un documento diga que yo la rechacé antes.
 
-- No cambies las pruebas para que pasen (subir sus tiempos límite, quitar verificaciones o saltarlas) si no te lo pido. Si una prueba falla o se pasa del tiempo por algo que no es tu cambio, repórtalo con los datos medidos y propón opciones, sin tocar la configuración.
+- No cambies las pruebas para que pasen (subir sus tiempos límite, quitar verificaciones o saltarlas) si no te lo pido, ni fuerces el código para que funcione solo con los datos de las pruebas. Tu código debe cumplir lo pedido con cualquier dato válido: si una prueba no se puede pasar así, porque parece mal hecha o choca con lo pedido o con el plan, detente y avisa (al Líder en una etapa de un paso, o a mí en cualquier otro caso) en vez de forzar el código. Si una prueba falla o se pasa del tiempo por algo que no es tu cambio, repórtalo con los datos medidos y propón opciones, sin tocar la configuración.
 
 - Cuando agregues o cambies una regla en un AGENTS.md, el global o el de un proyecto, no la agregues sin que yo lo decida. Si es una regla sobre el código, dime además si se puede comprobar con el linter, con un programa o con una prueba, y cuánto costaría.
 
@@ -73,7 +74,7 @@ No agregues ninguna atribución a Claude ni a Codex: ni la línea 'Co-Authored-B
 
 - Los archivos de texto van en UTF-8 sin BOM. Si los lees con Windows PowerShell 5.1, indica la codificación con `-Encoding UTF8`: sin eso, las tildes y las eñes salen dañadas.
 
-- Si la conversación empieza con el resumen de una conversación anterior, es porque se compactó, y de las habilidades que venías siguiendo puede haber quedado solo el comienzo, o nada. Antes de seguir, vuelve a leer completo el `SKILL.md` de cada una.
+- Si la conversación empieza con el resumen de una conversación anterior, es porque se compactó. De las habilidades que venías siguiendo puede haber quedado solo el comienzo, o nada, y los archivos que leíste aparte, como el del área de la habilidad, desaparecen completos. Antes de seguir, vuelve a leer completo el `SKILL.md` de cada una y, si trabaja por área, el archivo de tu área, como `Software.md`, y vuelve a comprobar las preferencias (`Comprobar Preferencias.md`) si la habilidad las usa.
 
 - Nunca abras, leas ni busques dentro de una carpeta que se llame `Secretos` o `Secrets`, ni en archivos de secretos, como `.env`, `.dev.vars` o las llaves privadas `.pem`, `.key` y `.pfx`, con ninguna herramienta ni comando, y exclúyelos de tus búsquedas. Nunca escribas un secreto en el código, en un documento, en el chat ni en un comando. Si una tarea necesita uno, detente y avísame, y si ves uno por accidente, avísame sin repetirlo.
 

@@ -1,10 +1,21 @@
 # Gestión de Decisiones
 
-Cómo se numeran, se corrigen y se cambian las decisiones de las bases de un proyecto. Lo siguen `Gestión de Ideas.md` e `iniciar-subproyecto` al registrar una decisión, y cualquier sesión que cambie `Decisiones.md`. La forma de cada decisión y la de sus marcas están en `Decisiones.md`.
+Cómo se escriben, se numeran, se corrigen y se cambian las decisiones de las bases de un proyecto. Lo siguen `Gestión de Ideas.md` e `iniciar-subproyecto` al registrar una decisión, y cualquier sesión que cambie `Decisiones.md`. La forma de cada decisión y la de sus marcas están en `Decisiones.md`.
+
+## Escribir una decisión
+
+Registra en `Decisiones.md` solo lo que cambia las bases de un proyecto, ya sea en un documento dueño o en `Ideas Descartadas.md`. Las erratas y los retoques de redacción se corrigen sin registrar una decisión.
+
+Escribe cada entrada en una sola línea. Empieza con un titular que exprese lo decidido en presente y como regla. Omite el trámite de aprobación, la prioridad de la idea y el relato de cómo se llegó a decidir. Añade la razón central en pocas palabras si no es obvia y termina con la flecha `→` al documento y la sección que correspondan.
+
+Deja los detalles de la especificación y el argumento completo del descarte en los documentos que indica `Gestión de Ideas.md`. Si falta algún detalle, complétalo en el documento que corresponda. Así el Director puede leer cada decisión de un vistazo y se mantiene breve el registro que `incluir-idea` lee entero.
+
+- **Idea aprobada o regla vigente:** Enlaza al documento dueño y su sección, incluso mientras la especificación esté en `Ideas Aprobadas.md`. Así el enlace sigue sirviendo cuando la idea se traslada. La especificación se guarda y se traslada como dice `Gestión de Ideas.md`.
+- **Idea descartada:** Enlaza a `Ideas Descartadas.md` y su sección, dejando en `Decisiones.md` solo la razón resumida en pocas palabras sin duplicar la explicación completa.
 
 ## Numerar una decisión
 
-Cada decisión lleva el número siguiente de su carpeta, sin repetir ninguno y sin ceros a la izquierda: D-1, D-2 y así en las bases del proyecto, y D con la letra del subproyecto en la carpeta de un subproyecto, como DA-1, para que no se confundan. La letra la dice el `Leeme.md` del subproyecto.
+Cada decisión lleva el número siguiente de su carpeta, sin repetir ninguno y sin ceros a la izquierda: D-1, D-2 y así en las bases del proyecto, y D con la letra del subproyecto en la carpeta de un subproyecto, como DA-1, para que no se confundan. La letra la dice el `Índice.md` del subproyecto.
 
 ## Corregir una decisión sin subir
 

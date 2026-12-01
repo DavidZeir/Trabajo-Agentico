@@ -7,7 +7,7 @@ disable-model-invocation: true
 
 # Revisar las bases
 
-Vas a implementar este sistema desde cero y solo tienes los documentos de la carpeta `Bases`, en la raíz del proyecto (empieza por su `Leeme.md`). Revisa esas bases y busca problemas como:
+Vas a implementar este sistema desde cero y solo tienes los documentos de la carpeta `Bases`, en la raíz del proyecto (empieza por su `Índice.md`). Revisa esas bases y busca problemas como:
 
 - Especificaciones de lógica de negocio incompletas o contradictorias.
 - Arquitectura ineficiente, defectuosa o más compleja de lo necesario.
@@ -20,7 +20,7 @@ Si no viene nada, haz una revisión general de las bases. Si viene un tema o un 
 
 ## Reglas
 
-- Antes de leer las bases, comprueba sus citas, como dice `<Trabajo Agéntico>/Habilidades/Comprobar Bases.md`.
+- Antes de leer las bases, comprueba sus citas, como dice «Comprobar las citas», en `<Trabajo Agéntico>/Habilidades/Gestión de Bases.md`.
 - No asumas nada: lo que tendrías que suponer porque los documentos no lo dicen, conviértelo en una pregunta.
 - No te vuelvas excesivamente detallista. La especificación no tiene que describir cada detalle. Lo que un buen implementador decidiría solo no es un hueco.
 - También son contradicciones: una idea que `Ideas Descartadas.md` ya descartó pero sigue apareciendo en otro documento, y un concepto con un nombre distinto al que le da el Glosario.

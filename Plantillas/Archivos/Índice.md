@@ -2,18 +2,20 @@
 
 Esta carpeta es del Director. Aquí va lo del proyecto que no va en git: sus notas, sus ideas sin ordenar, referencias, recursos, datos, capturas y respaldos, las entregas, como un programa compilado o un informe enviado, y, en las áreas donde el resultado del trabajo es un archivo pesado, como un diseño o un video, el resultado mismo. Lo que manda en cada caso lo dicen las bases, que pueden citar un archivo de aquí. La organiza como quiera, con las carpetas y los archivos que le sirvan.
 
-- **Fuera de git:** Nada de lo que se pone aquí entra al repositorio, salvo este archivo, que está para que la carpeta llegue con cada clon y diga para qué es. Por eso aquí cabe lo personal, lo privado y lo que pesa mucho. En otro computador, lo demás se copia a mano o se enlaza, como dice `Fuera de Git.md`.
-- **Fuera del alcance de la IA:** Claude y Codex no leen esta carpeta, no buscan en ella y no cambian ni borran nada aquí por su cuenta, como dice el `AGENTS.md` del proyecto. Si el Director quiere que usen algo de aquí, se lo pide o lo cita en una base.
-- **Las bases mandan:** Lo que vale para el proyecto está en `Bases/`. Una idea que nace aquí entra a las bases con `/incluir-idea`.
+## Carpetas
 
-## Un orden sugerido
-
-Si le sirve al Director, este orden funciona en cualquier área. Cada carpeta se crea cuando hace falta, y se puede adaptar:
+Empieza con un orden sugerido que funciona en cualquier área. Cada carpeta se crea cuando hace falta, y el Director puede adaptar esta lista para usarla como índice real de lo que guarda aquí (sin anotar nombres confidenciales si el repositorio lo ven otras personas, porque este archivo sí entra a git):
 
 - **`Referencias`:** Lo que se consulta, pero no entra al resultado, como normas, manuales, catálogos de proveedores, ejemplos de la competencia o estudios.
 - **`Recursos`:** Lo que entra al resultado, como logos, fotos, plantillas, fuentes tipográficas, datos de entrada o grabaciones.
 - **`Trabajos`:** Una carpeta por trabajo, con la fecha al principio, como `2026-11-23 Informe de ventas`. Lleva lo que se edita y el resultado final, como un programa compilado, un diseño terminado o un informe enviado.
 - **`Histórico`:** Lo que ya no se usa, pero se guarda, como versiones anteriores, material de un sistema viejo o trabajos cerrados.
+
+## Reglas
+
+- **Fuera de git:** Nada de lo que se pone aquí entra al repositorio, salvo este archivo, que está para que la carpeta llegue con cada clon, diga para qué es y sirva de índice de lo que contiene. Por eso aquí cabe lo personal, lo privado y lo que pesa mucho. En otro computador, lo demás se copia a mano o se enlaza, como dice `Fuera de Git.md`.
+- **Fuera del alcance de la IA:** Claude y Codex no leen esta carpeta, no buscan en ella y no cambian ni borran nada aquí por su cuenta, como dice el `AGENTS.md` del proyecto. Si el Director quiere que usen algo de aquí, se lo pide o lo cita en una base.
+- **Las bases mandan:** Lo que vale para el proyecto está en `Bases/`. Una idea que nace aquí entra a las bases con `/incluir-idea`.
 
 ## Carpetas compartidas
 

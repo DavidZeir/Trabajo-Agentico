@@ -21,7 +21,7 @@ Cada subproyecto tiene una letra, en el orden en que se crean: A para el primero
 
 ## 2. Antes de crear
 
-1. Lee el `Leeme.md` de las bases y busca en todos sus documentos lo que ya hay del tema, para saber qué se va a ordenar en su carpeta. Busca también las letras que ya tienen los subproyectos, en sus `Leeme.md`, para darle la que sigue.
+1. Lee el `Índice.md` de las bases y busca en todos sus documentos lo que ya hay del tema, para saber qué se va a ordenar en su carpeta. Busca también las letras que ya tienen los subproyectos, en sus `Índice.md`, para darle la que sigue.
 2. Pregúntale al Director lo que no haya dicho, una cosa a la vez:
    - **La ruta:** Dentro de `Bases`, como `Marca/Producto`. Si el subproyecto ya tiene una subcarpeta, la ruta es la suya.
    - **La justificación:** Las partes de su `Justificación.md`, en el punto 3.
@@ -31,7 +31,7 @@ Cada subproyecto tiene una letra, en el orden en que se crean: A para el primero
 
 En `Bases/[ruta]/` crea siempre tres documentos:
 
-- **`Leeme.md`:** Su índice. Dice qué es el subproyecto y cuál es su letra, con la que se numeran sus decisiones y sus pasos, enlaza el Glosario y tiene su tabla «Por tema», como la del `Leeme.md` del proyecto.
+- **`Índice.md`:** Su índice. Dice qué es el subproyecto y cuál es su letra, con la que se numeran sus decisiones y sus pasos, enlaza el Glosario y tiene su tabla «Por tema», como la del `Índice.md` del proyecto.
 - **`Justificación.md`:** Con estas secciones:
   - **«El propósito»:** Por qué se inicia el subproyecto.
   - **«Por qué tiene su carpeta»:** Qué hace que sus documentos vayan en su propia carpeta, y no mezclados con los del resto del proyecto.
@@ -43,7 +43,7 @@ En `Bases/[ruta]/` crea siempre tres documentos:
 
 Los demás documentos, como `Tareas Pendientes.md` con `Tareas Terminadas.md`, las listas de ideas o `Pasos Pendientes.md` con `Pasos Terminados.md`, se crean en la carpeta del subproyecto la primera vez que hacen falta, desde las plantillas de `<Trabajo Agéntico>/Plantillas/Bases/`. `Diseño.md` y el Glosario casi nunca hacen falta, porque lo común es que todo el proyecto comparta su marca y sus definiciones.
 
-Cada documento de la carpeta que se llame igual que uno de arriba, como `Leeme.md`, `Decisiones.md` o `Tareas Pendientes.md`, empieza, justo después de su título, con este aviso, que enlaza al de su mismo nombre más cercano hacia arriba. Así, una sesión que abre solo el de la carpeta sabe que le falta leer el otro:
+Cada documento de la carpeta que se llame igual que uno de arriba, como `Índice.md`, `Decisiones.md` o `Tareas Pendientes.md`, empieza, justo después de su título, con este aviso, que enlaza al de su mismo nombre más cercano hacia arriba. Así, una sesión que abre solo el de la carpeta sabe que le falta leer el otro:
 
 ```
 > **Se lee junto con** [el documento de arriba](ruta al de arriba) de las bases del proyecto: aquí solo va lo propio de [el subproyecto].
@@ -64,10 +64,10 @@ Si las bases ya tenían cosas del subproyecto, sueltas en otros documentos o en 
 
 ## 5. Conectar con las bases de arriba
 
-- **El índice:** Agrega el subproyecto a la tabla «Por tema» del índice de arriba, con un enlace a su `Leeme.md`. El índice de arriba es el `Leeme.md` de la carpeta que contiene al subproyecto. Si esa carpeta no tiene uno, como `Bases/Marca/` cuando solo agrupa subproyectos, es el de la siguiente carpeta hacia arriba que sí lo tenga, como el de `Bases/`.
+- **El índice:** Agrega el subproyecto a la tabla «Por tema» del índice de arriba, con un enlace a su `Índice.md`. El índice de arriba es el `Índice.md` de la carpeta que contiene al subproyecto. Si esa carpeta no tiene uno, como `Bases/Marca/` cuando solo agrupa subproyectos, es el de la siguiente carpeta hacia arriba que sí lo tenga, como el de `Bases/`.
 - **La decisión:** Las `Decisiones.md` de arriba registran que se creó el subproyecto, con su ruta y su letra.
 
 ## 6. Cerrar
 
-1. Comprueba las citas de las bases, como dice `<Trabajo Agéntico>/Habilidades/Comprobar Bases.md`.
+1. Comprueba las citas de las bases, como dice «Comprobar las citas», en `<Trabajo Agéntico>/Habilidades/Gestión de Bases.md`.
 2. Resume en pocas líneas qué se creó, qué se ordenó y en qué archivos.

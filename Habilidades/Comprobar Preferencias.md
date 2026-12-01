@@ -1,6 +1,6 @@
 # Comprobar Preferencias
 
-Así comprueba una habilidad de Trabajo Agéntico las preferencias del Director, `<Trabajo Agéntico>/Locales/Preferencias.json`, antes de empezar. Ahí está lo que cada Director decide a su manera: la familia del modelo y el razonamiento de cada papel, como `opus` con `high`, en la sección de cada programa, las paradas, que son los momentos en que la IA espera al Director, las vueltas máximas, el techo de cada revisor, las pruebas gemelas, que el Líder hace o no después de cada etapa, las líneas para una etapa propia, desde las que una pieza de un paso va en su propia etapa, y la sugerencia de los MCP de diseño, que las habilidades de diseño hacen hasta que el Director diga que no.
+Así comprueba una habilidad de Trabajo Agéntico las preferencias del Director, `<Trabajo Agéntico>/Locales/Preferencias.json`, antes de empezar. Las claves se explican en `<Trabajo Agéntico>/Locales/Índice.md`.
 
 Corre este programa con tu modelo y tu razonamiento:
 
@@ -12,4 +12,4 @@ Tu modelo va con su nombre completo, como `claude-opus-5-5`. Saca tu modelo y tu
 
 - **Si sale con el código 1:** Las preferencias están mal. Detente y muéstrale al Director lo que dice el programa.
 - **Si sale con el código 2:** Tu sesión no es la que piden las preferencias. Detente y dale dos opciones: cambiar el modelo o el razonamiento en la ventana de tu programa, o cambiar las preferencias.
-- **Si pasa:** Te muestra lo que piden las preferencias, y lo sigues en toda la habilidad. Cada familia sale con el nombre exacto de su versión de hoy, el que le da `<Trabajo Agéntico>/Programas/Preferencias/Modelos.json`: con ese se llama a los revisores y se lanzan los agentes de Codex, y con la familia, los de Claude, que no aceptan el nombre exacto. En una parada encendida esperas al Director, y en una apagada sigues solo. Ningún revisor da más vueltas que su techo, las pruebas gemelas solo se hacen si están encendidas, las piezas de un paso se parten en etapas con las líneas que piden, y los MCP de diseño solo se sugieren si esa sugerencia está encendida.
+- **Si pasa:** Te muestra lo que piden las preferencias, y lo sigues en toda la habilidad. Cada familia sale con el nombre exacto de su versión de hoy, el que le da `<Trabajo Agéntico>/Programas/Preferencias/Modelos.json`: con ese se llama a los revisores y se lanzan los agentes de Codex, y con la familia (como `sonnet`), los de Claude, que no aceptan el nombre exacto. En una parada encendida esperas al Director, y en una apagada sigues solo. Ningún revisor da más vueltas que su techo, las pruebas gemelas solo se hacen si están encendidas, las piezas de un paso se parten en etapas con las líneas que piden, y los MCP de diseño solo se sugieren si esa sugerencia está encendida.

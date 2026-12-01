@@ -1,6 +1,6 @@
 # Contactos
 
-> **Si queda vacío, no pasa nada:** Se llena cuando hace falta, y puede quedarse así, como cuando en el proyecto trabaja una sola persona.
+> **Si queda vacío, no pasa nada:** Se llena cuando hace falta, a medida que se suman personas o contactos.
 
 Las personas que trabajan en el proyecto y los contactos de afuera, con sus datos de trabajo.
 

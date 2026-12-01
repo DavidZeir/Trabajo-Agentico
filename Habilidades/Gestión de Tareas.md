@@ -5,6 +5,7 @@ Cómo se guardan y se completan las tareas de `Tareas Pendientes.md`, y cómo pa
 ## Todas las tareas
 
 - Cada tarea va en una sola sección de `Tareas Pendientes.md`.
+- Para anotar una tarea, la IA pregunta solo por los datos que falten.
 - Si una tarea depende de algo, se anota qué espera.
 - Registrar una tarea no genera una entrada en `Decisiones.md`.
 - Quien completa una tarea lo dice, y basta con su palabra: la IA anota su nombre, como dice «Las personas del proyecto», en `Gestión de Contactos.md`.
