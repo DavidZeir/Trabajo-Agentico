@@ -22,7 +22,7 @@ Una sola vez en cada computador.
 
 4. Abrir Claude o Codex en esa carpeta y pegarle este pedido, con la cuenta de GitHub donde está Trabajo Agéntico:
 
-   > Clona el repositorio https://github.com/DavidZeir/Trabajo-Agentico directamente en esta carpeta, sin crear otra adentro. Pregúntame si tengo `Agents Personal.md`, `reglas-personales.mts` y `Preferencias.json` en la carpeta `Locales/` de otro computador, y si los tengo, espera a que los copie en la de aquí. Si no tengo `Preferencias.json`, pregúntame si tengo una sola suscripción, de Claude o de Codex, o las dos, y créalo copiando tal cual, sin editarla, la plantilla que aplica: `Plantillas/Preferencias.json` si tengo una sola, que pone los revisores en el mismo programa, o `Plantillas/Preferencias Dos Suscripciones.json` si tengo las dos, que los pone en la otra empresa, para que miren el trabajo con otros ojos. Después conéctalo a Claude y a Codex: corre `node "Programas/Agents Global/Instalar.mjs"`, que comprueba esas preferencias, construye su `AGENTS.md`, guarda el que ya tenga el computador, hace el enlace de Codex y la línea de Claude, y enlaza cada habilidad en `.claude\skills` y en `.codex\skills`. Ese programa abre una ventana para que yo apruebe lo que va a hacer: espera a que la conteste, y si la ventana no aparece, pídeme que lo corra yo en un PowerShell sin administrador. Cuando termine la instalación, si `Locales/Agents Personal.md` todavía no tiene la sección «Conocimientos del Director», pregúntame qué áreas domino (como software, diseño, finanzas, mercadeo, ventas o legal), agrégale esa sección (o créalo si todavía no existe) usando `Plantillas/Conocimientos del Director.md` con lo que te diga, y corre `node "Programas/Agents Global/Construir.mjs"`.
+   > Clona el repositorio https://github.com/DavidZeir/Trabajo-Agentico directamente en esta carpeta, sin crear otra adentro. Pregúntame si tengo `Agents Personal.md`, `reglas-personales.mts` y `Preferencias.json` en la carpeta `Locales/` de otro computador, y si los tengo, espera a que los copie en la de aquí. Si no tengo `Preferencias.json`, pregúntame si tengo una sola suscripción, de Claude o de Codex, o las dos, y créalo copiando tal cual la plantilla que aplica: `Plantillas/Preferencias.json` si tengo una sola, que pone los revisores en el mismo programa, o `Plantillas/Preferencias Dos Suscripciones.json` si tengo las dos, que los pone en la otra empresa, para que miren el trabajo con otros ojos. Después pregúntame qué áreas domino (como software, diseño, finanzas, mercadeo, ventas o legal, o ninguna) si `Locales/Preferencias.json` se acaba de crear desde la plantilla, y guarda esa lista en `ConocimientosDirector` (o `[]` si no domino ninguna). Después conéctalo a Claude y a Codex: corre `node "Programas/Agents Global/Instalar.mjs"`, que comprueba esas preferencias, construye su `AGENTS.md`, guarda el que ya tenga el computador, hace el enlace de Codex y la línea de Claude, y enlaza cada habilidad en `.claude\skills` y en `.codex\skills`. Ese programa abre una ventana para que yo apruebe lo que va a hacer: espera a que la conteste, y si la ventana no aparece, pídeme que lo corra yo en un PowerShell sin administrador.
 
    Con eso, las habilidades y las reglas del `AGENTS.md` quedan disponibles en cualquier carpeta del computador. Lo que este paso conecta a Claude y a Codex se deshace con `node "Programas/Agents Global/Restaurar.mjs"`, como explica `Programas/Índice.md`.
 
@@ -36,38 +36,15 @@ Una sola vez en cada computador.
 
 2. En el computador crear la carpeta donde va a quedar todo el proyecto, con el nombre del proyecto, que es el que van a usar sus bases. No debe quedar dentro de OneDrive ni de Dropbox, porque sincronizar una carpeta con git da problemas.
 
-3. Abrir Claude o Codex en esa carpeta y pegarle este pedido, con la dirección del repositorio:
+3. Abrir Claude o Codex en esa carpeta e invocar `/configurar-proyecto` (con la dirección del repositorio si es un proyecto nuevo). La habilidad detecta si se trata de un proyecto nuevo, uno existente que todavía no usa el flujo, uno recién clonado en otro computador o uno ya conectado cuyas plantillas conviene poner al día, revisa los requisitos del computador sin instalar nada y guía el proceso según el tipo de proyecto elegido, con su conector si es de una tecnología que lo tiene. Si es la primera vez en ese computador, git pide entrar a GitHub.
 
-   > Vamos a empezar un proyecto nuevo en esta carpeta, con el flujo de Trabajo Agéntico. Haz esto, en orden:
-   >
-   > 1. Busca la carpeta de Trabajo Agéntico en este computador. Para encontrarla, mira a dónde apunta el enlace `incluir-idea`, que está en `%USERPROFILE%\.claude\skills` o en `%USERPROFILE%\.codex\skills`. Ese enlace apunta a la carpeta `Habilidades/incluir-idea` de Trabajo Agéntico, así que Trabajo Agéntico es la carpeta que contiene a `Habilidades`. Si no encuentras el enlace, detente y avísame, porque es posible que falte configurar Trabajo Agéntico en este computador.
-   > 2. Pregúntame qué tipo de proyecto es, y dame como opciones los archivos de la carpeta `Conectores/` de Trabajo Agéntico, menos su `Índice.md`, y la opción «otro». Si elijo uno, léelo antes de seguir: dice cómo se empieza ese tipo de proyecto, y donde diga algo distinto de estos pasos, vale lo que dice él.
-   > 3. Clona el repositorio https://github.com/[cuenta]/[repositorio] directamente en esta carpeta, sin crear otra adentro. Está vacío, y es donde va a quedar el proyecto.
-   > 4. Copia aquí las carpetas `Plantillas/Bases` y `Plantillas/Archivos` de Trabajo Agéntico, con los nombres `Bases` y `Archivos`. En `Archivos` va lo del proyecto que no va en git, como lo explica su `Índice.md`.
-   > 5. Copia aquí el archivo `Plantillas/Agents Proyecto.md` de Trabajo Agéntico, con el nombre `AGENTS.md`.
-   > 6. Crea aquí un `CLAUDE.md` con una sola línea, `@AGENTS.md`. Claude Code lee el `AGENTS.md` por su cuenta cuando no hay un `CLAUDE.md`, pero no en todas las sesiones, y esa línea hace que lo lea siempre.
-   > 7. Copia aquí los archivos `Plantillas/Plantilla .gitignore`, `Plantillas/Plantilla .ignore`, `Plantillas/Plantilla .gitattributes` y `Plantillas/Plantilla .editorconfig` de Trabajo Agéntico, con los nombres `.gitignore`, `.ignore`, `.gitattributes` y `.editorconfig`, y la carpeta `Plantillas/Plantilla .claude`, con el nombre `.claude` (para qué sirve cada uno está en `Plantillas/Índice.md`).
-   > 8. Pon el nombre del proyecto en el título de `Bases/Índice.md`. Es el nombre de esta carpeta.
-   > 9. Pregúntame por el propósito del proyecto, y escríbelo en «El propósito» de `Bases/Justificación.md`, como dice `Habilidades/Llenar las Plantillas.md` de Trabajo Agéntico. Si todavía no lo tengo claro, déjalo para después.
-   > 10. Pregúntame con qué nombre y correo se firman las confirmaciones de este proyecto, y configúralos solo en este repositorio. 
-   > 11. Anota el nombre de esta carpeta en `Locales/Proyectos.md` de Trabajo Agéntico, la lista de los proyectos de este computador que usan el flujo, para que les lleguen los cambios de las plantillas. Si no existe, créalo. Ese archivo no va en git.
-   > 12. Al final, dime qué quedó en la carpeta y pregúntame si preparo y subo los cambios.
-
-   Si es la primera vez en ese computador, git pide entrar a GitHub.
-
-4. Cuando la IA pregunte si prepara y sube los cambios, decirle que sí.
+4. Al terminar, revisar el resumen y pedirle a la IA «Prepara los cambios» y «Sube los cambios».
 
 Desde ahí, las sesiones se abren siempre en la carpeta del proyecto. Si «El propósito» de `Justificación.md` quedó para después, es la primera idea que conviene incluir, con `/incluir-idea`.
 
 La carpeta `Archivos/` de cada proyecto queda fuera de git: cada Director tiene la suya en su computador. Si sus archivos se comparten con otras personas o se usan en varios computadores, algunas de sus carpetas pueden ser enlaces a carpetas compartidas de un servicio como Dropbox u OneDrive, que pone los permisos de cada persona. Cómo se enlazan está en «Las carpetas compartidas de Archivos», más abajo, y el `Índice.md` de la carpeta sugiere un orden para ella.
 
-Si el proyecto ya existía y tiene su propio `AGENTS.md`, no se crea uno nuevo: se le agrega al principio la sección de `Plantillas/Agents Proyecto.md`, y lo que ya tenía queda después de la línea con la que termina. También se le crea el `CLAUDE.md` con `@AGENTS.md`, o se le agrega esa línea al principio si ya tenía uno. Si no tiene `.gitignore`, también se le copia el de la plantilla, y si ya tiene uno, se le agrega lo que le falte de ella, con sus bloques tal cual, porque `Programas/Compartir/Copiar.mjs` los busca por su texto. Con el `.ignore` se hace lo mismo. Con el `.gitattributes` y el `.editorconfig` también, y si el proyecto ya tenía archivos en CRLF, se pasan a LF. Si no tiene `.claude/settings.json`, se le copia la carpeta de la plantilla, y si ya tiene uno, se le agregan las reglas que le falten. Y también se anota en `Locales/Proyectos.md` de Trabajo Agéntico.
-
-Si el proyecto ya usa el flujo y solo se clona en otro computador, al clonarlo llega todo lo que está en git, pero faltan tres cosas:
-
-- Anotarlo en `Locales/Proyectos.md` de Trabajo Agéntico, la lista de los proyectos de ese computador.
-- Copiarle las reglas personales del linter, si están en `Locales/`. El archivo de su tecnología, en `Conectores/`, dice en qué carpeta del proyecto van.
-- Copiarle desde el otro computador lo que dice su `Fuera de Git.md`, si lo tiene, como la carpeta `Archivos/`, y crear los enlaces a las carpetas compartidas que anote, como dice «Las carpetas compartidas de Archivos».
+Si el proyecto ya existía, si solo se clona en otro computador o si cambian las plantillas o el conector de Trabajo Agéntico, se usa la misma habilidad `/configurar-proyecto` en la carpeta del proyecto: detecta el caso, respeta lo que ya existe y propone solo lo que falta o cambió, sin sobrescribir las bases sin aprobación del Director.
 
 ## Las carpetas compartidas de Archivos
 

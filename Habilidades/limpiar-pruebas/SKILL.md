@@ -55,4 +55,4 @@ Después, escribe el informe:
 - El tiempo de ejecución de las pruebas ligeras que había antes y el que queda, cuando limpias todo el proyecto.
 - Las líneas de código de pruebas que había antes y las que quedan.
 
-Si te invocó el Director, muéstrale el informe, guárdalo como `Pasos/AAAA-MM-DD Limpiar pruebas/Resumen.md`, con la fecha de hoy, y deja tus cambios sin preparar, para que el Director los revise. Nunca los confirmes. Si vienes de un paso o de un cambio, al resumen solo lleva la versión breve (una o dos líneas con los totales y las líneas antes y después, detallando únicamente las borradas de la zona gris con su razón), y lo demás sigue como dice esa habilidad.
+Si te invocó el Director, muéstrale el informe y guárdalo como `Historial/AAAA-MM-DD Limpiar Pruebas/Resumen.md`, con la fecha de hoy. Si vienes de un paso o de un cambio, al resumen solo lleva la versión breve (una o dos líneas con los totales y las líneas antes y después, detallando únicamente las borradas de la zona gris con su razón), y lo demás sigue como dice esa habilidad.

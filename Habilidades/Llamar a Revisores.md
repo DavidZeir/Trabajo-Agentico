@@ -13,7 +13,7 @@ Se le llama por la terminal, en solo lectura, con el nombre exacto del modelo en
 - **Claude:**
 
   ```
-  claude -p --model <modelo> --effort <razonamiento> --tools "Read,Grep,Glob" --disallowedTools "Edit,Write,NotebookEdit,Bash,mcp__*"
+  claude -p --model <modelo> --effort <razonamiento> --tools "Read,Grep,Glob" --disallowedTools "mcp__*"
   ```
 
 - **Codex:**
@@ -38,6 +38,11 @@ Si una llamada falla, revisa su salida y su registro para confirmar si fue por e
 
 Cada respuesta se guarda con el papel y la vuelta en el nombre, como `Revisor de Plan 1.md` o `Revisor de Etapa 2.md`, en la carpeta que dice la habilidad.
 
-No aceptes un hallazgo bloqueante ciegamente: comprueba el código y los hechos antes de cambiar algo. Si el revisor muestra un fallo real y todavía quedan vueltas, corrígelo y vuelve a llamarlo. Si se equivoca, malinterpreta una decisión, pide complejidad que no vale la pena o señala un caso teórico o muy poco probable, no lo dejes a un lado por tu cuenta: discútele con firmeza y con pruebas concretas en la vuelta siguiente. Si te da la razón, lo retira, y si no, lo mantiene. Al llegar al techo de vueltas, cierras el ciclo con ese revisor sin seguir corrigiendo y respetas la parada que corresponda si la habilidad tiene una encendida en ese punto. Todo hallazgo bloqueante que quede pendiente, salvo lo que la habilidad mande descartar, pasa a los hallazgos sin resolver del resumen: si hubo desacuerdo, lleva los argumentos de los dos, y si no hubo desacuerdo (era un fallo real que se quedó sin vueltas), va tal cual como pendiente.
+No aceptes un hallazgo bloqueante ciegamente: la etiqueta de severidad del revisor es solo su criterio, no un veredicto. Antes de cambiar algo, comprueba el código, el plan y las bases, y evalúa qué problema concreto causa en el uso real y qué tan probable es que ocurra:
+
+- **Fallo real en uso normal, o caso raro pero grave** (como perder trabajo del usuario, filtrar datos o secretos, o hacer una acción irreversible sin permiso): Si todavía quedan vueltas, corrígelo y vuelve a llamarlo.
+- **Error de lectura, malentendido, caso raro y sin impacto grave, o complejidad que no vale la pena:** No lo dejes a un lado por tu cuenta: discútele con firmeza y con pruebas concretas en la vuelta siguiente. Si te da la razón, lo retira. Si insiste sin aportar algo nuevo que te convenza, no cedas ni abras otra vuelta solo por ese punto.
+
+**Cerrar el ciclo:** Cuando ya no queda nada bloqueante por corregir ni por discutir, o al llegar al techo de vueltas, cierras el ciclo con ese revisor sin seguir corrigiendo y respetas la parada que corresponda si la habilidad tiene una activada en ese punto. Todo hallazgo bloqueante que quede pendiente, salvo lo que la habilidad mande descartar, pasa a los hallazgos sin resolver del resumen: si hubo desacuerdo, lleva los argumentos de los dos, y si no hubo desacuerdo (era un fallo real que se quedó sin vueltas), va tal cual como pendiente.
 
 Aplica las sugerencias del revisor que corrijan algo que quedó mal con el cambio, incluso en la última vuelta al llegar al techo. La corrección de sugerencias no debe ser robustez especulativa, debe ser puntual, de pocas líneas, de bajo riesgo y estar en línea con el plan, las bases y el propio paso o cambio. Comprueba las correcciones como indica la habilidad, sin volver a llamar al revisor si no hubo bloqueantes.

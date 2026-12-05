@@ -157,6 +157,14 @@
 		stroke-dasharray: 3 3;
 	}
 
+	.secuencia-desplazable { /* En pantallas estrechas se recorre solo el dibujo y el resto del documento conserva el ancho de lectura. */
+		overflow-x: auto;
+
+		& .diagrama { /* Conserva un tamaño de letra legible y permite seguir las flechas entre los actores con el teclado o el dedo. */
+			min-width: 650px;
+		}
+	}
+
 	.flecha { /* Base de las flechas de los diagramas; es global porque define grosor y trazo en los cinco archivos. */
 		fill: none;
 		stroke: var(--color-texto-secundario);

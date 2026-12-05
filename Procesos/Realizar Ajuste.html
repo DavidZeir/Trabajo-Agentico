@@ -15,9 +15,9 @@
 		<p>Muestra el área del software. Cada ajuste es de una sola área, y cada área tiene sus instrucciones en su propio archivo, en la carpeta de /realizar-ajuste.</p>
 		<section>
 			<h2>Cómo se hace un ajuste</h2>
-			<svg class="diagrama" viewBox="0 0 940 1082" role="img" aria-labelledby="titulo-ajuste descripcion-ajuste"> <!-- Diagrama de secuencia de un ajuste, con tres actores en columnas: no hay ningún revisor. -->
+			<svg class="diagrama" viewBox="0 0 940 1060" role="img" aria-labelledby="titulo-ajuste descripcion-ajuste"> <!-- Diagrama de secuencia de un ajuste, con tres actores en columnas: no hay ningún revisor. -->
 				<title id="titulo-ajuste">Quién habla con quién en un ajuste</title>
-				<desc id="descripcion-ajuste">Con /realizar-ajuste, o de manera implícita cuando el Director pide cambiar código en una conversación normal sin invocar otra habilidad, una sola sesión hace un ajuste, directo en la rama principal. Comprueba que esté en la rama principal y, si exigir-limpio es si (predeterminado en invocación explícita), que no haya nada sin preparar. En modo implícito exigir-limpio vale no y avisa al empezar en una frase corta. Revisa con lo que ve al hacerlo que de verdad sea un ajuste, lo hace con el arreglo automático del linter en los archivos que tocó, relee lo que cambió y, si el proyecto tiene Verificador o pruebas, corre el Verificador ligero hasta que pase (o las pruebas del proyecto, con un recordatorio, si todavía no tiene Verificador), con un techo de 3 vueltas. Si no tiene ninguno, omite ese ciclo y lo recuerda al cerrar. Sus cambios quedan sin preparar en la rama principal. Le dice al Director qué cambió y dónde mirarlo, y termina con un aviso (omitido en ajustes implícitos siguientes de la misma conversación): el ajuste no quedó tan revisado como con /realizar-paso o /realizar-cambio, y después de varios ajustes puede preparar los cambios y correr /revisar-y-corregir. El Director revisa sus cambios y después prepara, confirma, sube y despliega.</desc>
+				<desc id="descripcion-ajuste">Con /realizar-ajuste, o de manera implícita cuando el Director pide cambiar código en una conversación normal sin invocar otra habilidad, una sola sesión hace un ajuste, directo en la rama principal. Comprueba que esté en la rama principal y, si exigir-limpio es si (predeterminado en invocación explícita), que no haya nada sin preparar. En modo implícito exigir-limpio vale no y avisa al empezar en una frase corta. Revisa con lo que ve al hacerlo que de verdad sea un ajuste, lo hace con el arreglo automático del linter en los archivos que tocó, relee lo que cambió y, si el proyecto tiene Verificador o pruebas, corre el Verificador ligero hasta que pase (o las pruebas del proyecto, si todavía no tiene Verificador), con un techo de 3 vueltas. Si no tiene ninguno, omite ese ciclo. Sus cambios quedan sin preparar en la rama principal. Le dice al Director qué cambió y dónde mirarlo, y termina con un aviso (omitido en ajustes implícitos siguientes de la misma conversación): el ajuste no quedó tan revisado como con /realizar-paso o /realizar-cambio, y después de varios ajustes puede preparar los cambios y correr /revisar-y-corregir. El Director revisa sus cambios y después prepara, confirma, sube y despliega.</desc>
 				<defs>
 					<marker id="cabeza-ajuste" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="cabeza-flecha" d="M2 1L8 5L2 9"/></marker>
 				</defs>
@@ -77,14 +77,13 @@
 				<text class="texto-secundario" x="470" y="934" text-anchor="middle">↻ Si no es un ajuste, o si crece, se detiene y propone /realizar-cambio o /incluir-idea (para tarea o paso).</text>
 				<text class="texto-secundario" x="470" y="956" text-anchor="middle">↻ Si ve que una prueba comprueba lo que va a cambiar, le pregunta al Director antes de cambiarla.</text>
 				<text class="texto-secundario" x="470" y="978" text-anchor="middle">↻ Si falla algo que el ajuste no tocó, le avisa al Director en vez de arreglarlo.</text>
-				<text class="texto-secundario" x="470" y="1000" text-anchor="middle">↻ Si corrige un error que se escapó de un paso, un cambio o un ajuste anterior, le dice además qué capa debió atraparlo.</text>
-				<text class="texto-secundario" x="470" y="1022" text-anchor="middle">↻ Si toca lógica, le dice qué líneas conviene mirar con más cuidado.</text>
-				<rect class="caja caja-director" x="293" y="1052" width="12" height="12" rx="2"/> <!-- Leyenda de colores de los actores de este diagrama. -->
-				<text class="texto-secundario" x="311" y="1058" dominant-baseline="central">Director</text>
-				<rect class="caja caja-misma-empresa" x="386" y="1052" width="12" height="12" rx="2"/>
-				<text class="texto-secundario" x="404" y="1058" dominant-baseline="central">La sesión, con IA</text>
-				<rect class="caja caja-neutra" x="529" y="1052" width="12" height="12" rx="2"/>
-				<text class="texto-secundario" x="547" y="1058" dominant-baseline="central">Verificador, sin IA</text>
+				<text class="texto-secundario" x="470" y="1000" text-anchor="middle">↻ Si toca lógica, le dice qué líneas conviene mirar con más cuidado.</text>
+				<rect class="caja caja-director" x="293" y="1030" width="12" height="12" rx="2"/> <!-- Leyenda de colores de los actores de este diagrama. -->
+				<text class="texto-secundario" x="311" y="1036" dominant-baseline="central">Director</text>
+				<rect class="caja caja-misma-empresa" x="386" y="1030" width="12" height="12" rx="2"/>
+				<text class="texto-secundario" x="404" y="1036" dominant-baseline="central">La sesión, con IA</text>
+				<rect class="caja caja-neutra" x="529" y="1030" width="12" height="12" rx="2"/>
+				<text class="texto-secundario" x="547" y="1036" dominant-baseline="central">Verificador, sin IA</text>
 			</svg>
 		</section>
 	</main>

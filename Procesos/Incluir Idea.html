@@ -15,7 +15,7 @@
 			<h2>Cómo entra cada idea a las bases</h2>
 			<svg class="diagrama" viewBox="0 0 940 1412" role="img" aria-labelledby="titulo-idea descripcion-idea"> <!-- Diagrama de secuencia con tres actores en columnas: cómo entra cada idea a las bases. -->
 				<title id="titulo-idea">Quién habla con quién al incluir una idea</title>
-				<desc id="descripcion-idea">Diseñar: el Director diseña en su cabeza. Cada idea entra con /incluir-idea: el Líder la analiza, el Director indica si va en Ideas por Decidir, Ideas Aprobadas, Ideas Descartadas o Tareas Pendientes (solo se registran los descartes discutidos a fondo, y se omiten ideas menores, lo rechazado sin mayor discusión y las alternativas que solo propuso la IA o mencionadas de pasada). Si es una idea aprobada, en el documento dueño queda una referencia hasta que se programa como paso o se realiza, salvo que ya esté hecha o que escribirla sea todo lo que pide: entonces va de una vez a su documento dueño. Las ideas por decidir, las aprobadas y las tareas puntuales llevan prioridad, y las tareas que se repiten van en Periódicas. Revisar las bases: el Revisor Principal, por lo general la IA de la otra empresa, lee en frío con /revisar-bases, y el Director resuelve con él cada punto, que esa misma sesión incluye con /incluir-idea. Revisar lo hecho contra las bases: en el software, con /revisar-codigo-vs-bases el Líder compara el código con las bases, y cada diferencia la decide el Director, primero con /incluir-idea y, si hay que corregir el código, después con /realizar-cambio.</desc>
+				<desc id="descripcion-idea">Diseñar: el Director diseña en su cabeza. Cada idea entra con /incluir-idea: el Líder la analiza, el Director indica si va en Ideas por Decidir, Ideas Aprobadas, Ideas Descartadas o Tareas Pendientes (solo se registran los descartes discutidos a fondo, y se omiten ideas menores, lo rechazado sin mayor discusión y las alternativas que solo propuso la IA o mencionadas de pasada). Si es una idea aprobada, en el documento dueño queda una referencia hasta que se programa como paso o se realiza, salvo que ya esté hecha o que escribirla sea todo lo que pide: entonces va de una vez a su documento dueño. Las ideas por decidir, las aprobadas y las tareas puntuales llevan prioridad, y las tareas que se repiten van en Periódicas. Revisar las bases: el Revisor Principal, por lo general la IA de la otra empresa, lee en frío con /auditar-bases, y el Director resuelve con él cada punto, que esa misma sesión incluye con /incluir-idea. Revisar lo hecho contra las bases: con /auditar-trabajo-vs-bases el Líder compara el resultado del proyecto con las bases, corrige solo los fallos mecánicos inequívocos, y cada diferencia la decide el Director, primero con /incluir-idea y, si hay que corregir el resultado del trabajo, después con /realizar-cambio.</desc>
 				<defs>
 					<marker id="cabeza-idea" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="cabeza-flecha" d="M2 1L8 5L2 9"/></marker>
 				</defs>
@@ -64,9 +64,9 @@
 				<text class="texto-secundario texto-secundario-director" x="95" y="641" text-anchor="middle" dominant-baseline="central">y prepara</text>
 				<text class="texto-secundario" x="170" y="680" text-anchor="middle">«Sube los cambios»</text>
 				<line class="flecha" x1="99" y1="688" x2="241" y2="688" marker-end="url(#cabeza-idea)"/>
-				<rect class="caja caja-neutra" x="20" y="704" width="900" height="22" rx="4"/> <!-- Punto 3: el Revisor Principal lee en frío con /revisar-bases, en su propia aplicación. -->
-				<text class="texto-secundario" x="32" y="715" dominant-baseline="central">Revisar las bases, con /revisar-bases</text>
-				<text class="texto-secundario" x="170" y="750" text-anchor="middle">/revisar-bases</text>
+				<rect class="caja caja-neutra" x="20" y="704" width="900" height="22" rx="4"/> <!-- Punto 3: el Revisor Principal lee en frío con /auditar-bases, en su propia aplicación. -->
+				<text class="texto-secundario" x="32" y="715" dominant-baseline="central">Revisar las bases, con /auditar-bases</text>
+				<text class="texto-secundario" x="170" y="750" text-anchor="middle">/auditar-bases</text>
 				<line class="flecha" x1="99" y1="758" x2="841" y2="758" marker-end="url(#cabeza-idea)"/>
 				<rect class="caja caja-otra-empresa" x="773.5" y="772" width="143" height="48" rx="6"/>
 				<text class="texto-titulo texto-titulo-otra-empresa" x="845" y="788" text-anchor="middle" dominant-baseline="central">Lee en frío</text>
@@ -82,12 +82,12 @@
 				<text class="texto-titulo texto-titulo-otra-empresa" x="845" y="966" text-anchor="middle" dominant-baseline="central">/incluir-idea</text>
 				<text class="texto-secundario texto-secundario-otra-empresa" x="845" y="983" text-anchor="middle" dominant-baseline="central">igual que arriba</text>
 				<rect class="caja caja-neutra" x="20" y="1032" width="900" height="22" rx="4"/> <!-- Punto 5: cuando ya hay algo hecho, antes de un paso importante, después de muchos cambios o al retomar un proyecto quieto. Lo que sigue es cómo se hace en el software. -->
-				<text class="texto-secundario" x="32" y="1043" dominant-baseline="central">Revisar lo hecho contra las bases, en el software con /revisar-codigo-vs-bases</text>
-				<text class="texto-secundario" x="170" y="1078" text-anchor="middle">Revisa el código</text>
+				<text class="texto-secundario" x="32" y="1043" dominant-baseline="central">Revisar lo hecho contra las bases, con /auditar-trabajo-vs-bases</text>
+				<text class="texto-secundario" x="170" y="1078" text-anchor="middle">Revisa el resultado</text>
 				<line class="flecha" x1="99" y1="1086" x2="241" y2="1086" marker-end="url(#cabeza-idea)"/>
 				<rect class="caja caja-misma-empresa" x="152" y="1100" width="186" height="48" rx="6"/>
 				<text class="texto-titulo texto-titulo-misma-empresa" x="245" y="1116" text-anchor="middle" dominant-baseline="central">Compara</text>
-				<text class="texto-secundario texto-secundario-misma-empresa" x="245" y="1133" text-anchor="middle" dominant-baseline="central">código y bases</text>
+				<text class="texto-secundario texto-secundario-misma-empresa" x="245" y="1133" text-anchor="middle" dominant-baseline="central">resultado y bases</text>
 				<text class="texto-secundario" x="170" y="1172" text-anchor="middle">Diferencias</text>
 				<line class="flecha flecha-respuesta" x1="241" y1="1180" x2="99" y2="1180" marker-end="url(#cabeza-idea)"/>
 				<rect class="marco-ciclo" x="20" y="1192" width="322.5" height="150" rx="6"/> <!-- Cada diferencia la decide el Director: primero con /incluir-idea y, si hay que corregir el código, después con /realizar-cambio. -->

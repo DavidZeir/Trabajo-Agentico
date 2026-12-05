@@ -1,18 +1,17 @@
 # Plantillas
 
-Las plantillas de Trabajo Agéntico: las de cada proyecto del flujo, que se copian como dice «Inicio de un proyecto», en `Configuración.md`, y las de cada computador, como el `AGENTS.md` global, los conocimientos del Director y sus preferencias.
+Las plantillas de Trabajo Agéntico: las de cada proyecto del flujo, que se copian como dice «Inicio de un proyecto», en `Configuración.md`, y las de cada computador, como el `AGENTS.md` global y sus preferencias.
 
-- `Agents Global.md`: Lo de Trabajo Agéntico en el `AGENTS.md` global: el Glosario y las reglas que la IA sigue siempre. `Programas/Agents Global/Construir.mjs` lo junta con `Locales/Agents Personal.md` en `Locales/AGENTS.md`.
+- `Agents Global.md`: Lo de Trabajo Agéntico en el `AGENTS.md` global: el Glosario, las reglas de comunicación según los conocimientos del Director y las reglas que la IA sigue siempre. `Programas/Agents Global/Construir.mjs` lo junta con `ConocimientosDirector` de `Locales/Preferencias.json` y con `Locales/Agents Personal.md` en `Locales/AGENTS.md`.
 - `Agents Proyecto.md`: La sección de Trabajo Agéntico que va en el `AGENTS.md` de cada proyecto. Sus subsecciones se llenan en el primer paso con código: la de copias de trabajo nombra los dos comandos que alistan e inician la carpeta aparte, en `Temporal/`, donde cada Implementador hace su etapa en paralelo con los demás, y la del Verificador, qué archivos protege `/realizar-paso`.
 - `Archivos/`: La carpeta `Archivos` de un proyecto nuevo, solo con su `Índice.md`, que explica que ahí va lo del proyecto que no va en git, como las notas del Director, las entregas o un resultado del trabajo que pesa mucho. También sugiere un orden para la carpeta y explica que algunas de sus carpetas pueden ser enlaces a carpetas compartidas de un servicio como Dropbox, que se crean como dice `Configuración.md`. Ese `Índice.md` es lo único de la carpeta que entra a git, para que llegue con cada clon.
 - `Bases/`: La carpeta `Bases` de un proyecto nuevo, con los documentos mínimos, su estructura y sus valores predeterminados.
-- `Conocimientos del Director.md`: La sección que se agrega a `Locales/Agents Personal.md` al configurar Trabajo Agéntico, con las áreas que domina el Director, para que la IA le hable en lenguaje llano y resuelva por su cuenta los detalles técnicos de las áreas que no domina.
 - `Fuera de Git.md`: La lista de los archivos que hacen falta para trabajar en un proyecto y que git no trae, con por qué quedan fuera. No se copia al iniciar el proyecto: la IA la crea en su raíz cuando deja fuera de git el primero, como dice el `AGENTS.md` global.
 - `Plantilla .claude/`: La carpeta `.claude` con la que empieza cada proyecto, con su `settings.json`: las reglas duras que impone Claude Code, para que sus herramientas no abran los archivos de claves, de llaves ni de contraseñas, y para que no suba a la fuerza. Solo frenan a la IA, y no a los programas del proyecto, que sí leen sus claves. Negar `.env` o `.dev.vars` niega también sus variantes, como `.env.example`, y Claude no deja abrir una excepción dentro de una regla que niega, así que la IA tampoco lee los archivos de muestra. Codex todavía no tiene unas iguales.
 - `Plantilla .editorconfig`: El `.editorconfig` con el que empieza cada proyecto, para que los editores también escriban en LF.
 - `Plantilla .gitattributes`: El `.gitattributes` con el que empieza cada proyecto, para que los archivos de texto vayan en LF, también en Windows.
 - `Plantilla .gitignore`: El `.gitignore` con el que empieza cada proyecto.
-- `Plantilla .ignore`: El `.ignore` con el que empieza cada proyecto, para que las búsquedas de Claude y Codex se salten `Pasos/` y `Archivos/`.
+- `Plantilla .ignore`: El `.ignore` con el que empieza cada proyecto, para que las búsquedas de Claude y Codex se salten `Historial/` y `Archivos/`.
 - `Preferencias.json`: La plantilla de `Locales/Preferencias.json` para quien tiene una sola suscripción, de Claude o de Codex, con los revisores del mismo programa y el resto de claves (detalladas en `Locales/Índice.md`) en sus valores predeterminados.
 - `Preferencias Dos Suscripciones.json`: La misma plantilla, para quien tiene las dos suscripciones, con los revisores de la otra empresa. La configuración copia tal cual la que aplica a las suscripciones del Director, y las dos tienen siempre las mismas claves.
 

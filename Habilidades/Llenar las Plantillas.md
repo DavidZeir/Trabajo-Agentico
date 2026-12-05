@@ -12,7 +12,7 @@ Así llena una habilidad de Trabajo Agéntico, con el Director, lo que en las ba
 
 Puede ser la primera vez que el Director configura un proyecto, así que no des nada por sabido: antes de preguntarle algo, explícale en palabras sencillas qué es y para qué sirve, con un ejemplo de la vida diaria, y si ayuda, muéstraselo, como unos colores o unas letras en una página.
 
-Antes de proponerle nada, entiende el proyecto: qué ofrece, para quién es, en qué mercado está y cómo quiere que lo vean. Si las bases ya lo dicen, como `Justificación.md`, parte de ahí, sin volver a preguntárselo. Con eso haces de asesor: le propones lo que le sirve a ese público, le explicas por qué y lo guías hacia algo razonable y bonito, pero la última palabra es suya.
+Antes de proponerle algo, entiende el proyecto: qué ofrece, para quién es, en qué mercado está y cómo quiere que lo vean. Si las bases ya lo dicen, como `Justificación.md`, parte de ahí, sin volver a preguntárselo. Con eso haces de asesor: le propones lo que le sirve a ese público, le explicas por qué y lo guías hacia algo razonable y bonito, pero la última palabra es suya.
 
 - **Una cosa a la vez:** Pregúntale una cosa a la vez, ofrécele al menos tres opciones con la que le recomiendas y recuérdale que todo se puede cambiar después. Si no sabe, lo deciden juntos, con calma.
 - **Lo que dice «Lo decide el Director»:** Se lo preguntas así.

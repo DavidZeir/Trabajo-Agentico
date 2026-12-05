@@ -12,6 +12,8 @@ Dentro de ese método, la IA deja de ser un chat al que se le pregunta algo y se
 
 ## Cómo funciona
 
+Trabajo Agéntico no es una colección de habilidades ni de instrucciones sueltas, sino un método completo con comprobaciones objetivas y control del Director:
+
 - **Unas bases:** Los documentos de cada proyecto, con lo que el proyecto ya es y lo que se va a hacer, y por qué. Son su fuente de verdad, y nada entra a ellas sin la aprobación del Director.
 - **Un plan por pasos:** Cada paso tiene sus criterios para darlo por terminado.
 - **Agentes que hacen el trabajo:** Planean, ejecutan y corrigen cada paso.
@@ -58,7 +60,7 @@ Lo común va en unas instrucciones generales, que comparten todas las áreas, y 
 
 Trabajo Agéntico generaliza lo que ya funciona en común, no lo que imagina que debería funcionar en común. Muchos sistemas terminan complicados por anticipar veinte escenarios que todavía no existen.
 
-Por eso nació en el software, donde ya está probado en proyectos reales, y cada área nueva entra cuando se pruebe en un proyecto de verdad, con lo que resulte reutilizable. No hace falta resolver hoy cómo se hace el trabajo jurídico, el contable o el de arquitectura.
+Por eso nació en el software, donde ya está probado en proyectos reales. Lo aprendido en esos proyectos nos da un punto de partida para explorar cómo usar el método en el derecho, la contabilidad o la arquitectura.
 
 ## Cómo está armado por dentro
 
@@ -104,54 +106,21 @@ Cada explicación lleva el nombre de su habilidad principal y tiene al lado su d
 - **La explicación:** Es el documento dueño de la vista de conjunto y de las razones, criterios y riesgos del proceso. No repite el procedimiento de la habilidad ni de los archivos con instrucciones comunes de `Habilidades/`: cuenta en pocas palabras cómo encajan las piezas y por qué el proceso se hace así, y enlaza la habilidad para el detalle operativo.
 - **El diagrama:** Representa el proceso completo para el Director, dibujado a partir de la habilidad (secuencia, actores, ciclos, techos y paradas) y la explicación (contexto y lo que hace el Director fuera de la habilidad). Si hay diferencias en lo operativo, vale la habilidad. En el resto, vale la explicación. Las IAs no lo leen, salvo para volver a dibujarlo.
 
-Cuando cambia algo de un proceso, se cambia en este orden: primero la habilidad o el archivo con instrucciones comunes de `Habilidades/` que lo tiene (si cambia lo operativo), después su explicación (si cambian la vista de conjunto, las razones, los criterios o los riesgos) y al final su diagrama (si cambia lo que dibuja), aunque la idea haya salido de leer la explicación. Si solo cambia una razón, un criterio o una recomendación para el Director, se actualiza directo en la explicación.
+Cada lugar lo tiene a la vista alguien distinto:
 
-Lo que una explicación le pide hacer a una IA está en la habilidad de ese momento, para que ninguna habilidad tenga que leer las explicaciones. Si más de una habilidad necesita lo mismo, va una sola vez en un archivo con instrucciones comunes de `Habilidades/`, como `Llamar a Revisores.md`, y cada habilidad lo nombra en el paso donde lo necesita. Las repeticiones cortas, como las secciones del final del plan, se quedan en cada habilidad, para que la IA no tenga que saltar entre archivos por unas pocas líneas. Lo que es solo para el Director, como sus decisiones, las razones o los costos, no va en ninguna habilidad ni en esos archivos. Los términos del Glosario no se copian, porque todas las IAs ya lo tienen.
+- **`Locales/AGENTS.md`:** Lo cargan todas las sesiones.
+- **`Habilidades/Revisores.md` y el archivo de revisión del área (como `Habilidades/Revisar Software.md`):** Los recibe cada revisor en su revisión.
+- **Cada habilidad:** La lee solo la IA que la usa, en ese momento.
+- **Los archivos comunes de `Habilidades/`:** Los lee solo la IA que llega a ellos desde una habilidad, en el paso donde los necesita.
+- **Las explicaciones, sus diagramas, `Configuración.md` e `Introducción.md`:** Son para lectura del Director, ninguna IA los carga por su cuenta.
 
-Cada lugar lo tiene a la vista alguien distinto: `Locales/AGENTS.md` lo cargan todas las sesiones; `Habilidades/Revisores.md` y el archivo de revisión del área (como `Habilidades/Revisar Software.md`), cada revisor en su revisión; una habilidad, solo la IA que la usa y en ese momento; un archivo con instrucciones comunes de `Habilidades/` que comparten las habilidades, solo la IA que llega a él desde una de ellas, en el paso donde lo necesita; las explicaciones, sus diagramas, `Configuración.md` e `Introducción.md`, nadie por su cuenta. Por eso, para decidir dónde va algo nuevo:
+## Hacia dónde va
 
-- Si es un papel o un término de Trabajo Agéntico, va en el Glosario, en `Plantillas/Agents Global.md`.
-- Si es por qué una pieza de Trabajo Agéntico se llama así, como un término o una habilidad, y qué nombres se descartaron, va en `Nombres.md`.
-- Si es una razón de diseño, un criterio o un riesgo de un proceso, o cómo encajan sus habilidades con el trabajo del Director, va en su explicación, en `Procesos/`.
-- Si una habilidad empieza a seguir o a proponer otra, o si cambia lo que se repite y su techo, se actualiza `Procesos/Mapa de las Habilidades.html`.
-- Si se hace una sola vez, en cada computador o al empezar un proyecto, va en `Configuración.md`.
-- Si es para presentarle Trabajo Agéntico a quien lo está conociendo o es una regla para armar el flujo, como dónde va cada cosa o cuándo usar agentes auxiliares, va en `Introducción.md`.
-- El texto de la licencia está en `LICENSE`, y el permiso para usar las plantillas y lo que hacen las IAs sin las condiciones de la AGPL, en `Permiso Adicional.md`.
-- Si es una práctica del Director al trabajar con el agente, que ninguna habilidad pide ni comprueba, va en `Prácticas del Director.md`.
-- Si explica una carpeta, lo que tiene y cómo se usa, va en su `Índice.md`. Una carpeta que no necesita explicación no lleva Índice.
-- Las ideas para cambiar Trabajo Agéntico, y lo que se consulta para tomarlas, van en cuatro archivos de la raíz. Son de cada Director, que puede cambiar el método a su gusto: si existen, se usan, y si no, no pasa nada, porque se crean cuando hagan falta. Por eso no vienen en la copia pública, que trae solo el método. Las tres listas de ideas no siguen `Habilidades/Gestión de Ideas.md`, que es para las bases de los proyectos: Trabajo Agéntico no se cambia con su propio método, porque auditar el método con el mismo método se vuelve un enredo. Los cuatro archivos son:
-  - `Ideas por Decidir.md`: Las propuestas que el Director quiere retomar antes de decidir, con la prioridad para retomarlas y su duda, si la hay.
-  - `Ideas Aprobadas.md`: Las ideas que el Director aprobó, con por qué pueden esperar y dónde irían cuando entren. Cuando una se realiza, sale de allí y queda escrita en su lugar.
-  - `Ideas Descartadas.md`: El motivo de cada idea que el Director discutió a fondo y descartó, para que se pueda consultar si vuelve a plantearse.
-  - `Referencias.md`: Los marcos, los métodos y los artículos de otros que sirven para compararlos con el flujo o para tomarles ideas.
-- Si es un paquete o un catálogo de habilidades de otros, para copiarlas y usarlas, va en `Habilidades/Índice.md`.
-- Si es una regla que la IA sigue siempre, haga lo que haga, va en `Plantillas/Agents Global.md` si es para todos los que usan Trabajo Agéntico, o en `Locales/Agents Personal.md` si es un gusto del Director.
-- Si es algo que cada Director decide a su manera, como los modelos de cada papel o las paradas del flujo, va en `Locales/Preferencias.json` (como detalla `Locales/Índice.md`), y sus valores predeterminados van en las dos plantillas, `Plantillas/Preferencias.json` y `Plantillas/Preferencias Dos Suscripciones.json`, que tienen las mismas claves.
-- Si no va en git, como lo propio del Director o lo que se arma en cada computador, va en `Locales/`.
-- Si es una regla común para cualquier revisor (roles generales o cómo reportar hallazgos), va en `Habilidades/Revisores.md`. Si es qué deben buscar los revisores de un área, va en el archivo de revisión de esa área, como `Habilidades/Revisar Software.md`.
-- Si es algo con lo que nace cada proyecto, va en su plantilla, en `Plantillas/`. Una plantilla, como las de las bases, dice qué es su documento y qué forma tiene, y casi nada del método: las reglas para manejarlo, como cuándo entra algo, quién lo decide o cómo se cierra, van una sola vez en un archivo con instrucciones comunes de `Habilidades/`, como `Gestión de Ideas.md` o `Gestión de Pasos.md`, y la plantilla lo nombra en una línea. La plantilla se copia a cada proyecto, así que una regla escrita en ella hay que llevarla a todos cada vez que cambia, mientras que en `Habilidades/` cambia una sola vez para todos.
-- Si es de una tecnología, como lo que se instala para trabajarla o lo que ya trae un proyecto hecho con ella, va en su archivo de `Conectores/`, que solo se lee en los proyectos que la usan.
-- Si es lo que hace la IA en un momento del flujo, va en la habilidad de ese momento (o en un archivo con instrucciones comunes de `Habilidades/`, según la regla de arriba). En la explicación del proceso solo se menciona si hace falta para entender la vista de conjunto o su porqué.
-- Si es propio de un área en un paso, un cambio o un ajuste, va en el archivo de esa área, dentro de la carpeta de su habilidad, como `Habilidades/realizar-paso/Software.md`.
-- Si es de un proyecto, lo técnico que la IA necesita en cada sesión va en su `AGENTS.md`, y el diseño, lo que ya es y lo que se va a construir, y por qué, en su carpeta `Bases`.
-- Lo que deja cada paso o cambio queda en la carpeta `Pasos/` del proyecto: es su historial, y no la fuente de verdad.
-- Si es un trabajo que un programa puede hacer sin IA, igual en todos los proyectos, el programa va en `Programas/`.
-- Si un programa lo puede comprobar, además va al linter o al Verificador.
+Trabajo Agéntico está pensado para crecer sobre el mismo principio (saber escrito en archivos propios, comprobaciones sin IA y revisión independiente), resolviendo de forma gradual sus límites actuales:
 
-## Cuándo usar agentes auxiliares
-
-Al construir este flujo, o cualquier otro con IA, cada trabajo lo hace un solo agente, salvo que haya una razón para repartirlo. Un agente aparte suele gastar más tókenes y pierde contexto en cada traspaso: solo sabe lo que se le dice, y lo que descubre llega resumido al agente principal.
-
-- **Sí:**
-  - **Una visión independiente:** Revisar el trabajo de otro sin su contexto ni sus argumentos, como los revisores.
-  - **Partes de verdad independientes, cuando la velocidad importa:** No tocan lo mismo ni dependen de lo que decida la otra, y cada una toma tanto tiempo que hacerlas a la vez ahorra mucho. Por ejemplo, investigar varias fuentes distintas al mismo tiempo.
-  - **Mucho material del que solo importa la conclusión:** Recorrerlo en otro agente, que solo devuelve la conclusión. Así el agente principal no relee ese material cada vez que responde.
-  - **Una parte que debe hacerse con menos herramientas:** Leer lo que viene de fuera, como correos o sitios web, sin poder escribir ni enviar nada, y pasarle al agente principal solo los datos estructurados de lo que necesita, sin texto libre.
-- **No:**
-  - **Para partes que dependen entre sí:** Cada agente decidiría sin ver lo que decidieron los otros, y después chocan.
-  - **Para tareas pequeñas:** El traspaso cuesta más que hacerlas directo.
-- **Tal vez:**
-  - **Para enfocar:** Un contexto limpio ayuda en una tarea larga y aislada, pero solo si no depende de lo que ya se habló.
+- **Más áreas fuera del software (en progreso):** El flujo completo está maduro en software y ya cuenta con habilidades de exploración de marca, logo y diseño web en rondas. El siguiente paso es llevar el mismo esquema de bases, verificador determinista y revisor independiente a analítica con métricas certificadas, piezas gráficas y programas operativos del negocio.
+- **Colaboración en equipo y tiempo real (sin soltar git):** Desde control de permisos por carpetas y propuestas en GitHub para equipos pequeños, hasta un servicio ligero, abierto y autoalojable de coordinación en vivo (empezando sobre Cloudflare con Durable Objects y abriendo después opciones de despliegue en otra infraestructura) para empresas con áreas no técnicas, manteniendo siempre git como respaldo y fuente de verdad.
+- **Poda continua basada en evidencia:** Auditar periódicamente `Métricas.csv` y las revisiones guardadas para simplificar o desactivar puertas de revisión que dejen de rendir a medida que los modelos mejoran, evitando quedar atrapados en ceremonia innecesaria.
 
 ## Licencia
 

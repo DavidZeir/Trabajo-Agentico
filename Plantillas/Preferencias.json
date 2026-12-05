@@ -14,8 +14,8 @@
 		}
 	},
 	"Paradas": {
-		"RevisarLasPruebas": false,
-		"AprobarElPlan": true,
+		"RevisarPruebas": false,
+		"AprobarPlan": true,
 		"RevisarCadaEtapa": false,
 		"AprobarAntesDeSubir": true
 	},
@@ -29,5 +29,6 @@
 	},
 	"PruebasGemelas": true,
 	"LíneasParaEtapaPropia": 300,
-	"SugerirMcpDiseño": true
+	"SugerirMcpDiseño": true,
+	"ConocimientosDirector": []
 }

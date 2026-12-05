@@ -6,9 +6,9 @@ Si esta habilidad se activó de manera implícita (porque el Director pidió cam
 
 ## 1. Antes de empezar
 
-Comprueba que la carpeta esté en la rama principal. Lo que el Director ya preparó puede estar, y no lo tocas. Si `exigir-limpio` es `si`, comprueba también que no haya nada sin preparar, tampoco archivos nuevos, porque al final tu ajuste debe quedar solo. Si es `no`, puedes trabajar sobre cambios sin preparar, sin tocar ni alterar nada ajeno a este ajuste. Si algo falla, detente y avísale.
+Comprueba que la carpeta esté en la rama principal. Si ya hay cambios sin preparar o preparados, no los toques ni alteres nada ajeno a este ajuste.
 
-Si el ajuste realiza una idea de `Ideas Aprobadas.md`, lee ahora «Cuándo sale una idea de Ideas Aprobadas» y su apartado «Realizarla», en `<Trabajo Agéntico>/Habilidades/Gestión de Ideas.md`, y síguelos: dicen qué revisar antes de empezar y cómo actualizar las bases al terminar.
+Si el ajuste realiza una idea de `Ideas Aprobadas.md`, lee ahora «Cuándo sale una idea de Ideas Aprobadas» y su sección «Realizarla», en `<Trabajo Agéntico>/Habilidades/Gestión de Ideas.md`, y síguelos: dicen qué revisar antes de empezar y cómo actualizar las bases al terminar.
 
 ## 2. La frontera
 
@@ -29,8 +29,8 @@ Relee lo que cambiaste, con `git diff` (si ya había cambios sin preparar, revis
 
 ## 5. El final
 
-Dile al Director, en pocas líneas, qué archivos cambiaste, el resultado de la comprobación (si pasó el Verificador ligero, si todavía no tiene Verificador y pasaron las pruebas del proyecto, recordándole que con el Verificador el proceso es más rápido porque corre solo pruebas ligeras en ajustes, o si todavía no tiene pruebas automáticas) y dónde mirar el ajuste. Si corrige un error que se escapó de un paso, un cambio o un ajuste anterior, dile también en ese mensaje qué capa de control debió atraparlo (el linter, los tipos, una prueba, un revisor o las bases, o si se coló en un ajuste anterior sin revisor ni Verificador completo). Si el ajuste toca lógica, di qué líneas conviene mirar con más cuidado. No escribas resumen ni dejes nada en `Pasos/`. Tu ajuste queda sin preparar (junto con lo que ya tenías sin preparar, si trabajaste con `exigir-limpio: no`), para que el Director lo revise.
+Dile al Director, en pocas líneas, qué archivos cambiaste, el resultado de la comprobación y dónde mirar el ajuste. Si el ajuste toca lógica, di qué líneas conviene mirar con más cuidado. No escribas resumen ni dejes nada en `Historial/`.
 
-Termina el mensaje con este aviso, sin agrandarlo ni suavizarlo, siempre que el Director haya invocado `/realizar-ajuste` explícitamente o sea el primer ajuste implícito de la conversación. En ajustes implícitos siguientes dentro de la misma conversación, omítelo:
+Termina el mensaje con este aviso una sola vez por sesión (en ajustes siguientes de la misma conversación, omítelo):
 
 > **Revisa este ajuste antes de confirmarlo.** No quedó tan revisado como con `/realizar-paso` o `/realizar-cambio`: ningún revisor lo miró, no lleva pruebas nuevas y [solo corrió el Verificador ligero / solo corrieron las pruebas del proyecto / no corrió ninguna prueba automática, según lo que aplicó]. Después de varios ajustes, puedes preparar los cambios y hacer `/revisar-y-corregir`.

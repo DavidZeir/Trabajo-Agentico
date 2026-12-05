@@ -24,7 +24,7 @@ Cuando el paso cumple todos sus criterios, muévelo completo, con sus marcas, de
 **Terminado el AAAA-MM-DD:** Lo confirmó [su nombre]: [lo que contó].
 ```
 
-En el software, la línea enlaza el resumen del paso, en `Pasos/`. Actualiza las citas que apuntaban a su antigua sección. La especificación sigue en su documento dueño.
+En el software, la línea enlaza el resumen del paso, en `Historial/`. Actualiza las citas que apuntaban a su antigua sección. La especificación sigue en su documento dueño.
 
 Si le queda un criterio que confirma una persona, el paso todavía no termina: marca los que ya se cumplieron, déjalo en `Pasos Pendientes.md` y dile al Director cuál falta y quién lo confirma.
 

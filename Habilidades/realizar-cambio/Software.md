@@ -4,7 +4,7 @@ En esta sesión haces lo que en un paso hacen el Líder y el Implementador: plan
 
 ## Las preferencias
 
-Antes de todo, comprueba las preferencias del Director como dice `<Trabajo Agéntico>/Habilidades/Comprobar Preferencias.md`. En un cambio cuentan cuatro: el modelo y el razonamiento del Líder, que son los de tu sesión, los del Revisor de Etapa, que usa `<Trabajo Agéntico>/Habilidades/Llamar a Revisores.md`, la parada `AprobarElPlan` y el techo de vueltas `RevisorEtapa`.
+Antes de todo, comprueba las preferencias del Director como dice `<Trabajo Agéntico>/Habilidades/Comprobar Preferencias.md`. En un cambio cuentan cuatro: el modelo y el razonamiento del Líder, que son los de tu sesión, los del Revisor de Etapa, que usa `<Trabajo Agéntico>/Habilidades/Llamar a Revisores.md`, la parada `AprobarPlan` y el techo de vueltas `RevisorEtapa`.
 
 ## 1. Antes de empezar
 
@@ -28,9 +28,9 @@ Si todo está bien, avísale al Director que, mientras trabajas, no use esta car
 
 Si el cambio toca la interfaz, sigue primero `<Trabajo Agéntico>/Habilidades/Llenar las Plantillas.md`, pero si acuerdas con el Director un valor nuevo o cambiado que el Verificador compara contra el código, como una fila de `Diseño.md`, no lo escribas todavía en las bases aunque ese archivo lo pida: anótalo aquí y escríbelo junto con el código en el punto 3.3.
 
-Escribe un plan corto, en un solo archivo y sin etapas: `Pasos/AAAA-MM-DD Nombre corto del cambio/Plan.md`, con la fecha de hoy. Unos pocos párrafos cortos, proporcionales al cambio: qué hay que lograr, sus límites, qué bases cambia (si aplica) y, si es un error, cómo se reproduce. No dice cómo escribir el código.
+Escribe un plan corto, en un solo archivo y sin etapas: `Historial/AAAA-MM-DD Cambio - Nombre corto del cambio/Plan.md`, con la fecha de hoy. Unos pocos párrafos cortos, proporcionales al cambio: qué hay que lograr, sus límites, qué bases cambia (si aplica) y, si es un error, cómo se reproduce. No dice cómo escribir el código.
 
-Si la parada `AprobarElPlan` está encendida, el Director lo lee y pide correcciones hasta darle su visto bueno. Si está apagada, sigues sin esperarlo, y el Director lee el plan en el resumen. El plan no pasa por el Revisor Principal.
+Si la parada `AprobarPlan` está activada, el Director lo lee y pide correcciones hasta darle su visto bueno. Si está desactivada, sigues sin esperarlo, y el Director lee el plan en el resumen. El plan no pasa por el Revisor Principal.
 
 Desde ahí, el plan no se reescribe. Lo que pase después va al final del plan, en estas tres secciones, que llenas a medida que avanzas, para que otra sesión pueda retomar si esta se suspende:
 
@@ -51,16 +51,16 @@ Antes de empezar esta sección, lee `<Trabajo Agéntico>/Habilidades/Implementar
 
 ## 4. El Revisor de Etapa
 
-Cuando el Verificador completo pase, llama al Revisor de Etapa desde la raíz del proyecto, como dice `<Trabajo Agéntico>/Habilidades/Llamar a Revisores.md`, usando `<Trabajo Agéntico>/Habilidades/Revisar Software.md` como archivo de revisión del área. En el pedido van el plan y tus cambios, menos los de `Pasos/`: lo no preparado, sacado con `git diff`, y los archivos nuevos, que `git diff` no muestra.
+Cuando el Verificador completo pase, llama al Revisor de Etapa desde la raíz del proyecto, como dice `<Trabajo Agéntico>/Habilidades/Llamar a Revisores.md`, usando `<Trabajo Agéntico>/Habilidades/Revisar Software.md` como archivo de revisión del área. En el pedido van el plan y tus cambios, menos los de `Historial/`: lo no preparado, sacado con `git diff`, y los archivos nuevos, que `git diff` no muestra.
 
-Guarda cada respuesta en `Temporal/revisores/`, fuera de git, y sigue «Hallazgos y correcciones» de `<Trabajo Agéntico>/Habilidades/Llamar a Revisores.md` para tratar los hallazgos y hacer las correcciones. Si haces correcciones, vuelve a pasar el Verificador ligero, y en cada vuelta nueva pasa otra vez todos tus cambios. Su techo de vueltas es `RevisorEtapa`.
+Guarda cada respuesta en `Historial/AAAA-MM-DD Cambio - Nombre corto del cambio/Revisiones/` (dentro de la misma carpeta del plan, en git) y sigue «Hallazgos y correcciones» de `<Trabajo Agéntico>/Habilidades/Llamar a Revisores.md` para tratar los hallazgos y hacer las correcciones. Si haces correcciones, vuelve a pasar el Verificador ligero, y en cada vuelta nueva pasa otra vez todos tus cambios. Su techo de vueltas es `RevisorEtapa`.
 
 ## 5. El final
 
-Cuando el Revisor de Etapa apruebe, o al llegar al techo, sigue la habilidad `limpiar-pruebas`, en `<Trabajo Agéntico>/Habilidades/limpiar-pruebas/SKILL.md`, que termina con el Verificador completo. Si te devuelve una falla del Verificador completo que no viene de la limpieza, arréglala y vuelve a correr el completo, hasta que pase, con el mismo techo de 10 vueltas.
+Cuando cierres el ciclo con el Revisor de Etapa, sigue la habilidad `limpiar-pruebas`, en `<Trabajo Agéntico>/Habilidades/limpiar-pruebas/SKILL.md`, que termina con el Verificador completo. Si te devuelve una falla del Verificador completo que no viene de la limpieza, arréglala y vuelve a correr el completo, hasta que pase, con el mismo techo de 10 vueltas.
 
 Si el cambio realiza una idea que está en `Ideas Aprobadas.md`, venga de antes o haya quedado allí al resolver un choque en esta sesión, haz el traslado como dice «Realizarla», en `<Trabajo Agéntico>/Habilidades/Gestión de Ideas.md`. Si no viene de `Ideas Aprobadas.md` y el cambio justifica actualizar las bases, completa la actualización como dice «Actualizar las bases», en `<Trabajo Agéntico>/Habilidades/Gestión de Bases.md`.
 
-Después, escribe el resumen y la fila de `Pasos/Métricas.csv`, como dice `<Trabajo Agéntico>/Habilidades/Escribir el Resumen.md`.
+Después, escribe el resumen y la fila de `Historial/Métricas.csv`, como dice `<Trabajo Agéntico>/Habilidades/Escribir el Resumen.md`.
 
-Al terminar, cierra lo que iniciaste (como dice `Implementar Software.md`) y borra `Temporal/revisores/`, con las respuestas del Revisor de Etapa. Tus cambios quedan sin preparar en la rama principal, para que el Director los revise. No repitas el resumen en el chat: dale al Director solo el enlace al resumen, y dile los datos que agregaste a `Pasos/Métricas.csv`.
+Al terminar, cierra lo que iniciaste (como dice `Implementar Software.md`). Tus cambios, junto con la carpeta del cambio en `Historial/` (incluidas las respuestas en `Revisiones/`), quedan sin preparar en la rama principal, para que el Director los revise. No repitas el resumen en el chat: dale al Director solo el enlace al resumen, y dile los datos que agregaste a `Historial/Métricas.csv`.

@@ -1,7 +1,7 @@
 ---
 name: crear-paso
-description: Convierte en pasos de Pasos Pendientes las ideas aprobadas a las que ya les toca, con sus criterios de aceptación, y propone qué otras ideas aprobadas y tareas puntuales pendientes conviene hacer en el mismo paso. Traslada las ideas a sus documentos dueños y saca de Tareas Pendientes las tareas que entran. También corrige un paso que no cumple la definición de «Paso», o le suma una idea que encaja en él. Úsala cuando el Director quiera convertir una idea aprobada en un paso, planear varios pasos de una vez o corregir un paso pendiente.
-argument-hint: "[la idea aprobada, o el paso que hay que corregir]"
+description: Convierte en pasos de Pasos Pendientes las ideas aprobadas a las que ya les toca, con sus criterios de aceptación, y propone qué otras ideas aprobadas y tareas puntuales pendientes conviene hacer en el mismo paso. Si se invoca sin argumentos, revisa el estado del proyecto y de las bases y propone el próximo paso agrupando ideas aprobadas y tareas relacionadas. Traslada las ideas a sus documentos dueños y saca de Tareas Pendientes las tareas que entran. También corrige un paso que no cumple la definición de «Paso», o le suma una idea que encaja en él. Úsala cuando el Director quiera convertir una idea aprobada en un paso, pedir propuesta de próximo paso, planear varios pasos de una vez o corregir un paso pendiente.
+argument-hint: "[la idea aprobada, el paso que hay que corregir, o vacío para proponer]"
 disable-model-invocation: true
 ---
 
@@ -9,7 +9,7 @@ disable-model-invocation: true
 
 Idea: $ARGUMENTS
 
-Si no viene nada, pregunta qué idea aprobada se convierte en paso, o qué paso hay que corregir.
+Si no viene nada, revisa el estado actual del proyecto y de sus bases (`Índice.md`, `Ideas Aprobadas.md`, `Tareas Pendientes.md`, `Pasos Pendientes.md` y `Pasos Terminados.md`) y propón el próximo paso más conveniente (o un par de opciones), agrupando las ideas aprobadas y tareas puntuales relacionadas que salen mejor juntas y explicando por qué le toca ahora. Cuando el Director escoja o ajuste la propuesta, sigue este mismo flujo desde el punto 3.
 
 El camino completo de un paso es este: `/incluir-idea` aprueba la idea, esta habilidad la convierte en paso cuando ya le toca y `/realizar-paso` lo realiza. Lo que es pequeño y no encaja con nada más no necesita paso, y va directo de la idea a su realización.
 
@@ -20,7 +20,7 @@ Una idea puede dar varios pasos de una vez, como el plan de un proyecto. Esta ha
 - Lee el `Índice.md` de las bases, la idea en `Ideas Aprobadas.md`, con su especificación, y lo que diga de ella su documento dueño. Lee también `Pasos Pendientes.md`, para saber dónde va en la cola, y `Pasos Terminados.md`, para seguir su numeración.
 - Si es un paso que hay que corregir, lee ese paso y su documento dueño.
 - Lo que se convierte en paso tiene que ser una idea aprobada, y lo que se le suma a uno, una idea aprobada o una tarea puntual de `Tareas Pendientes.md`. Si no lo es, detente: primero va por `/incluir-idea`.
-- Si la idea es de un subproyecto, lee sus documentos junto con los de las carpetas de arriba. Sus pasos van en los `Pasos Pendientes.md` de su carpeta, con su letra, como A1, y si todavía no existen, se crean desde la plantilla de `<Trabajo Agéntico>/Plantillas/Bases/`.
+- Si la idea es de un subproyecto, sus pasos van en los `Pasos Pendientes.md` de su carpeta, con su letra, como A1, y si todavía no existen, se crean desde la plantilla de `<Trabajo Agéntico>/Plantillas/Bases/`.
 
 ## 2. Juntar lo que va junto
 
@@ -46,7 +46,7 @@ Muéstrale al Director los pasos, con sus criterios, antes de escribirlos en las
 ## 5. Escribir en las bases
 
 - Agrega los pasos a `Pasos Pendientes.md`, en su lugar de la cola, con los números que siguen a los de `Pasos Terminados.md`, sin repetir ninguno. Si la idea es urgente y afecta a todos los pasos, va primero.
-- Traslada cada idea que entró a su documento dueño, como dice «Cuándo sale una idea de Ideas Aprobadas», en `<Trabajo Agéntico>/Habilidades/Gestión de Ideas.md`. Si de una idea solo entró la parte que ya tiene turno, traslada solo esa parte, como dice ese mismo apartado.
+- Traslada cada idea que entró a su documento dueño, como dice «Cuándo sale una idea de Ideas Aprobadas», en `<Trabajo Agéntico>/Habilidades/Gestión de Ideas.md`. Si de una idea solo entró la parte que ya tiene turno, traslada solo esa parte, como dice esa misma sección.
 - Saca de `Tareas Pendientes.md` las tareas que entraron, porque ya son parte del paso.
 
 Si corriges un paso, cambia solo lo que hacía falta, quítale la marca a un criterio que cambie, para que se vuelva a comprobar, y actualiza las citas que apuntaban al paso.
@@ -58,5 +58,4 @@ Lo que el Director ya no quiere no vuelve a su lista: una idea se descarta como 
 ## 6. Cerrar
 
 1. Comprueba las citas de las bases, como dice «Comprobar las citas», en `<Trabajo Agéntico>/Habilidades/Gestión de Bases.md`.
-2. No prepares los cambios: el Director revisa el diff y decide cuándo prepararlos.
-3. Resume en pocas líneas qué pasos quedaron en la cola, en qué orden, qué ideas y tareas junta cada uno y en qué archivos.
+2. Resume en pocas líneas qué pasos quedaron en la cola, en qué orden, qué ideas y tareas junta cada uno y en qué archivos.

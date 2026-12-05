@@ -8,7 +8,7 @@ const Raíz = path.resolve(Carpeta, '..', '..'); // La carpeta de Trabajo Agént
 const Programas = LeerJson(path.join(Carpeta, 'Modelos.json'), 'Modelos.json tiene problemas:'); // Lo que Trabajo Agéntico acepta de cada programa, según Modelos.json: sus familias, como opus o sol, cada una con el nombre exacto de su versión de hoy, y sus niveles de razonamiento, sacados de la ayuda de Claude y de la configuración de Codex, menos ultra, que reparte el trabajo entre varios agentes y gasta mucho más tiempo y cupo. Las preferencias dicen la familia y no el nombre exacto, que cambia con cada versión, para que al salir una nueva se cambie solo Modelos.json, una vez para todos los Directores.
 const Papeles = ['Líder', 'Implementador', 'RevisorEtapa', 'RevisorPrincipal']; // Los papeles de cada programa.
 const PapelesConPrograma = ['RevisorEtapa', 'RevisorPrincipal']; // Los revisores dicen además de qué programa son, porque se llaman por la terminal y pueden ser de cualquiera: si son del mismo programa de su sección, no hay revisor externo. El Líder es la sesión y el Implementador es un agente suyo, así que son del programa de su sección.
-const Paradas = ['RevisarLasPruebas', 'AprobarElPlan', 'RevisarCadaEtapa', 'AprobarAntesDeSubir']; // Las paradas del Director en el flujo. Todas se pueden apagar, salvo la de antes de subir.
+const Paradas = ['RevisarPruebas', 'AprobarPlan', 'RevisarCadaEtapa', 'AprobarAntesDeSubir']; // Las paradas del Director en el flujo. Todas se pueden apagar, salvo la de antes de subir.
 const VueltasMáximas = ['RevisorPlan', 'RevisorPruebas', 'RevisorEtapa', 'RevisorPuerta', 'RevisorFinal', 'RevisarYCorregir']; // Los revisores con vueltas máximas: cuántas veces vuelve a revisar cada uno mientras siga encontrando algo bloqueante. El Revisor de Etapa es el mismo en un paso y en un cambio, y RevisarYCorregir es el techo de la habilidad del mismo nombre.
 const Argumentos = LeerArgumentos(process.argv.slice(2));
 const RutaPreferencias = Argumentos.archivo ?? path.join(Raíz, 'Locales', 'Preferencias.json'); // --archivo sirve para probar el programa con otra copia.
@@ -19,7 +19,7 @@ if (!fs.existsSync(RutaPreferencias)) Detener('Faltan las preferencias:',
 
 const Preferencias = LeerJson(RutaPreferencias, 'Las preferencias tienen problemas:');
 if (ComprobarClaves(Preferencias, ['Modelos', 'Paradas', 'VueltasMáximas', 'PruebasGemelas', 'LíneasParaEtapaPropia',
-	'SugerirMcpDiseño'], 'el archivo')) {
+	'SugerirMcpDiseño', 'ConocimientosDirector'], 'el archivo')) {
 
 	ComprobarModelos(Preferencias.Modelos);
 	ComprobarParadas(Preferencias.Paradas);
@@ -29,6 +29,7 @@ if (ComprobarClaves(Preferencias, ['Modelos', 'Paradas', 'VueltasMáximas', 'Pru
 	if ('LíneasParaEtapaPropia' in Preferencias) ComprobarLíneasParaEtapaPropia(Preferencias.LíneasParaEtapaPropia); // Si falta la clave, ya lo dijo ComprobarClaves.
 	if ('SugerirMcpDiseño' in Preferencias && typeof Preferencias.SugerirMcpDiseño !== 'boolean') Errores.push( // Se sugiere o no, como una parada se enciende o se apaga. El Director la apaga al decir que no, para que no se le vuelva a preguntar en este computador. Si falta la clave, ya lo dijo ComprobarClaves.
 		'En SugerirMcpDiseño tiene que haber true, para que las habilidades de diseño sugieran conectar sus MCP gratis si faltan, o false, para no sugerirlo.');
+	if ('ConocimientosDirector' in Preferencias) ComprobarConocimientosDirector(Preferencias.ConocimientosDirector); // Si falta la clave, ya lo dijo ComprobarClaves.
 
 }
 if (Errores.length > 0) Detener('Las preferencias tienen problemas:', Errores, 1);
@@ -135,14 +136,14 @@ function ComprobarModelo(programa, familia, razonamiento, dónde) { // Comprueba
 }
 
 
-function ComprobarParadas(paradas) { // Comprueba que estén las cuatro paradas, encendidas o apagadas, y que la de antes de subir esté encendida.
+function ComprobarParadas(paradas) { // Comprueba que estén las cuatro paradas, activadas o desactivadas, y que la de antes de subir esté activada.
 
 	if (ComprobarClaves(paradas, Paradas, 'Paradas')) {
 
 		for (const parada of Paradas.filter(p => p in paradas && typeof paradas[p] !== 'boolean')) Errores.push(
 			`En Paradas.${parada} tiene que haber true, para encenderla, o false, para apagarla.`);
 		if (paradas.AprobarAntesDeSubir === false) Errores.push(
-			'La parada de antes de subir, Paradas.AprobarAntesDeSubir, está apagada, y Trabajo Agéntico no la deja apagar: nada se sube a GitHub sin la aprobación del Director, porque es uno de sus pilares. Si de verdad la quieres apagar, tienes que cambiar este programa, Programas/Preferencias/Comprobar.mjs.');
+			'La parada de antes de subir, Paradas.AprobarAntesDeSubir, está desactivada, y Trabajo Agéntico no la deja apagar: nada se sube a GitHub sin la aprobación del Director, porque es uno de sus pilares. Si de verdad la quieres apagar, tienes que cambiar este programa, Programas/Preferencias/Comprobar.mjs.');
 
 	}
 
@@ -165,6 +166,34 @@ function ComprobarVueltasMáximas(vueltas) { // Comprueba que estén las vueltas
 function ComprobarLíneasParaEtapaPropia(líneas) { // Comprueba que las líneas desde las que una pieza de un paso va en su propia etapa sean un número entero de 1 en adelante, como las vueltas máximas, porque con un 0 cada pieza iría en su propia etapa.
 	if (!(Number.isInteger(líneas) && líneas >= 1)) Errores.push( // Lo que no es un número entero de 1 en adelante, como 0, 250.5, '300' o true.
 		`En LíneasParaEtapaPropia tiene que haber un número entero de 1 en adelante, que son las líneas desde las que una pieza de un paso va en su propia etapa, y hay ${JSON.stringify(líneas)}.`);
+}
+
+
+function ComprobarConocimientosDirector(conocimientos) { // Comprueba que las áreas que domina el Director sean una lista abierta de textos en una sola línea, sin espacios sobrantes ni duplicados, donde [] significa 'ninguna'.
+
+	if (!Array.isArray(conocimientos)) {
+
+		Errores.push(
+			`En ConocimientosDirector tiene que haber una lista de textos con las áreas que domina el Director, como ["software"], o [] si no domina ninguna, y hay ${JSON.stringify(conocimientos)}.`);
+		return;
+
+	}
+	const vistas = new Set(); // Las áreas ya vistas normalizadas y en minúsculas, para atrapar duplicados aunque cambien mayúsculas o tildes compuestas.
+	for (const área of conocimientos) {
+
+		if (typeof área !== 'string' || área.trim() === '' || área !== área.trim() || /(?! )\s|\p{Cc}| {2,}/u.test(área)) { // Rechaza vacíos, saltos de línea, caracteres de control, espacios raros Unicode y espacios sobrantes al borde o repetidos adentro.
+			Errores.push(
+				`En ConocimientosDirector cada elemento tiene que ser un texto no vacío en una sola línea, sin tabulaciones ni espacios sobrantes, y hay ${JSON.stringify(área)}.`);
+		} else {
+
+			const normalizada = área.normalize('NFC').toLocaleLowerCase('es');
+			if (vistas.has(normalizada)) Errores.push(`En ConocimientosDirector está repetida el área ${JSON.stringify(área)}.`);
+			vistas.add(normalizada);
+
+		}
+
+	}
+
 }
 
 
@@ -204,15 +233,17 @@ function Resumen() { // Lo que dicen las preferencias, en pocas líneas, para qu
 			`Con ${programa}: el Líder usa ${Describir(programa, líder)}, el Implementador usa ${Describir(programa, implementador)}, el Revisor de Etapa es ${origen(revisorEtapa)} y usa ${Describir(revisorEtapa.Programa, revisorEtapa)}, y el Revisor Principal es ${origen(revisorPrincipal)} y usa ${Describir(revisorPrincipal.Programa, revisorPrincipal)}.`);
 
 	}
-	const encendidas = Paradas.filter(parada => Preferencias.Paradas[parada]);
-	const apagadas = Paradas.filter(parada => !Preferencias.Paradas[parada]);
-	líneas.push(`Paradas encendidas: ${encendidas.join(', ')}. Apagadas: ${apagadas.length > 0 ? apagadas.join(', ') : 'ninguna'}.`);
+	const activadas = Paradas.filter(parada => Preferencias.Paradas[parada]);
+	const desactivadas = Paradas.filter(parada => !Preferencias.Paradas[parada]);
+	líneas.push(`Paradas activadas: ${activadas.join(', ')}. Desactivadas: ${desactivadas.length > 0 ? desactivadas.join(', ') : 'ninguna'}.`);
 	líneas.push(
 		`Vueltas máximas de los revisores: ${VueltasMáximas.map(revisor => `${revisor} ${Preferencias.VueltasMáximas[revisor]}`).join(', ')}.`);
-	líneas.push(`Pruebas gemelas: ${Preferencias.PruebasGemelas ? 'encendidas' : 'apagadas'}.`);
+	líneas.push(`Pruebas gemelas: ${Preferencias.PruebasGemelas ? 'activadas' : 'desactivadas'}.`);
 	líneas.push(
 		`Líneas para una etapa propia: una pieza de un paso va en su propia etapa desde unas ${Preferencias.LíneasParaEtapaPropia} líneas.`);
-	líneas.push(`Sugerencia de los MCP de diseño: ${Preferencias.SugerirMcpDiseño ? 'encendida' : 'apagada'}.`);
+	líneas.push(`Sugerencia de los MCP de diseño: ${Preferencias.SugerirMcpDiseño ? 'activada' : 'desactivada'}.`);
+	const áreas = Preferencias.ConocimientosDirector.length > 0 ? Preferencias.ConocimientosDirector.join(', ') : 'ninguna'; // Muestra las áreas configuradas o 'ninguna' si la lista está vacía.
+	líneas.push(`Conocimientos del Director: ${áreas}.`);
 	líneas.push(
 		'Ojo: el razonamiento se comprueba por programa y no por modelo. Si un modelo no tiene ese nivel, su programa puede usar uno menor.');
 	return líneas.join('\n');

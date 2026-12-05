@@ -1,9 +1,11 @@
 ---
 name: use-css
-description: Reglas de la arquitectura USE para HTML y CSS. Úsala siempre que escribas o edites CSS o HTML, incluidos los archivos .css, .html, .razor y .cshtml, los atributos style en línea y el HTML o el CSS dentro de las cadenas de plantilla (template strings) de otros lenguajes.
+description: Reglas de la arquitectura USE para HTML y CSS. Aplícala únicamente si el proyecto actual tiene el ejecutable de USE Scribe (`USE Scribe/USE Scribe.exe` en Windows o `USE Scribe/USE Scribe` en macOS/Linux). Si no existe, ignora esta habilidad por completo. Cuando existe, úsala siempre que escribas o edites CSS o HTML, incluidos los archivos .css, .html, .razor y .cshtml, los atributos style en línea y el HTML o el CSS dentro de las cadenas de plantilla (template strings) de otros lenguajes.
 ---
 
 # Sección de USE CSS (SOLO PARA CSS Y HTML)
+
+**GUARDA DE ACTIVACIÓN:** Antes de aplicar cualquier regla de este documento, comprueba si el proyecto actual tiene el ejecutable de USE Scribe (`USE Scribe/USE Scribe.exe` en Windows o `USE Scribe/USE Scribe` en macOS/Linux). Si ese ejecutable no existe, **ignora esta habilidad por completo** y trabaja con el CSS/HTML normal del proyecto.
 
 **LÍMITE ESTRICTO DE ALCANCE:** Todas las reglas, los principios de arquitectura y las restricciones de idioma que se definen desde aquí (incluida la regla de 'Prioridad máxima') se aplican **ÚNICA Y EXCLUSIVAMENTE** al marcado (HTML) y a los estilos (CSS). Esto incluye SOLO:
 

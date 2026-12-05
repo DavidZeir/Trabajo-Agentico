@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="es">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Explorar Diseño Web</title>
+	<link rel="stylesheet" href="Diagramas.css">
+</head>
+<body>
+	<main class="flujo">
+		<h1>Explorar Diseño Web</h1>
+		<p>El Director elige la dirección visual del sitio a partir de propuestas para su página principal. <a href="Explorar%20Dise%C3%B1o%20Web.md">Leer la explicación del proceso</a>.</p>
+		<p>El tiempo avanza de arriba abajo. Las flechas punteadas indican respuestas. El recuadro punteado reúne lo que puede repetirse.</p>
+		<section>
+			<h2>El encargo</h2>
+			<p>Si el proyecto aún no tiene marca, primero se usa <a href="Explorar%20Marca.html">Explorar Marca</a>. Al reinventar, el sitio existente solo se usa para comparar si el Director así lo quiere. Al afinar o explorar, solo los agentes que deban partir de él ven el sitio o sus capturas.</p>
+			<div class="secuencia-desplazable" role="region" aria-label="El encargo" tabindex="0">
+				<svg class="diagrama" viewBox="0 0 740 570" role="img" aria-labelledby="titulo-encargo-web descripcion-encargo-web">
+					<title id="titulo-encargo-web">El encargo</title>
+					<desc id="descripcion-encargo-web">El Director escoge cuánto conservar de la marca, qué riesgo tomar y, si existe un sitio, qué uso darle. A partir del propósito del proyecto y de esas decisiones, el Líder propone el encargo de la página principal y espera su aprobación.</desc>
+					<defs>
+						<marker id="cabeza-encargo-web" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="cabeza-flecha" d="M2 1L8 5L2 9"/></marker>
+					</defs>
+					<path class="linea-de-vida" d="M169 42V564"/>
+					<path class="linea-de-vida" d="M563 42V564"/>
+					<g>
+						<rect class="caja caja-director" x="68" y="8" width="202" height="34" rx="7"/>
+						<text class="texto-titulo texto-titulo-director" x="169" y="30" text-anchor="middle">Director</text>
+					</g>
+					<g>
+						<rect class="caja caja-misma-empresa" x="462" y="8" width="202" height="34" rx="7"/>
+						<text class="texto-titulo texto-titulo-misma-empresa" x="563" y="30" text-anchor="middle">Líder</text>
+					</g>
+					<g>
+						<text class="texto-secundario" x="366" y="74" text-anchor="middle">Pide explorar el diseño de la página principal</text>
+						<line class="flecha" x1="172" y1="83" x2="560" y2="83" marker-end="url(#cabeza-encargo-web)"/>
+					</g>
+					<g>
+						<rect class="caja caja-misma-empresa" x="402" y="103" width="322" height="32" rx="7"/>
+						<text class="texto-titulo texto-titulo-misma-empresa" x="563" y="124" text-anchor="middle">Comprueba las preferencias de la sesión</text>
+					</g>
+					<g>
+						<rect class="caja caja-director" x="8" y="149" width="322" height="66" rx="7"/>
+						<text class="texto-titulo texto-titulo-director" x="169" y="170" text-anchor="middle">Escoge el rango</text>
+						<text class="texto-secundario texto-secundario-director" x="169" y="188" text-anchor="middle">Afinar, explorar o reinventar. Al explorar,</text>
+						<text class="texto-secundario texto-secundario-director" x="169" y="205" text-anchor="middle">indica los rasgos que quiere conservar.</text>
+					</g>
+					<g>
+						<rect class="caja caja-director" x="8" y="229" width="322" height="66" rx="7"/>
+						<text class="texto-titulo texto-titulo-director" x="169" y="250" text-anchor="middle">Escoge cuánto arriesgar</text>
+						<text class="texto-secundario texto-secundario-director" x="169" y="268" text-anchor="middle">Clásico, expresivo o atrevido.</text>
+						<text class="texto-secundario texto-secundario-director" x="169" y="285" text-anchor="middle">Sin preferencia se usa expresivo.</text>
+					</g>
+					<g>
+						<rect class="caja caja-misma-empresa" x="402" y="309" width="322" height="66" rx="7"/>
+						<text class="texto-titulo texto-titulo-misma-empresa" x="563" y="330" text-anchor="middle">Consulta el propósito y la marca</text>
+						<text class="texto-secundario texto-secundario-misma-empresa" x="563" y="348" text-anchor="middle">Al afinar o explorar, recoge la marca en las bases</text>
+						<text class="texto-secundario texto-secundario-misma-empresa" x="563" y="365" text-anchor="middle">y consulta al Director sobre lo que falte.</text>
+					</g>
+					<g>
+						<text class="texto-secundario" x="366" y="401" text-anchor="middle">Si ya existe un sitio, pregunta cómo usarlo</text>
+						<line class="flecha" x1="560" y1="410" x2="172" y2="410" marker-end="url(#cabeza-encargo-web)"/>
+					</g>
+					<g>
+						<text class="texto-secundario" x="366" y="442" text-anchor="middle">Como base de algunas opciones,</text>
+						<text class="texto-secundario" x="366" y="459" text-anchor="middle">solo para comparar o dejarlo fuera</text>
+						<line class="flecha flecha-respuesta" x1="172" y1="468" x2="560" y2="468" marker-end="url(#cabeza-encargo-web)"/>
+					</g>
+					<g>
+						<text class="texto-secundario" x="366" y="500" text-anchor="middle">Presenta el encargo de la portada</text>
+						<line class="flecha" x1="560" y1="509" x2="172" y2="509" marker-end="url(#cabeza-encargo-web)"/>
+					</g>
+					<g>
+						<text class="texto-secundario" x="366" y="541" text-anchor="middle">Aprueba el encargo antes de las rondas</text>
+						<line class="flecha flecha-respuesta" x1="172" y1="550" x2="560" y2="550" marker-end="url(#cabeza-encargo-web)"/>
+					</g>
+				</svg>
+			</div>
+		</section>
+		<section>
+			<h2>Las rondas</h2>
+			<p>Las variantes parten de la página que el Director acaba de escoger. Puede cambiar el rango y el riesgo entre rondas. Si solo queda una parte por resolver, se comparan variantes de esa parte y se integra la elegida en la página completa.</p>
+			<div class="secuencia-desplazable" role="region" aria-label="Las rondas" tabindex="0">
+				<svg class="diagrama" viewBox="0 0 740 586" role="img" aria-labelledby="titulo-rondas-web descripcion-rondas-web">
+					<title id="titulo-rondas-web">Las rondas</title>
+					<desc id="descripcion-rondas-web">El Líder reparte direcciones distintas para la portada. Los agentes muestran sus opciones y el Director compara qué ve o hace primero el usuario. Puede combinar propuestas, afinar una o abrir otra ronda.</desc>
+					<defs>
+						<marker id="cabeza-rondas-web" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="cabeza-flecha" d="M2 1L8 5L2 9"/></marker>
+					</defs>
+					<path class="linea-de-vida" d="M112 42V580"/>
+					<path class="linea-de-vida" d="M370 42V580"/>
+					<path class="linea-de-vida" d="M628 42V580"/>
+					<rect class="marco-ciclo" x="5" y="55" width="730" height="410" rx="8"/>
+					<g>
+						<rect class="caja caja-director" x="11" y="8" width="202" height="34" rx="7"/>
+						<text class="texto-titulo texto-titulo-director" x="112" y="30" text-anchor="middle">Director</text>
+					</g>
+					<g>
+						<rect class="caja caja-misma-empresa" x="269" y="8" width="202" height="34" rx="7"/>
+						<text class="texto-titulo texto-titulo-misma-empresa" x="370" y="30" text-anchor="middle">Líder</text>
+					</g>
+					<g>
+						<rect class="caja caja-misma-empresa" x="527" y="8" width="202" height="34" rx="7"/>
+						<text class="texto-titulo texto-titulo-misma-empresa" x="628" y="30" text-anchor="middle">Agentes de las opciones</text>
+					</g>
+					<g>
+						<rect class="caja caja-misma-empresa" x="223" y="92" width="294" height="66" rx="7"/>
+						<text class="texto-titulo texto-titulo-misma-empresa" x="370" y="113" text-anchor="middle">Prepara las opciones</text>
+						<text class="texto-secundario texto-secundario-misma-empresa" x="370" y="131" text-anchor="middle">Cinco en la primera ronda, salvo que</text>
+						<text class="texto-secundario texto-secundario-misma-empresa" x="370" y="148" text-anchor="middle">el Director pida otra cantidad.</text>
+					</g>
+					<g>
+						<text class="texto-secundario" x="499" y="184" text-anchor="middle">Encarga una opción a cada agente</text>
+						<text class="texto-secundario" x="499" y="201" text-anchor="middle">con su propia referencia</text>
+						<line class="flecha" x1="373" y1="210" x2="625" y2="210" marker-end="url(#cabeza-rondas-web)"/>
+					</g>
+					<g>
+						<rect class="caja caja-misma-empresa" x="520.5" y="230" width="215" height="66" rx="7"/>
+						<text class="texto-titulo texto-titulo-misma-empresa" x="628" y="251" text-anchor="middle">Diseña una portada</text>
+						<text class="texto-secundario texto-secundario-misma-empresa" x="628" y="269" text-anchor="middle">Qué ve o hace el usuario</text>
+						<text class="texto-secundario texto-secundario-misma-empresa" x="628" y="286" text-anchor="middle">al llegar a la página.</text>
+					</g>
+					<g>
+						<text class="texto-secundario" x="499" y="322" text-anchor="middle">Página de escritorio y capturas</text>
+						<line class="flecha flecha-respuesta" x1="625" y1="331" x2="373" y2="331" marker-end="url(#cabeza-rondas-web)"/>
+					</g>
+					<g>
+						<text class="texto-secundario" x="241" y="363" text-anchor="middle">Muestra las opciones lado a lado</text>
+						<text class="texto-secundario" x="241" y="380" text-anchor="middle">con sus referencias y sus páginas</text>
+						<line class="flecha" x1="367" y1="389" x2="115" y2="389" marker-end="url(#cabeza-rondas-web)"/>
+					</g>
+					<g>
+						<text class="texto-secundario" x="241" y="421" text-anchor="middle">Si quiere otra ronda, señala qué conservar,</text>
+						<text class="texto-secundario" x="241" y="438" text-anchor="middle">qué mezclar o qué volver a explorar</text>
+						<line class="flecha flecha-respuesta" x1="115" y1="447" x2="367" y2="447" marker-end="url(#cabeza-rondas-web)"/>
+					</g>
+					<text class="texto-titulo" x="370" y="74" text-anchor="middle">Las opciones se exploran en paralelo hasta que el Director elige</text>
+					<g>
+						<text class="texto-secundario" x="241" y="494" text-anchor="middle">Elige la propuesta definitiva</text>
+						<line class="flecha flecha-respuesta" x1="115" y1="503" x2="367" y2="503" marker-end="url(#cabeza-rondas-web)"/>
+					</g>
+					<g>
+						<rect class="caja caja-misma-empresa" x="223" y="523" width="294" height="49" rx="7"/>
+						<text class="texto-titulo texto-titulo-misma-empresa" x="370" y="544" text-anchor="middle">Si eligió una mezcla</text>
+						<text class="texto-secundario texto-secundario-misma-empresa" x="370" y="562" text-anchor="middle">Reúne las partes en una página y toma sus capturas.</text>
+					</g>
+				</svg>
+			</div>
+		</section>
+		<section>
+			<h2>De la portada elegida al sitio</h2>
+			<p>Los valores que el Verificador compara con el código pasan a las tablas de <code>Diseño.md</code> en el mismo paso que actualiza los medios afectados.</p>
+			<div class="secuencia-desplazable" role="region" aria-label="De la portada elegida al sitio" tabindex="0">
+				<svg class="diagrama" viewBox="0 0 740 500" role="img" aria-labelledby="titulo-eleccion-web descripcion-eleccion-web">
+					<title id="titulo-eleccion-web">De la portada elegida al sitio</title>
+					<desc id="descripcion-eleccion-web">El Director aprueba la dirección visual y los cambios de marca que correspondan. La implementación queda como idea aprobada. Los valores que comprueba el Verificador entran a las tablas con el código que los aplica. El Líder guarda la muestra y archiva la exploración.</desc>
+					<defs>
+						<marker id="cabeza-eleccion-web" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="cabeza-flecha" d="M2 1L8 5L2 9"/></marker>
+					</defs>
+					<path class="linea-de-vida" d="M169 42V494"/>
+					<path class="linea-de-vida" d="M563 42V494"/>
+					<g>
+						<rect class="caja caja-director" x="68" y="8" width="202" height="34" rx="7"/>
+						<text class="texto-titulo texto-titulo-director" x="169" y="30" text-anchor="middle">Director</text>
+					</g>
+					<g>
+						<rect class="caja caja-misma-empresa" x="462" y="8" width="202" height="34" rx="7"/>
+						<text class="texto-titulo texto-titulo-misma-empresa" x="563" y="30" text-anchor="middle">Líder</text>
+					</g>
+					<g>
+						<rect class="caja caja-misma-empresa" x="402" y="62" width="322" height="66" rx="7"/>
+						<text class="texto-titulo texto-titulo-misma-empresa" x="563" y="83" text-anchor="middle">Compara la propuesta con las bases</text>
+						<text class="texto-secundario texto-secundario-misma-empresa" x="563" y="101" text-anchor="middle">Distingue la composición de la web de los cambios</text>
+						<text class="texto-secundario texto-secundario-misma-empresa" x="563" y="118" text-anchor="middle">de marca que alcanzan también a otros medios.</text>
+					</g>
+					<g>
+						<text class="texto-secundario" x="366" y="154" text-anchor="middle">Propone con /incluir-idea la dirección visual</text>
+						<text class="texto-secundario" x="366" y="171" text-anchor="middle">y los cambios de marca en sus secciones</text>
+						<line class="flecha" x1="560" y1="180" x2="172" y2="180" marker-end="url(#cabeza-eleccion-web)"/>
+					</g>
+					<g>
+						<text class="texto-secundario" x="366" y="212" text-anchor="middle">Decide lo que entra en Diseño.md</text>
+						<line class="flecha flecha-respuesta" x1="172" y1="221" x2="560" y2="221" marker-end="url(#cabeza-eleccion-web)"/>
+					</g>
+					<g>
+						<text class="texto-secundario" x="366" y="253" text-anchor="middle">Propone aplicar la elegida al sitio y, si corresponde,</text>
+						<text class="texto-secundario" x="366" y="270" text-anchor="middle">rediseñar los otros medios en una idea aparte</text>
+						<line class="flecha" x1="560" y1="279" x2="172" y2="279" marker-end="url(#cabeza-eleccion-web)"/>
+					</g>
+					<g>
+						<text class="texto-secundario" x="366" y="311" text-anchor="middle">Aprueba el trabajo que queda para después</text>
+						<line class="flecha flecha-respuesta" x1="172" y1="320" x2="560" y2="320" marker-end="url(#cabeza-eleccion-web)"/>
+					</g>
+					<g>
+						<rect class="caja caja-misma-empresa" x="402" y="340" width="322" height="66" rx="7"/>
+						<text class="texto-titulo texto-titulo-misma-empresa" x="563" y="361" text-anchor="middle">Guarda y comprueba la portada elegida</text>
+						<text class="texto-secundario texto-secundario-misma-empresa" x="563" y="379" text-anchor="middle">Abre la copia en Bases/Diseño/Web/.</text>
+						<text class="texto-secundario texto-secundario-misma-empresa" x="563" y="396" text-anchor="middle">Archiva la exploración completa en Historial/.</text>
+					</g>
+					<g>
+						<rect class="caja caja-director" x="8" y="420" width="322" height="66" rx="7"/>
+						<text class="texto-titulo texto-titulo-director" x="169" y="441" text-anchor="middle">Cuando le toca, convierte la idea en pasos</text>
+						<text class="texto-secundario texto-secundario-director" x="169" y="459" text-anchor="middle">Usa /crear-paso para el marco común, la portada</text>
+						<text class="texto-secundario texto-secundario-director" x="169" y="476" text-anchor="middle">y demás páginas, con sus versiones para teléfono.</text>
+					</g>
+				</svg>
+			</div>
+		</section>
+	</main>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # Gestión de Decisiones
 
-Cómo se escriben, se numeran, se corrigen y se cambian las decisiones de las bases de un proyecto. Lo siguen `Gestión de Ideas.md` e `iniciar-subproyecto` al registrar una decisión, y cualquier sesión que cambie `Decisiones.md`. La forma de cada decisión y la de sus marcas están en `Decisiones.md`.
+Cómo se escriben, se numeran, se corrigen y se cambian las decisiones de las bases de un proyecto. Lo siguen `Gestión de Ideas.md` y `configurar-subproyecto` al registrar una decisión, y cualquier sesión que cambie `Decisiones.md`. La forma de cada decisión y la de sus marcas están en `Decisiones.md`.
 
 ## Escribir una decisión
 

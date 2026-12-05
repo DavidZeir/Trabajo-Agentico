@@ -96,7 +96,41 @@
 	<main class="mapa">
 		<h1>Mapa de las Habilidades</h1>
 		<p>Quién sigue a quién, qué usa cada habilidad de las bases, qué le propone al Director y qué se repite, con su techo. Se dibuja a mano a partir de las habilidades, que son las que mandan: si no coinciden, valen las habilidades.</p>
-		<p>Ninguna habilidad se sigue a sí misma ni vuelve a una anterior. Las únicas habilidades que otra sigue en el mismo flujo son <code>limpiar-pruebas</code>, que solo devuelve el control, <code>use-css</code>, que el Implementador sigue cuando su etapa toca HTML o CSS, e <code>incluir-idea</code>, que <code>realizar-cambio</code> sigue antes del plan para revisar las bases (y a la que también remite <code>Gestión de Ideas.md</code> en «Realizarla»). Lo demás que se sigue son archivos con instrucciones comunes, que no siguen a ninguna habilidad. Todas solo las invoca el Director, salvo <code>incluir-idea</code>, <code>realizar-ajuste</code>, <code>use-css</code> y <code>usar-computador</code>.</p>
+		<p>Ninguna habilidad se sigue a sí misma ni vuelve a una anterior. Las únicas habilidades que otra sigue en el mismo flujo son <code>limpiar-pruebas</code>, que solo devuelve el control, <code>use-css</code>, que el Implementador sigue cuando su etapa toca HTML o CSS, e <code>incluir-idea</code>, que <code>realizar-cambio</code> sigue antes del plan para revisar las bases (y a la que también remiten los archivos comunes <code>Gestión de Ideas.md</code>, <code>Gestión de Pasos.md</code> y <code>Rondas de Diseño.md</code>). Ningún otro archivo con instrucciones comunes remite a una habilidad. Todas solo las invoca el Director, salvo <code>incluir-idea</code>, <code>realizar-ajuste</code>, <code>use-css</code> y <code>usar-computador</code>.</p>
+		<section>
+			<h2>Inventario por familia (16 habilidades)</h2>
+			<table>
+				<thead>
+					<tr><th>Familia</th><th>Habilidad</th><th>Invocación</th><th>Qué hace</th><th>Relación con otras</th></tr>
+				</thead>
+				<tbody>
+					<tr><td>Configuración</td><td><code>configurar-proyecto</code></td><td>Solo Director</td><td>Empieza un proyecto nuevo, suma el flujo a uno existente, alista uno recién clonado o pone al día plantillas y conectores.</td><td>Propone <code>incluir-idea</code> si el propósito queda pendiente.</td></tr>
+					<tr><td>Configuración</td><td><code>configurar-subproyecto</code></td><td>Solo Director</td><td>Crea la carpeta de un subproyecto en <code>Bases</code> (y en la raíz si aplica), ordena material existente o pone al día uno ya creado.</td><td>Independiente (usa <code>Gestión de Decisiones.md</code> y <code>Gestión de Bases.md</code>).</td></tr>
+					<tr><td>Planeación</td><td><code>incluir-idea</code></td><td>Director o IA</td><td>Evalúa e incluye o quita ideas y tareas en <code>Bases</code> (revisa choques, huecos y costo/valor).</td><td>Propone <code>crear-paso</code> si ya le toca convertirse en paso.</td></tr>
+					<tr><td>Planeación</td><td><code>crear-paso</code></td><td>Solo Director</td><td>Convierte ideas aprobadas y tareas puntuales en pasos con criterios de aceptación, o corrige un paso pendiente.</td><td>Si algo no está aprobado aún, manda a <code>incluir-idea</code>. Alimenta <code>realizar-paso</code>.</td></tr>
+					<tr><td>Ejecución</td><td><code>realizar-paso</code></td><td>Solo Director</td><td>Ejecuta un paso pendiente por etapas (Implementadores, copias de trabajo, pruebas gemelas, revisores).</td><td>Sigue <code>limpiar-pruebas</code> (y <code>use-css</code> si hay USE Scribe). Propone <code>crear-paso</code>, <code>incluir-idea</code> o <code>explorar-marca</code>.</td></tr>
+					<tr><td>Ejecución</td><td><code>realizar-cambio</code></td><td>Solo Director</td><td>Cambio mediano o corrección de error fuera de pasos, en una sesión con plan corto y revisor.</td><td>Sigue <code>incluir-idea</code> si hay choques o dudas y <code>limpiar-pruebas</code> al cerrar. Si crece demasiado, propone <code>crear-paso</code> y <code>realizar-paso</code>.</td></tr>
+					<tr><td>Ejecución</td><td><code>realizar-ajuste</code></td><td>Director o IA</td><td>Ajuste trivial comprobable a simple vista, sin plan ni revisor (también vía implícita en chat normal).</td><td>Si no cabe, propone <code>realizar-cambio</code> o <code>incluir-idea</code>. Al final recuerda <code>revisar-y-corregir</code>.</td></tr>
+					<tr><td>Revisión rutinaria</td><td><code>revisar-y-corregir</code></td><td>Solo Director</td><td>Revisa trabajo puntual o preparado (código, bases, documentos, habilidades) con el Revisor Principal y corrige bloqueantes en bucle (<code>corregir: no</code> opcional).</td><td>Propone <code>realizar-cambio</code> para sugerencias y <code>incluir-idea</code> si detecta choques en <code>Bases</code>.</td></tr>
+					<tr><td>Mantenimiento</td><td><code>limpiar-pruebas</code></td><td>Solo Director (y subrutina)</td><td>Borra pruebas sobrantes, marca errores arreglados y ordena las que quedan por clase y tema.</td><td>La invoca el Director sobre todo el proyecto, o la siguen <code>realizar-paso</code> y <code>realizar-cambio</code> al cerrar.</td></tr>
+					<tr><td>Auditoría estructural</td><td><code>auditar-bases</code></td><td>Solo Director</td><td>Audita en frío todas las <code>Bases</code> (lógica, arquitectura, tecnologías). Corrige en bucle solo errores mecánicos obvios.</td><td>Las respuestas y decisiones del Director entran por <code>incluir-idea</code>.</td></tr>
+					<tr><td>Auditoría estructural</td><td><code>auditar-trabajo-vs-bases</code></td><td>Solo Director</td><td>Compara todo el trabajo del proyecto contra todas las <code>Bases</code> (deriva y lo que sobra). Corrige solo errores mecánicos obvios.</td><td>Cada diferencia que decide el Director va a <code>incluir-idea</code> y, si toca corregir el trabajo, a <code>realizar-cambio</code>.</td></tr>
+					<tr><td>Diseño en rondas</td><td><code>explorar-marca</code></td><td>Solo Director</td><td>Explora opciones de identidad de marca en rondas con varios agentes.</td><td>Lleva la elegida a <code>Diseño.md</code> con <code>incluir-idea</code> y remite a <code>explorar-logo</code> y <code>explorar-diseno-web</code>.</td></tr>
+					<tr><td>Diseño en rondas</td><td><code>explorar-diseno-web</code></td><td>Solo Director</td><td>Explora diseño web en rondas (rango y nivel de riesgo).</td><td>Si falta marca, pide <code>explorar-marca</code>. Lleva la elegida con <code>incluir-idea</code> y propone <code>crear-paso</code> para aplicarla.</td></tr>
+					<tr><td>Diseño en rondas</td><td><code>explorar-logo</code></td><td>Solo Director</td><td>Explora en rondas el logo del proyecto en SVG desde <code>Diseño.md</code>, con hoja de prueba e inspección visual.</td><td>Lleva la elegida a «El logo» de <code>Diseño.md</code> con <code>incluir-idea</code>.</td></tr>
+					<tr><td>Técnica</td><td><code>use-css</code></td><td>Director o IA (con guarda)</td><td>Reglas USE CSS. Solo se activa si el proyecto tiene el ejecutable de <code>USE Scribe</code>.</td><td>La siguen los Implementadores en proyectos con USE Scribe.</td></tr>
+					<tr><td>Técnica</td><td><code>usar-computador</code></td><td>Director o IA (solo Codex)</td><td>Parche de 3 reglas para computer use de Codex (<code>Control_R+a</code>, maximizar, <code>js_reset</code>).</td><td>Pendiente revisar cuándo eliminarla.</td></tr>
+				</tbody>
+			</table>
+			<h3>Cómo se conectan (vista rápida)</h3>
+			<ul>
+				<li><strong>Inicio:</strong> <code>/configurar-proyecto</code> (y <code>/configurar-subproyecto</code> si el proyecto se divide).</li>
+				<li><strong>Flujo principal:</strong> <code>/incluir-idea</code> → <code>/crear-paso</code> → <code>/realizar-paso</code> (que al final corre <code>/limpiar-pruebas</code>).</li>
+				<li><strong>Vías directas:</strong> <code>/realizar-cambio</code> (con plan corto y revisor) y <code>/realizar-ajuste</code> (trivial) → tras varios ajustes o trabajo suelto: <code>/revisar-y-corregir</code>.</li>
+				<li><strong>Auditorías eventuales:</strong> <code>/auditar-bases</code> y <code>/auditar-trabajo-vs-bases</code> → alimentan <code>/incluir-idea</code> y <code>/realizar-cambio</code>.</li>
+				<li><strong>Diseño:</strong> <code>/explorar-marca</code> → <code>/explorar-logo</code> y <code>/explorar-diseno-web</code> → <code>/incluir-idea</code> → <code>/crear-paso</code>.</li>
+			</ul>
+		</section>
 		<section>
 			<h2>Implementar</h2>
 			<svg class="diagrama" viewBox="0 0 940 726" role="img" aria-labelledby="titulo-implementar descripcion-implementar"> <!-- Las habilidades que implementan, a la izquierda, con lo que leen y siguen en la columna del medio. -->
@@ -187,7 +221,7 @@
 			<h2>Revisar e incluir</h2>
 			<svg class="diagrama" viewBox="0 0 940 496" role="img" aria-labelledby="titulo-revisar descripcion-revisar"> <!-- Las habilidades que revisan o incluyen, con lo que leen y siguen. -->
 				<title id="titulo-revisar">Lo que siguen las habilidades que revisan o incluyen</title>
-				<desc id="descripcion-revisar">revisar-y-corregir sigue Comprobar Preferencias y Llamar a Revisores, que envía Revisores y Revisar Software juntos (y Revisar Software referencia a Revisores), y al final comprueba las bases relacionadas y sigue Gestión de Bases (y Gestión de Decisiones, si corresponde) cuando las actualiza. revisar-bases, revisar-codigo-vs-bases, incluir-idea, iniciar-subproyecto y crear-paso siguen Gestión de Bases y leen las bases del proyecto. incluir-idea sigue Gestión de Ideas al registrar una idea, y crear-paso, al trasladar la que convierte en paso. Gestión de Ideas también sigue Gestión de Bases al trasladar una idea realizada. incluir-idea sigue Gestión de Tareas al guardar una tarea, y Gestión de Tareas sigue Gestión de Contactos al anotar quién la completó. Gestión de Ideas e iniciar-subproyecto siguen Gestión de Decisiones al registrar una decisión. limpiar-pruebas no sigue nada.</desc>
+				<desc id="descripcion-revisar">revisar-y-corregir sigue Comprobar Preferencias y Llamar a Revisores (enviando Revisar Software junto con Revisores cuando el alcance incluye código), y cuando corrige y el proyecto tiene bases, sigue Gestión de Bases (y Gestión de Decisiones, si corresponde) al actualizarlas. auditar-bases, auditar-trabajo-vs-bases, incluir-idea, configurar-subproyecto y crear-paso siguen Gestión de Bases y leen las bases del proyecto. incluir-idea sigue Gestión de Ideas al registrar una idea, y crear-paso, al trasladar la que convierte en paso. Gestión de Ideas también sigue Gestión de Bases al trasladar una idea realizada. incluir-idea sigue Gestión de Tareas al guardar una tarea, y Gestión de Tareas sigue Gestión de Contactos al anotar quién la completó. Gestión de Ideas y configurar-subproyecto siguen Gestión de Decisiones al registrar una decisión. limpiar-pruebas no sigue nada.</desc>
 				<defs>
 					<marker id="cabeza-revisar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="cabeza-flecha" d="M2 1L8 5L2 9"/></marker>
 				</defs>
@@ -207,20 +241,22 @@
 				<rect class="caja caja-habilidad" x="40" y="45" width="220" height="44" rx="8"/>
 				<text class="texto-titulo texto-titulo-habilidad" x="150" y="67" text-anchor="middle" dominant-baseline="central">revisar-y-corregir</text>
 				<rect class="caja caja-habilidad" x="40" y="110" width="220" height="44" rx="8"/>
-				<text class="texto-titulo texto-titulo-habilidad" x="150" y="132" text-anchor="middle" dominant-baseline="central">revisar-bases</text>
+				<text class="texto-titulo texto-titulo-habilidad" x="150" y="132" text-anchor="middle" dominant-baseline="central">auditar-bases</text>
 				<rect class="caja caja-habilidad" x="40" y="170" width="220" height="44" rx="8"/>
-				<text class="texto-titulo texto-titulo-habilidad" x="150" y="192" text-anchor="middle" dominant-baseline="central">revisar-codigo-vs-bases</text>
+				<text class="texto-titulo texto-titulo-habilidad" x="150" y="192" text-anchor="middle" dominant-baseline="central">auditar-trabajo-vs-bases</text>
 				<line class="flecha" x1="260" y1="252" x2="436" y2="314" marker-end="url(#cabeza-revisar)"/>
 				<rect class="caja caja-archivo" x="440" y="294" width="220" height="40" rx="6"/>
 				<text class="texto-titulo" x="550" y="314" text-anchor="middle" dominant-baseline="central">Gestión de Ideas.md</text>
 				<line class="flecha" x1="660" y1="314" x2="716" y2="314" marker-end="url(#cabeza-revisar)"/> <!-- Gestión de Ideas sigue Gestión de Decisiones al registrar una decisión. -->
+				<path class="flecha" d="M660 304H690V202H664" marker-end="url(#cabeza-revisar)"/> <!-- Gestión de Ideas sigue Gestión de Bases al trasladar una idea realizada. -->
+				<path class="flecha" d="M660 192H820V290" marker-end="url(#cabeza-revisar)"/> <!-- Gestión de Bases sigue Gestión de Decisiones cuando la actualización corresponde a una decisión. -->
 				<line class="flecha" x1="260" y1="252" x2="436" y2="420" marker-end="url(#cabeza-revisar)"/> <!-- incluir-idea sigue Gestión de Tareas al guardar una tarea. -->
 				<rect class="caja caja-archivo" x="440" y="400" width="220" height="40" rx="6"/>
 				<text class="texto-titulo" x="550" y="420" text-anchor="middle" dominant-baseline="central">Gestión de Tareas.md</text>
 				<line class="flecha" x1="660" y1="420" x2="716" y2="420" marker-end="url(#cabeza-revisar)"/> <!-- Gestión de Tareas sigue Gestión de Contactos al anotar quién completó una tarea. -->
 				<rect class="caja caja-archivo" x="720" y="400" width="200" height="40" rx="6"/>
 				<text class="texto-titulo" x="820" y="420" text-anchor="middle" dominant-baseline="central">Gestión de Contactos.md</text>
-				<path class="flecha" d="M260 372H820V338" marker-end="url(#cabeza-revisar)"/> <!-- iniciar-subproyecto sigue Gestión de Decisiones para numerar las decisiones del subproyecto. -->
+				<path class="flecha" d="M260 372H820V338" marker-end="url(#cabeza-revisar)"/> <!-- configurar-subproyecto sigue Gestión de Decisiones para numerar las decisiones del subproyecto. -->
 				<rect class="caja caja-archivo" x="720" y="294" width="200" height="40" rx="6"/>
 				<text class="texto-titulo" x="820" y="314" text-anchor="middle" dominant-baseline="central">Gestión de Decisiones.md</text>
 				<rect class="caja caja-habilidad" x="40" y="230" width="220" height="44" rx="8"/>
@@ -228,7 +264,7 @@
 				<rect class="caja caja-habilidad" x="40" y="290" width="220" height="44" rx="8"/> <!-- La siguen el paso y el cambio, y también la puede invocar el Director. -->
 				<text class="texto-titulo texto-titulo-habilidad" x="150" y="312" text-anchor="middle" dominant-baseline="central">limpiar-pruebas</text>
 				<rect class="caja caja-habilidad" x="40" y="350" width="220" height="44" rx="8"/>
-				<text class="texto-titulo texto-titulo-habilidad" x="150" y="372" text-anchor="middle" dominant-baseline="central">iniciar-subproyecto</text>
+				<text class="texto-titulo texto-titulo-habilidad" x="150" y="372" text-anchor="middle" dominant-baseline="central">configurar-subproyecto</text>
 				<line class="flecha" x1="260" y1="372" x2="436" y2="204" marker-end="url(#cabeza-revisar)"/>
 				<line class="flecha" x1="260" y1="372" x2="436" y2="272" marker-end="url(#cabeza-revisar)"/>
 				<rect class="caja caja-habilidad" x="40" y="410" width="220" height="44" rx="8"/> <!-- Convierte en pasos las ideas aprobadas a las que ya les toca. -->
@@ -261,7 +297,7 @@
 			<h2>Diseño</h2>
 			<svg class="diagrama" viewBox="0 0 940 292" role="img" aria-labelledby="titulo-diseno descripcion-diseno"> <!-- Las habilidades de diseño, con lo que leen y siguen. -->
 				<title id="titulo-diseno">Lo que siguen las habilidades de diseño</title>
-				<desc id="descripcion-diseno">explorar-marca y explorar-diseno-web siguen Comprobar Preferencias y Rondas de Diseño, y explorar-diseno-web sigue además Llenar las Plantillas. crear-logo, que es un borrador, sigue Rondas de Diseño. Las tres leen las bases del proyecto.</desc>
+				<desc id="descripcion-diseno">explorar-marca, explorar-logo y explorar-diseno-web siguen Comprobar Preferencias y Rondas de Diseño, y explorar-diseno-web sigue además Llenar las Plantillas. Las tres leen las bases del proyecto.</desc>
 				<defs>
 					<marker id="cabeza-diseno" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="cabeza-flecha" d="M2 1L8 5L2 9"/></marker>
 				</defs>
@@ -279,7 +315,7 @@
 				<rect class="caja caja-habilidad" x="40" y="88" width="220" height="44" rx="8"/>
 				<text class="texto-titulo texto-titulo-habilidad" x="150" y="110" text-anchor="middle" dominant-baseline="central">explorar-diseno-web</text>
 				<rect class="caja caja-habilidad" x="40" y="148" width="220" height="44" rx="8"/>
-				<text class="texto-titulo texto-titulo-habilidad" x="150" y="170" text-anchor="middle" dominant-baseline="central">crear-logo (borrador)</text>
+				<text class="texto-titulo texto-titulo-habilidad" x="150" y="170" text-anchor="middle" dominant-baseline="central">explorar-logo</text>
 				<rect class="caja caja-archivo" x="440" y="20" width="220" height="40" rx="6"/>
 				<text class="texto-titulo" x="550" y="40" text-anchor="middle" dominant-baseline="central">Comprobar Preferencias.md</text>
 				<rect class="caja caja-archivo" x="440" y="80" width="220" height="40" rx="6"/>
@@ -310,14 +346,15 @@
 					<tr><td><code>realizar-ajuste</code></td><td>La entrada y el documento dueño si el Director pide realizar una idea aprobada</td><td>En ese caso, traslada la idea al documento dueño</td></tr>
 					<tr><td>Los revisores, con <code>Revisores.md</code> y <code>Revisar Software.md</code></td><td>Si el cambio toca la interfaz, <code>Diseño.md</code>. El de Plan recibe además el paso de <code>Pasos Pendientes.md</code></td><td>Nada: solo leen</td></tr>
 					<tr><td><code>incluir-idea</code></td><td>El <code>Índice.md</code>, lo relacionado con la idea, <code>Decisiones.md</code>, <code>Ideas por Decidir.md</code>, <code>Ideas Aprobadas.md</code>, <code>Tareas Pendientes.md</code>, <code>Ideas Descartadas.md</code> y <code>Glosario.md</code></td><td><code>Ideas por Decidir.md</code>, <code>Ideas Aprobadas.md</code> o <code>Ideas Descartadas.md</code>, según lo que decida el Director. Al aprobar una idea, la IA deja una referencia en el documento dueño, salvo que ya esté hecha o que escribirla sea todo lo que pide: entonces la escribe de una vez en él. Las tareas van en <code>Tareas Pendientes.md</code>.</td></tr>
-					<tr><td><code>iniciar-subproyecto</code></td><td>El <code>Índice.md</code> y lo que haya del tema del subproyecto</td><td>Crea su carpeta, con su <code>Índice.md</code>, su <code>Justificación.md</code> y sus <code>Decisiones.md</code>, le muda lo que ya había del tema y lo agrega al índice y a las <code>Decisiones.md</code> de arriba</td></tr>
+					<tr><td><code>configurar-proyecto</code></td><td>Compara la configuración del proyecto contra <code>Plantillas/</code> y su conector en <code>Conectores/</code></td><td>Copia o completa <code>Bases/</code>, <code>Archivos/</code>, <code>AGENTS.md</code>, <code>CLAUDE.md</code> y los archivos de configuración. En proyectos ya conectados no toca <code>Bases/</code> ni sobrescribe contenido sin aprobación del Director</td></tr>
+					<tr><td><code>configurar-subproyecto</code></td><td>El <code>Índice.md</code> y lo que haya del tema del subproyecto</td><td>Crea o pone al día su carpeta (con su <code>Índice.md</code>, su <code>Justificación.md</code> y sus <code>Decisiones.md</code>), le muda lo que ya había del tema y lo agrega al índice y a las <code>Decisiones.md</code> de arriba</td></tr>
 					<tr><td><code>crear-paso</code></td><td>La idea en <code>Ideas Aprobadas.md</code>, su documento dueño, las demás ideas aprobadas, <code>Tareas Pendientes.md</code>, <code>Pasos Pendientes.md</code> y <code>Pasos Terminados.md</code></td><td>Propone qué otras ideas y tareas van en el mismo paso. Con la aprobación del Director, anota los pasos en <code>Pasos Pendientes.md</code>, traslada las ideas a sus documentos dueños y saca de <code>Tareas Pendientes.md</code> las tareas puntuales que entraron. También corrige un paso que no cumple la definición, o le suma una idea</td></tr>
-					<tr><td><code>revisar-bases</code></td><td>Todas, desde su <code>Índice.md</code>, excepto <code>Ideas por Decidir.md</code></td><td>Nada: lo que el Director acepte va por <code>incluir-idea</code></td></tr>
-					<tr><td><code>revisar-codigo-vs-bases</code></td><td>Todos los documentos de <code>Bases</code>, empezando por <code>Índice.md</code>, excepto los archivos de ideas y <code>Pasos Terminados.md</code>. De <code>Pasos Pendientes.md</code> saca lo que falta construir, que no cuenta como diferencia.</td><td>Nada: lo que el Director acepte va por <code>incluir-idea</code></td></tr>
-					<tr><td><code>explorar-marca</code></td><td>Para qué existe el proyecto, para quién es y con qué carácter</td><td>Por <code>incluir-idea</code>, <code>Diseño.md</code>. Copia la opción elegida en <code>Bases/Diseño/</code></td></tr>
-					<tr><td><code>explorar-diseno-web</code></td><td><code>Diseño.md</code> y para quién es el proyecto</td><td>Lo que falte de <code>Diseño.md</code>, con el Director, si él quiere. Por <code>incluir-idea</code>, <code>Diseño.md</code>. Copia la opción elegida en <code>Bases/Diseño/</code></td></tr>
-					<tr><td><code>crear-logo</code> (borrador)</td><td><code>Diseño.md</code></td><td>Su sección «El logo»</td></tr>
-					<tr><td><code>revisar-y-corregir</code></td><td>Busca en las bases lo relacionado con lo que cambió</td><td>Si justifica actualizarlas y no choca ni tiene preguntas abiertas, actualiza el documento dueño y, si corresponde, <code>Decisiones.md</code>. Si choca o hay dudas, no las edita y propone <code>incluir-idea</code></td></tr>
+					<tr><td><code>auditar-bases</code></td><td>Todas, desde su <code>Índice.md</code>, excepto <code>Ideas por Decidir.md</code></td><td>Solo correcciones mecánicas inequívocas (citas rotas obvias, Glosario y referencias vencidas), dejadas sin preparar. Lo demás que el Director acepte va por <code>incluir-idea</code></td></tr>
+					<tr><td><code>auditar-trabajo-vs-bases</code></td><td>Todos los documentos de <code>Bases</code>, empezando por <code>Índice.md</code>, excepto los archivos de ideas, <code>Pasos Terminados.md</code> y <code>Tareas Terminadas.md</code>. De <code>Pasos Pendientes.md</code> saca lo que falta construir, que no cuenta como diferencia.</td><td>Solo correcciones mecánicas inequívocas (dejadas sin preparar). Lo demás que el Director acepte va por <code>incluir-idea</code></td></tr>
+					<tr><td><code>explorar-marca</code></td><td>Para qué existe el proyecto, para quién es y con qué carácter</td><td>Por <code>incluir-idea</code>, <code>Diseño.md</code>. Copia la opción elegida en <code>Bases/Diseño/Marca/</code></td></tr>
+					<tr><td><code>explorar-diseno-web</code></td><td><code>Diseño.md</code>, <code>Justificación.md</code> y para quién es el proyecto</td><td>Lo que falte de <code>Diseño.md</code>, con el Director, si él quiere. Por <code>incluir-idea</code>, <code>Diseño.md</code>. Copia la opción elegida en <code>Bases/Diseño/Web/</code></td></tr>
+					<tr><td><code>explorar-logo</code></td><td><code>Diseño.md</code> y <code>Justificación.md</code></td><td>Por <code>incluir-idea</code>, la sección «El logo» de <code>Diseño.md</code>. Copia la opción elegida y sus SVG en <code>Bases/Diseño/Logo/</code></td></tr>
+					<tr><td><code>revisar-y-corregir</code></td><td>Si el proyecto tiene <code>Bases</code> y corrige, busca lo relacionado con lo que cambió</td><td>Si corrige, justifica actualizarlas y no choca ni tiene preguntas abiertas, actualiza el documento dueño y, si corresponde, <code>Decisiones.md</code>. Si choca o hay dudas, no las edita y propone <code>incluir-idea</code></td></tr>
 					<tr><td><code>limpiar-pruebas</code>, <code>use-css</code> y <code>usar-computador</code></td><td>Nada: no las usan</td><td>Nada</td></tr>
 				</tbody>
 			</table>
@@ -334,11 +371,12 @@
 					<tr><td><code>realizar-cambio</code></td><td><code>incluir-idea</code>, <code>crear-paso</code> y después <code>realizar-paso</code>, o <code>explorar-marca</code></td><td>Las tres primeras, si el cambio no cabe por tamaño, base de datos o arquitectura (o solo <code>crear-paso</code> y <code>realizar-paso</code> si ya actualizó las bases al resolver un choque). <code>explorar-marca</code>, si el cambio toca la interfaz y falta casi toda la marca.</td></tr>
 					<tr><td><code>realizar-ajuste</code></td><td><code>realizar-cambio</code>, <code>incluir-idea</code> o <code>revisar-y-corregir</code></td><td><code>realizar-cambio</code>, si hace falta una prueba nueva, toca la seguridad o lógica nueva repartida en varios archivos. <code>incluir-idea</code> (para tarea o para seguir a <code>crear-paso</code> y <code>realizar-paso</code>), si toca la base de datos o la arquitectura, o es un cambio grande que agrega una nueva característica completa. <code>revisar-y-corregir</code>, al final, después de varios ajustes.</td></tr>
 					<tr><td><code>incluir-idea</code></td><td><code>crear-paso</code></td><td>Si la idea encaja en un paso de la cola, o si ya le toca y conviene hacerla como paso.</td></tr>
+					<tr><td><code>crear-paso</code></td><td><code>incluir-idea</code></td><td>Si lo que se quiere convertir en paso, o sumarle a uno, no es todavía una idea aprobada ni una tarea puntual.</td></tr>
 					<tr><td><code>revisar-y-corregir</code></td><td><code>realizar-cambio</code> e <code>incluir-idea</code></td><td><code>realizar-cambio</code>, para las sugerencias que el Director quiera. <code>incluir-idea</code>, si al final encuentra un choque o una pregunta abierta en las bases.</td></tr>
-					<tr><td><code>revisar-bases</code></td><td><code>incluir-idea</code></td><td>Para las respuestas que el Director quiera incluir.</td></tr>
-					<tr><td><code>revisar-codigo-vs-bases</code></td><td><code>incluir-idea</code>, y después <code>realizar-cambio</code></td><td>Por cada diferencia que el Director decida corregir.</td></tr>
-					<tr><td><code>explorar-marca</code></td><td><code>incluir-idea</code>, <code>crear-logo</code> y <code>explorar-diseno-web</code></td><td>Al final, con la marca elegida.</td></tr>
-					<tr><td><code>explorar-diseno-web</code></td><td><code>explorar-marca</code>, y al final <code>incluir-idea</code></td><td>Primero si el proyecto no tiene marca, y al final con la opción elegida.</td></tr>
+					<tr><td><code>auditar-bases</code></td><td><code>incluir-idea</code></td><td>Para las respuestas que el Director quiera incluir.</td></tr>
+					<tr><td><code>auditar-trabajo-vs-bases</code></td><td><code>incluir-idea</code>, y después <code>realizar-cambio</code></td><td>Por cada diferencia que el Director decida corregir.</td></tr>
+					<tr><td><code>explorar-marca</code></td><td><code>incluir-idea</code>, <code>explorar-logo</code> y <code>explorar-diseno-web</code></td><td>Al final, con la marca elegida.</td></tr>
+					<tr><td><code>explorar-diseno-web</code></td><td><code>explorar-marca</code>, y al final <code>incluir-idea</code> y <code>crear-paso</code></td><td>Primero si el proyecto no tiene marca, al final con la opción elegida y <code>crear-paso</code> para convertir su aplicación al sitio en pasos.</td></tr>
 				</tbody>
 			</table>
 		</section>
@@ -360,7 +398,7 @@
 					<tr><td>Comprobación de un ajuste</td><td><code>realizar-ajuste</code></td><td>3 vueltas, y avisa</td></tr>
 					<tr><td>Verificador, en la revisión integrada</td><td><code>realizar-paso</code></td><td>3 vueltas, y avisa</td></tr>
 					<tr><td>Verificador, después de limpiar</td><td><code>limpiar-pruebas</code></td><td>Sin número: si la limpieza lo rompe, se arregla o se deshace</td></tr>
-					<tr><td>Correcciones del plan</td><td><code>realizar-paso</code> y <code>realizar-cambio</code></td><td>El Director, si la parada <code>AprobarElPlan</code> está encendida</td></tr>
+					<tr><td>Correcciones del plan</td><td><code>realizar-paso</code> y <code>realizar-cambio</code></td><td>El Director, si la parada <code>AprobarPlan</code> está activada</td></tr>
 					<tr><td>Rondas de diseño</td><td><code>explorar-marca</code> y <code>explorar-diseno-web</code></td><td>El Director, cuando escoge</td></tr>
 				</tbody>
 			</table>

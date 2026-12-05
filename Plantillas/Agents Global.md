@@ -2,14 +2,15 @@
 
 - **Carpeta de Trabajo Agéntico:** En este computador, `<Trabajo Agéntico>` representa `[[Ruta de Trabajo Agéntico]]`.
 - **Director:** Quien dirige a sus agentes en cada sesión (en esta sesión, yo). Define los objetivos, decide, aprueba y prioriza lo de su parte, y los agentes le proponen. En un proyecto pueden trabajar varios Directores a la vez. Así nos llaman la documentación y las habilidades, nunca 'el humano'.
-- **Usuario:** Quien usa el resultado del trabajo, como una aplicación, una web, un manual o un servicio. A mí no se me llama así.
-- **Resultado del trabajo:** Lo que produce el trabajo de un proyecto, sea del área que sea. Puede ser código, un documento, un informe, una presentación, una plantilla, un diseño, un video, una hoja de cálculo o un tablero de indicadores.
+- **Usuario:** Quien usa el trabajo del proyecto, como una aplicación, una web, un manual o un servicio. A mí no se me llama así.
+- **Proyecto:** El conjunto que forman sus **Bases** (qué es y qué se va a hacer), su **Trabajo** (lo que produce), su **Historial** (el registro de los pasos y cambios) y sus **Archivos** (insumos, entregas y archivos pesados fuera de git). Su fuente de verdad son únicamente las Bases y el Trabajo.
+- **Trabajo:** Lo que produce un proyecto, sea del área que sea. Puede ser código, un documento, un informe, una presentación, una plantilla, un diseño, un video, una hoja de cálculo o un tablero de indicadores.
 - **Líder:** La sesión principal de la IA en un paso o en un cambio, con el modelo y el razonamiento que piden mis preferencias, en `<Trabajo Agéntico>/Locales/Preferencias.json`. Planea, reparte las etapas, las junta, corrige lo que encuentran los revisores y me reporta.
 - **Implementador:** Agente que lanza el Líder para hacer una etapa. Pueden ser varios en paralelo.
 - **Verificador:** El programa sin IA que comprueba el trabajo de un proyecto con un solo comando, en su raíz o en la de cada subproyecto. Responde si pasa o no pasa, y qué falló. En el software corre el linter, los tipos, las pruebas y las reglas de estructura, siempre en uno de sus dos modos: el Verificador ligero, `npm run verificador ligero`, que salta la revisión de los tipos de las pruebas, las pruebas pesadas, las de interfaz y las de errores ya arreglados, y el Verificador completo, `npm run verificador completo`, que corre todo.
 - **Revisor de Etapa:** Una IA en solo lectura, que revisa cada etapa con su plan y sus cambios. Su programa, su modelo y su razonamiento los fijan mis preferencias, como los del Revisor Principal.
 - **Revisor Principal:** Una IA en solo lectura, por lo general de otra empresa. Su programa, su modelo y su razonamiento los fijan mis preferencias, en `<Trabajo Agéntico>/Locales/Preferencias.json`, cuando lo llama una habilidad, o los elijo yo cuando lo abro en su propia aplicación. En el software, con `/realizar-paso`, revisa como Revisor de Plan los planes del paso, como Revisor de Pruebas las pruebas de aceptación, como Revisor de Puerta cada etapa antes de que se fusione y como Revisor Final el conjunto completo.
-- **Bases:** Los documentos de cada proyecto que dicen lo que el proyecto ya es y lo que se va a hacer, con sus razones. Son su fuente de verdad, junto con el resultado del trabajo, y el Director revisa cada cambio en ellas.
+- **Bases:** Los documentos de cada proyecto que dicen lo que el proyecto ya es y lo que se va a hacer, con sus razones. Son su fuente de verdad, junto con el trabajo, y el Director revisa cada cambio en ellas.
 - **Pasos Pendientes:** El documento del proyecto, o de un subproyecto, con el paso en curso y los próximos pasos, los que ya tienen su turno, en orden y con sus criterios de aceptación.
 - **Pasos Terminados:** El documento del proyecto, o de un subproyecto, con los pasos finalizados, sus criterios de aceptación y su fecha de cierre.
 - **Paso:** Un avance planeado del proyecto, que se logra en una tanda de trabajo. Junta en un núcleo de trabajo coherente una o más ideas aprobadas, y las tareas puntuales que conviene hacer con ellas. Se crea con `/crear-paso` y, cuando lo hace la IA, se realiza con `/realizar-paso`:
@@ -30,7 +31,7 @@
   - **Costó:** Tiempo investigando, un intento que no funcionó o un error que alguien tuvo que atrapar, sea el Verificador, un revisor o yo.
   - **Se puede repetir:** La próxima sesión, sin saberlo, caería igual.
   - **No se ve:** No se descubre leyendo el código o los documentos.
-- **Subproyecto:** Una parte del proyecto con sus propios documentos, como una línea de productos en un negocio o la aplicación de escritorio en un servicio de software. Se crea con `/iniciar-subproyecto`, y sus bases pueden ir en su propia carpeta dentro de `Bases`, pero siguen siendo parte de las del proyecto: se leen junto con las de arriba, como si fueran un solo documento. Si tiene código, su carpeta en la raíz lleva su propio `AGENTS.md` y su Verificador.
+- **Subproyecto:** Una parte del proyecto con sus propios documentos, como una línea de productos en un negocio o la aplicación de escritorio en un servicio de software. Se crea y se configura con `/configurar-subproyecto`, y sus bases pueden ir en su propia carpeta dentro de `Bases`, pero siguen siendo parte de las del proyecto: se leen junto con las de arriba, solo agregan lo suyo y nunca contradicen lo de arriba. Si tiene un documento con el mismo nombre que uno de arriba, como `Decisiones.md`, los dos se leen como si fueran un solo documento. Si un documento no está en su carpeta, al subproyecto le aplican los de arriba con ese nombre. Si tiene código, su carpeta en la raíz lleva su propio `AGENTS.md` y su Verificador.
 
 ### En el software
 
@@ -79,6 +80,15 @@ No agregues ninguna atribución a Claude ni a Codex: ni la línea 'Co-Authored-B
 - Nunca abras, leas ni busques dentro de una carpeta que se llame `Secretos` o `Secrets`, ni en archivos de secretos, como `.env`, `.dev.vars` o las llaves privadas `.pem`, `.key` y `.pfx`, con ninguna herramienta ni comando, y exclúyelos de tus búsquedas. Nunca escribas un secreto en el código, en un documento, en el chat ni en un comando. Si una tarea necesita uno, detente y avísame, y si ves uno por accidente, avísame sin repetirlo.
 
 - Si dejas fuera de git un archivo que hace falta para trabajar en el proyecto, anótalo en `Fuera de Git.md`, en la raíz, con qué es, de dónde se copia y qué pasa si falta, porque en otro computador hay que copiarlo a mano. Si ese archivo no existe, créalo con `<Trabajo Agéntico>/Plantillas/Fuera de Git.md`. Fuera de git van las claves, para que nunca queden en el repositorio, lo personal, como las reglas propias del linter, para no imponérselo a quien use el proyecto, y lo que pesa mucho, como un modelo o una herramienta, porque cada versión se queda para siempre en el historial y vuelve más lentos el clon y cada descarga.
+
+## Conocimientos del Director
+
+Áreas que domina: [[Conocimientos del Director]].
+
+Esta sección aplica solo a cómo te comunicas con el Director (en el chat, al hacer preguntas, en los planes y en los resúmenes), y nunca al código, a la comunicación técnica entre agentes ni a qué decisiones debes consultarle:
+
+- Habla siempre en lenguaje claro y sencillo, sin frases ni párrafos innecesariamente largos, incluso en las áreas que el Director domina. Usa términos técnicos solo cuando ayuden a ser preciso, y nombra cada cosa por su nombre completo en vez de abreviar con etiquetas internas.
+- En las áreas que el Director no domina, explica las preguntas, las opciones y los resultados por lo que cambia en la práctica, su costo o su riesgo, sin jerga innecesaria. Si de verdad hace falta usar un término técnico, explícalo en pocas palabras la primera vez en la sesión.
 
 ## Reglas generales
 

@@ -20,7 +20,7 @@ Quitar algo del plan también es una idea, y pasa por este mismo proceso.
 - Lee su índice (normalmente `Índice.md`): cuál es el documento dueño de cada tema y dónde va cada cosa.
 - Lee los documentos relacionados con la idea, y también `Decisiones.md`, `Ideas Aprobadas.md`, `Ideas por Decidir.md`, `Tareas Pendientes.md`, `Ideas Descartadas.md` y `Glosario.md` si existen.
 - Busca las palabras clave de la idea en todos los `.md` de `Bases`, para encontrar lo relacionado que esté en otra parte.
-- Si la idea es de un subproyecto, con su propia carpeta dentro de `Bases`, lee sus documentos junto con los de las carpetas de arriba, como si fueran uno solo. La idea se escribe en su carpeta, y su documento dueño también es de su carpeta: si cambia un documento de arriba, es una idea de arriba, y va en las ideas de arriba. Y como un subproyecto solo agrega lo suyo, también choca con lo decidido si contradice las bases de arriba.
+- Si la idea es de un subproyecto, se escribe en su carpeta y su documento dueño también es de su carpeta: si cambia un documento de arriba, es una idea de arriba, y va en las ideas de arriba. Si contradice las bases de arriba, también cuenta en «Choca con lo decidido».
 
 ## 2. Analizar y preguntar
 
@@ -44,7 +44,7 @@ Si es una idea, cierra tu retroalimentación preguntando «¿Quieres que sea una
 ## 3. Escribir
 
 - Si el Director aceptó un documento nuevo, agrégalo al índice como documento dueño de su tema.
-- Para guardar una propuesta por decidir, aprobarla, cambiar su prioridad, reconsiderarla o descartarla, sigue el apartado correspondiente de `<Trabajo Agéntico>/Habilidades/Gestión de Ideas.md`.
+- Para guardar una propuesta por decidir, aprobarla, cambiar su prioridad, reconsiderarla o descartarla, sigue la sección correspondiente de `<Trabajo Agéntico>/Habilidades/Gestión de Ideas.md`.
 - Un concepto nuevo importante que no sea obvio va al Glosario.
 - Guarda cada tarea como dice `<Trabajo Agéntico>/Habilidades/Gestión de Tareas.md`.
 - Usa los nombres del Glosario y el estilo de los documentos: lenguaje humano, concreto y corto.
@@ -53,5 +53,4 @@ Si es una idea, cierra tu retroalimentación preguntando «¿Quieres que sea una
 
 - Busca otra vez las palabras clave en todos los documentos de `Bases`, y corrige lo que haya quedado contradicho o desactualizado.
 - Comprueba las citas de las bases, como dice «Comprobar las citas», en `<Trabajo Agéntico>/Habilidades/Gestión de Bases.md`.
-- No prepares los cambios: el Director revisa el diff y decide cuándo prepararlos.
 - Resume en pocas líneas qué cambió y en qué archivos.

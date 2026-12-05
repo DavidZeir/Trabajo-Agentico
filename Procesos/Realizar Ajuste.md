@@ -6,7 +6,7 @@ Su diagrama es `Realizar Ajuste.html`. Cada ajuste es de una sola área y el pro
 
 ## Por qué se salta casi todo
 
-Un ajuste no comprueba preferencias, no lleva plan, pruebas nuevas, revisor, Verificador completo ni resumen, y no deja nada en `Pasos/` ni en `Métricas.csv`. Solo consulta las bases cuando el Director pide realizar una idea de `Ideas Aprobadas.md`. Se puede saltar todo eso porque la vía la escoge el Director (o parte de una conversación donde la frontera detiene cualquier trabajo más grande o delicado) y él asume la revisión directa de unas pocas líneas. Si un ajuste contradice las bases, lo atrapan el Director al revisar, `/revisar-y-corregir` tras varios ajustes o `/revisar-codigo-vs-bases`.
+Un ajuste no comprueba preferencias, no lleva plan, pruebas nuevas, revisor, Verificador completo ni resumen, y no deja nada en `Historial/` ni en `Métricas.csv`. Solo consulta las bases cuando el Director pide realizar una idea de `Ideas Aprobadas.md`. Se puede saltar todo eso porque la vía la escoge el Director (o parte de una conversación donde la frontera detiene cualquier trabajo más grande o delicado) y él asume la revisión directa de unas pocas líneas. Si un ajuste contradice las bases, lo atrapan el Director al revisar, `/revisar-y-corregir` tras varios ajustes o `/auditar-trabajo-vs-bases`.
 
 ## Por qué corre solo el Verificador ligero
 
@@ -14,4 +14,4 @@ Un ajuste no siempre es de interfaz: cambiar un nombre, un valor o unas pocas l�
 
 ## El riesgo
 
-Que esta vía, predeterminada en una conversación normal de los proyectos del flujo, se vuelva la cómoda y se cuelen trabajos más delicados de lo que parecen, sin prueba ni revisor. Lo frenan la frontera (que no investiga de más, porque investigar pesaría más que el ajuste, pero detiene en cuanto ve que no cabe), la revisión del Director, el cierre con `/revisar-y-corregir` tras varios ajustes y la retroalimentación: si un error se cuela por aquí, el cambio o el ajuste que lo arregle muestra qué capa de control debió atraparlo.
+Que esta vía, predeterminada en una conversación normal de los proyectos del flujo, se vuelva la cómoda y se cuelen trabajos más delicados de lo que parecen, sin prueba ni revisor. Lo frenan la frontera (que no investiga de más, porque investigar pesaría más que el ajuste, pero detiene en cuanto ve que no cabe), la revisión del Director y el cierre con `/revisar-y-corregir` tras varios ajustes.

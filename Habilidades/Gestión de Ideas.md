@@ -21,7 +21,7 @@ En la entrada de `Ideas Aprobadas.md`, anota también por qué puede esperar y e
 
 Registra en `Decisiones.md` lo que la idea decide, como dice `Gestión de Decisiones.md`. En el documento dueño deja una sola referencia, como "Ver la idea aprobada «Nombre corto» en `Ideas Aprobadas.md`".
 
-Si lo aprobado ya está hecho, como lo que encuentra `/revisar-codigo-vs-bases` en el software, o si escribirlo en las bases es todo lo que pide la idea, escríbelo de una vez en su documento dueño, sin pasar por `Ideas Aprobadas.md`.
+Si lo aprobado ya está hecho, como lo que encuentra `/auditar-trabajo-vs-bases`, o si escribirlo en las bases es todo lo que pide la idea, escríbelo de una vez en su documento dueño, sin pasar por `Ideas Aprobadas.md`.
 
 Si venía de `Ideas por Decidir.md`, retira su entrada de ese archivo. Si el Director aprueba una idea antes descartada, retira la entrada de `Ideas Descartadas.md` y actualiza la decisión anterior como dice `Gestión de Decisiones.md`.
 
@@ -46,7 +46,7 @@ Cuando a una idea aprobada ya le toca y conviene hacerla como paso, por su tama�
 
 ### Realizarla
 
-Cuando el Director pide realizarla, como con `/realizar-cambio` o `/realizar-ajuste` en el software, la idea permanece en `Ideas Aprobadas.md` mientras se realiza. Si la idea tiene preguntas abiertas, choca con las bases actuales o al realizarla hace falta cambiar lo aprobado, detente sin tocar el resultado del trabajo y resuélvelo con el Director siguiendo `/incluir-idea` en esa misma sesión. Solo sigue si él aprueba realizarla ahora y todavía cabe en esa vía. Cuando la idea ya está realizada, haz el traslado, comprueba las citas como dice «Comprobar las citas», en `<Trabajo Agéntico>/Habilidades/Gestión de Bases.md`, y presenta las bases junto con el resultado del trabajo al Director.
+Cuando el Director pide realizarla, como con `/realizar-cambio` o `/realizar-ajuste` en el software, la idea permanece en `Ideas Aprobadas.md` mientras se realiza. Si la idea tiene preguntas abiertas, choca con las bases actuales o al realizarla hace falta cambiar lo aprobado, detente sin tocar el trabajo y resuélvelo con el Director siguiendo `/incluir-idea` en esa misma sesión. Solo sigue si él aprueba realizarla ahora y todavía cabe en esa vía. Cuando la idea ya está realizada, haz el traslado, comprueba las citas como dice «Comprobar las citas», en `<Trabajo Agéntico>/Habilidades/Gestión de Bases.md`, y presenta las bases junto con el trabajo al Director.
 
 ### Reconsiderarla
 
@@ -54,7 +54,7 @@ Si el Director vuelve a poner en duda la aprobación de la idea, mueve la idea d
 
 ## Descartar una idea
 
-Cuando el Director descarta una idea después de discutirla a fondo, anota la entrada con el motivo completo en `Ideas Descartadas.md`, citando el número de la decisión, y registra la decisión de forma breve en `Decisiones.md`, como dice `Gestión de Decisiones.md`, enlazando a esa entrada sin repetir el argumento completo, aunque la idea nunca se haya aprobado. En ninguno de los dos archivos van ideas menores, lo que se rechazó sin mayor discusión ni las alternativas que solo propuso la IA o que se mencionaron de pasada. Si el Director aprueba otra idea en su lugar, sigue el apartado «Aprobar una idea».
+Cuando el Director descarta una idea después de discutirla a fondo, anota la entrada con el motivo completo en `Ideas Descartadas.md`, citando el número de la decisión, y registra la decisión de forma breve en `Decisiones.md`, como dice `Gestión de Decisiones.md`, enlazando a esa entrada sin repetir el argumento completo, aunque la idea nunca se haya aprobado. En ninguno de los dos archivos van ideas menores, lo que se rechazó sin mayor discusión ni las alternativas que solo propuso la IA o que se mencionaron de pasada. Si el Director aprueba otra idea en su lugar, sigue la sección «Aprobar una idea».
 
 - Si estaba en `Ideas por Decidir.md`, retira su entrada al descartarla.
 - Si estaba aprobada, retira la entrada de `Ideas Aprobadas.md` y las referencias que apuntaban a ella. Actualiza la aprobación anterior como dice `Gestión de Decisiones.md`.

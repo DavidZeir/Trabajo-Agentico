@@ -165,7 +165,7 @@ function EnlazarHabilidad({ carpeta, enlace, destino, estado }) { // Crea el enl
 }
 
 
-function ComprobarPreferencias() { // Corre Comprobar.mjs antes de cambiar nada, porque sin unas preferencias que estén bien, las habilidades no pueden empezar.
+function ComprobarPreferencias() { // Corre Comprobar.mjs antes de hacer cambios, porque sin unas preferencias que estén bien, las habilidades no pueden empezar.
 
 	const corrida = spawnSync(process.execPath, [RutaComprobarPreferencias], { encoding: 'utf8' });
 	if (corrida.status !== 0) Detener(
