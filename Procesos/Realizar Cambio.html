@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es"> <!-- Vista solo para el Director, dibujada a partir de Habilidades/realizar-cambio/Software.md y Realizar Cambio.md: las IAs no leen este archivo, salvo para volver a dibujarlo cuando cambien. -->
+<html lang="es"> <!-- Vista solo para el Director, dibujada a partir de skills/realizar-cambio/Software.md y Realizar Cambio.md: las IAs no leen este archivo, salvo para volver a dibujarlo cuando cambien. -->
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,7 +11,7 @@
 		<h1>Realizar Cambio</h1>
 		<p>Cada columna es un actor y el tiempo corre hacia abajo. Las flechas continuas son pedidos, y las punteadas, respuestas. Los recuadros punteados son ciclos que se repiten hasta cumplir su condición, o bloques que solo pasan si hace falta.</p>
 		<p>Las flechas al Verificador que dicen «completo» corren el Verificador completo, con todas las pruebas y la revisión de sus tipos. Las demás corren el Verificador ligero, que salta esa revisión, las pruebas de interfaz, las de errores ya arreglados y las pesadas, que son las pruebas que tardan más de 0,3 segundos.</p>
-		<p>Este diagrama se dibuja a partir de Habilidades/realizar-cambio/Software.md y Realizar Cambio.md: si hay diferencias en lo operativo, vale la habilidad, y en el resto, la explicación.</p>
+		<p>Este diagrama se dibuja a partir de skills/realizar-cambio/Software.md y Realizar Cambio.md: si hay diferencias en lo operativo, vale la habilidad, y en el resto, la explicación.</p>
 		<p>Muestra el área del software. Cada cambio es de una sola área, y cada área tiene sus instrucciones en su propio archivo, en la carpeta de /realizar-cambio.</p>
 		<section>
 			<h2>Cómo se hace un cambio</h2>
@@ -134,7 +134,7 @@
 				<circle class="bola-preferencia" cx="393" cy="1676" r="6"/> <!-- Segunda fila de la leyenda: lo que se ajusta en las preferencias. -->
 				<text class="texto-secundario" x="405" y="1676" dominant-baseline="central">Se ajusta en las preferencias</text>
 			</svg>
-			<p>Las bolas numeradas marcan lo que el Director ajusta en sus preferencias, en <code>Locales/Preferencias.json</code>:</p>
+			<p>Las bolas numeradas marcan lo que el Director ajusta en sus preferencias, en <code>~/.trabajo-agentico/Preferencias.json</code>:</p>
 			<ol>
 				<li>El modelo y el razonamiento de cada papel: La sesión y el Revisor de Etapa.</li>
 				<li>Aprobar el plan: Activada o desactivada. De forma predeterminada, está activada.</li>

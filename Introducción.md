@@ -6,7 +6,7 @@ Hoy, por cada tarea hay una empresa nueva que promete hacerla con IA: una para a
 
 Y hay algo más caro que la cuota: el saber de cada negocio, lo que lo hace distinto, queda dentro del producto de otro. Si esa empresa sube el precio, cambia el producto o cierra, ese saber se va con ella. Ya pasó con el ERP y con el CRM: el negocio terminaba trabajando a la medida del programa, y salirse costaba tanto que nadie se salía.
 
-Con la IA ya no hace falta amarrarse a nadie. Lo que vale es saber cómo se hace el trabajo, y eso se puede escribir: unas bases, unos procesos y unos programas, en archivos propios. Trabajo Agéntico es ese método. La configuración incluida viene lista para Claude Code y Codex, que ya funcionan con una suscripción de unos 20 dólares al mes, y el método se puede adaptar a otras herramientas que se sumen y a la IA que más convenga: otra suscripción, una API, un modelo gratis o uno que corre en su propio computador. Si mañana sale una herramienta mejor, se cambia la herramienta, y el método, las bases y lo aprendido siguen siendo suyos.
+Con la IA ya no hace falta amarrarse a nadie. Lo que vale es saber cómo se hace el trabajo, y eso se puede escribir: unas bases, unos procesos y unos programas, en archivos propios. Trabajo Agéntico es ese método. La configuración incluida viene lista para Claude Code, Codex y Antigravity (Gemini), que ya funcionan con una suscripción de unos 20 dólares al mes, y el método se puede adaptar a otras herramientas que se sumen y a la IA que más convenga: otra suscripción, una API, un modelo gratis o uno que corre en su propio computador. Si mañana sale una herramienta mejor, se cambia la herramienta, y el método, las bases y lo aprendido siguen siendo suyos.
 
 Dentro de ese método, la IA deja de ser un chat al que se le pregunta algo y se le copia la respuesta, y se pone a trabajar. Cada persona que dirige agentes es un Director: puede llevar un proyecto o un negocio completo con sus distintas áreas juntas, mientras él dirige y decide y los agentes proponen y ejecutan, desde la idea hasta la entrega.
 
@@ -21,7 +21,7 @@ Trabajo Agéntico no es una colección de habilidades ni de instrucciones suelta
 - **Otro agente que revisa el trabajo:** Con dos suscripciones puede hacerlo una IA de otra empresa para mirarlo con otros ojos, y con una sola, otro agente del mismo programa.
 - **La aprobación del Director antes de que algo salga:** Nada se publica, se envía ni se sube sin él.
 
-Para instalar Trabajo Agéntico y empezar un proyecto, ve a `Configuración.md`.
+Para instalar Trabajo Agéntico y empezar un proyecto, ve a `Configuración.md`. Se instala como un **paquete de habilidades** (plugin) directamente desde GitHub en Claude Code, Codex o Antigravity, en Windows, macOS y Linux: no modifica tus reglas globales y se actualiza o desinstala como una sola unidad. *(Si trabajas todo tu computador con el método `Configuración.md` incluye también un modo integrado opcional.)*
 
 ## Los agentes hacen el trabajo, y el Director decide cómo evoluciona la manera de trabajar
 
@@ -67,7 +67,7 @@ Por eso nació en el software, donde ya está probado en proyectos reales. Lo ap
 Trabajo Agéntico se organiza en tres piezas:
 
 - **Documentos:** Archivos `.md` con las reglas, las explicaciones de los procesos y las bases de cada proyecto, que son su fuente de verdad. Cada idea entra a las bases con la aprobación del Director (`Procesos/Incluir Idea.md`), `Pasos Pendientes.md` indica qué sigue y `Pasos Terminados.md` conserva los pasos finalizados con sus criterios de aceptación.
-- **Habilidades:** Programas escritos en español que ejecuta la IA, como `/incluir-idea`. Están en `Habilidades/`.
+- **Habilidades:** Programas escritos en español que ejecuta la IA, como `/incluir-idea`. Están en `skills/`.
 - **Programas:** Código que hace sin IA lo que no necesita criterio, como el Verificador, que comprueba el trabajo de cada proyecto. Los que sirven a todos los proyectos van en `Programas/`. En cualquier área sirven igual los scripts propios, las bibliotecas o los servidores MCP que hagan lo que haría un programa pequeño, y un proceso puede empezar como un programa, por ejemplo en TypeScript o JavaScript, que le da el esqueleto y llama a la IA solo en las partes que necesitan criterio.
 
 Lo que se hace una sola vez, en cada computador o al empezar un proyecto, está en `Configuración.md`.
@@ -98,20 +98,20 @@ Fuera del software todavía no está probado, pero su forma sirve igual para cua
 
 ## Dónde va cada cosa
 
-Cada proceso tiene su explicación en `Procesos/`: la vista de conjunto, qué hace el Director y las razones, criterios y riesgos de las decisiones. Los papeles y los términos están en el Glosario de `Locales/AGENTS.md`, para que todas las IAs los tengan siempre a la vista. Las explicaciones no dicen cómo se escribe el código ni nada propio de un proyecto. Son para el Director: ninguna IA las carga sola.
+Cada proceso tiene su explicación en `Procesos/`: la vista de conjunto, qué hace el Director y las razones, criterios y riesgos de las decisiones. Los papeles y los términos están en el Glosario del núcleo (`trabajo-agentico`), para que todas las IAs los tengan siempre a la vista. Las explicaciones no dicen cómo se escribe el código ni nada propio de un proyecto. Son para el Director: ninguna IA las carga sola.
 
 Cada explicación lleva el nombre de su habilidad principal y tiene al lado su diagrama, con el mismo nombre, como `/realizar-paso`, `Realizar Paso.md` y `Realizar Paso.html`. Cada archivo cumple una función.
 
 - **La habilidad:** Es el documento dueño de las instrucciones que sigue la IA para ejecutar el proceso (pasos, comandos, carpetas, parámetros, ciclos, techos, paradas y casos en que se detiene). Como está escrita en español claro, también es donde el Director consulta el detalle operativo cuando lo necesita.
-- **La explicación:** Es el documento dueño de la vista de conjunto y de las razones, criterios y riesgos del proceso. No repite el procedimiento de la habilidad ni de los archivos con instrucciones comunes de `Habilidades/`: cuenta en pocas palabras cómo encajan las piezas y por qué el proceso se hace así, y enlaza la habilidad para el detalle operativo.
+- **La explicación:** Es el documento dueño de la vista de conjunto y de las razones, criterios y riesgos del proceso. No repite el procedimiento de la habilidad ni de los archivos con instrucciones comunes de `Comunes/`: cuenta en pocas palabras cómo encajan las piezas y por qué el proceso se hace así, y enlaza la habilidad para el detalle operativo.
 - **El diagrama:** Representa el proceso completo para el Director, dibujado a partir de la habilidad (secuencia, actores, ciclos, techos y paradas) y la explicación (contexto y lo que hace el Director fuera de la habilidad). Si hay diferencias en lo operativo, vale la habilidad. En el resto, vale la explicación. Las IAs no lo leen, salvo para volver a dibujarlo.
 
 Cada lugar lo tiene a la vista alguien distinto:
 
-- **`Locales/AGENTS.md`:** Lo cargan todas las sesiones.
-- **`Habilidades/Revisores.md` y el archivo de revisión del área (como `Habilidades/Revisar Software.md`):** Los recibe cada revisor en su revisión.
+- **El núcleo (`trabajo-agentico`):** Lo cargan las sesiones que trabajan con el método.
+- **`Comunes/Revisores.md` y el archivo de revisión del área (como `Comunes/Revisar Software.md`):** Los recibe cada revisor en su revisión.
 - **Cada habilidad:** La lee solo la IA que la usa, en ese momento.
-- **Los archivos comunes de `Habilidades/`:** Los lee solo la IA que llega a ellos desde una habilidad, en el paso donde los necesita.
+- **Los archivos comunes de `Comunes/`:** Los lee solo la IA que llega a ellos desde una habilidad, en el paso donde los necesita.
 - **Las explicaciones, sus diagramas, `Configuración.md` e `Introducción.md`:** Son para lectura del Director, ninguna IA los carga por su cuenta.
 
 ## Hacia dónde va

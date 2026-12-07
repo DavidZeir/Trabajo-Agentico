@@ -1,0 +1,11 @@
+{
+	"name": "trabajo-agentico",
+	"version": "1.1.0",
+	"description": "Método abierto para dirigir proyectos y negocios con agentes de IA en archivos propios, comprobaciones sin IA y revisión independiente.",
+	"author": {
+		"name": "DavidZeir"
+	},
+	"homepage": "https://github.com/DavidZeir/Trabajo-Agentico",
+	"repository": "https://github.com/DavidZeir/Trabajo-Agentico",
+	"license": "AGPL-3.0"
+}

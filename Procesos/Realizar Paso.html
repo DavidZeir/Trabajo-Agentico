@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es"> <!-- Vista solo para el Director, dibujada a partir de Habilidades/realizar-paso/Software.md y Realizar Paso.md: las IAs no leen este archivo, salvo para volver a dibujarlo cuando cambien. -->
+<html lang="es"> <!-- Vista solo para el Director, dibujada a partir de skills/realizar-paso/Software.md y Realizar Paso.md: las IAs no leen este archivo, salvo para volver a dibujarlo cuando cambien. -->
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
@@ -25,7 +25,7 @@
 		<h1>Realizar Paso</h1>
 		<p>Cada columna es un actor y el tiempo corre hacia abajo. Las flechas continuas son pedidos, y las punteadas, respuestas. Los recuadros punteados son ciclos que se repiten hasta cumplir su condición, o bloques que solo pasan si hace falta.</p>
 		<p>Las flechas al Verificador que dicen «completo» corren el Verificador completo, con todas las pruebas y la revisión de sus tipos. Las demás corren el Verificador ligero, que salta esa revisión, las pruebas de interfaz, las de errores ya arreglados y las pesadas, que son las pruebas que tardan más de 0,3 segundos. En el primer paso con código de un proyecto o subproyecto, cada flecha al Verificador se omite mientras todavía no exista en la copia correspondiente.</p>
-		<p>Este diagrama se dibuja a partir de Habilidades/realizar-paso/Software.md y Realizar Paso.md: si hay diferencias en lo operativo, vale la habilidad, y en el resto, la explicación.</p>
+		<p>Este diagrama se dibuja a partir de skills/realizar-paso/Software.md y Realizar Paso.md: si hay diferencias en lo operativo, vale la habilidad, y en el resto, la explicación.</p>
 		<p>Muestra el área del software. Cada paso es de una sola área, y cada área tiene sus instrucciones en su propio archivo, en la carpeta de /realizar-paso.</p>
 		<section>
 			<h2>Cómo se realiza un paso</h2>
@@ -303,7 +303,7 @@
 				<rect class="caja caja-director caja-desactivada" x="444" y="4208" width="12" height="12" rx="2"/>
 				<text class="texto-secundario" x="462" y="4214" dominant-baseline="central">Parada desactivada de forma predeterminada</text>
 			</svg>
-			<p>Las bolas numeradas marcan lo que el Director ajusta en sus preferencias, en <code>Locales/Preferencias.json</code>, y los recuadros punteados, las paradas desactivadas de forma predeterminada:</p>
+			<p>Las bolas numeradas marcan lo que el Director ajusta en sus preferencias, en <code>~/.trabajo-agentico/Preferencias.json</code>, y los recuadros punteados, las paradas desactivadas de forma predeterminada:</p>
 			<ol>
 				<li>El modelo y el razonamiento de cada papel: El Líder, el Implementador, el Revisor de Etapa y el Revisor Principal. Los dos revisores vienen de la otra empresa, y con una sola suscripción pueden ser del mismo programa.</li>
 				<li>Aprobar el plan: Activada o desactivada. De forma predeterminada, está activada.</li>

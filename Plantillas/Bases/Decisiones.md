@@ -10,4 +10,4 @@ Las decisiones van bajo un título con la fecha del día en que se tomaron (`## 
 
 Una decisión que cambia otra lo dice, como en «Reemplaza D-n», y la original queda marcada, como en *[Reemplazada por D-n]*.
 
-Las reglas para escribir, numerar, corregir y cambiar una decisión están en `<Trabajo Agéntico>/Habilidades/Gestión de Decisiones.md`.
+Las reglas para escribir, numerar, corregir y cambiar una decisión están en el archivo común «Gestión de Decisiones» de Trabajo Agéntico.

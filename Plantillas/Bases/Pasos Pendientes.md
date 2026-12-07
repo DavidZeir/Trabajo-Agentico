@@ -28,4 +28,4 @@ Si un criterio se cumple mientras el paso sigue abierto, como cuando otro espera
   **Cumplido el AAAA-MM-DD:** Lo comprobó la IA: [cómo lo comprobó].
 ```
 
-Las reglas para resolver lo que falta definir, marcar los criterios y cerrar un paso están en `<Trabajo Agéntico>/Habilidades/Gestión de Pasos.md`.
+Las reglas para resolver lo que falta definir, marcar los criterios y cerrar un paso están en el archivo común «Gestión de Pasos» de Trabajo Agéntico.

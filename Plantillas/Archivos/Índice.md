@@ -23,4 +23,4 @@ Una carpeta de aquí puede ser un enlace a una carpeta compartida en un servicio
 
 Un cambio o un borrado en una carpeta enlazada se sincroniza a cada persona que la comparte, y git no lo puede deshacer.
 
-Cómo se crea y se quita un enlace, en cada computador, está en «Las carpetas compartidas de Archivos», en `<Trabajo Agéntico>/Configuración.md`.
+Cómo se crea y se quita un enlace, en cada computador, está en «Las carpetas compartidas de Archivos», en `Configuración.md` de Trabajo Agéntico.

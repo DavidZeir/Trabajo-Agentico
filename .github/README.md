@@ -40,8 +40,9 @@ Imagina que quieres agregar un buscador a tu tienda en línea:
 | Instalar el método y arrancar tu primer proyecto             | [Configuración](../Configuración.md)                       |
 | Conocer la filosofía completa y cómo está armado por dentro  | [Introducción al método](../Introducción.md)               |
 | Ver los procesos paso a paso con sus diagramas               | [Procesos](../Procesos/)                                   |
-| Explorar las instrucciones en español que siguen los agentes | [Habilidades](../Habilidades/Índice.md)                    |
+| Explorar las instrucciones en español que siguen los agentes | [Habilidades](../Comunes/Índice.md)                    |
 | Leer hábitos útiles para dirigir agentes en el día a día     | [Prácticas del Director](../Prácticas%20del%20Director.md) |
+| Consultar las fuentes que sirvieron para construir el método | [Fuentes consultadas](../Fuentes.md)                       |
 
 ---
 

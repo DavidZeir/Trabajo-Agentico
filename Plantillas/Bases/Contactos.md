@@ -4,7 +4,7 @@
 
 Las personas que trabajan en el proyecto y los contactos de afuera, con sus datos de trabajo.
 
-Las reglas para llenar y usar este documento están en `<Trabajo Agéntico>/Habilidades/Gestión de Contactos.md`.
+Las reglas para llenar y usar este documento están en el archivo común «Gestión de Contactos» de Trabajo Agéntico.
 
 ## Las personas del proyecto
 

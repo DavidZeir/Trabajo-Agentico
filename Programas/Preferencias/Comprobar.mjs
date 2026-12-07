@@ -1,4 +1,5 @@
-import fs from 'node:fs'; // Comprueba Locales/Preferencias.json (cuyas claves están detalladas en Locales/Índice.md) contra sus reglas y Modelos.json. Lo corren Instalar.mjs y las habilidades al empezar. Si algo está mal, lo dice todo y sale con el código 1. Si recibe el modelo y el razonamiento de la sesión, también comprueba que sean los que las preferencias le piden al Líder, y si no, sale con el código 2.
+import fs from 'node:fs'; // Comprueba las preferencias del Director contra sus reglas y Modelos.json. Sin bandera lee ~/.trabajo-agentico/Preferencias.json (modo paquete de habilidades), con --integrado lee Locales/Preferencias.json y con --archivo prueba otra copia. Si algo está mal, sale con el código 1. Si la sesión no coincide con lo pedido, sale con el código 2.
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -11,13 +12,14 @@ const PapelesConPrograma = ['RevisorEtapa', 'RevisorPrincipal']; // Los revisore
 const Paradas = ['RevisarPruebas', 'AprobarPlan', 'RevisarCadaEtapa', 'AprobarAntesDeSubir']; // Las paradas del Director en el flujo. Todas se pueden apagar, salvo la de antes de subir.
 const VueltasMáximas = ['RevisorPlan', 'RevisorPruebas', 'RevisorEtapa', 'RevisorPuerta', 'RevisorFinal', 'RevisarYCorregir']; // Los revisores con vueltas máximas: cuántas veces vuelve a revisar cada uno mientras siga encontrando algo bloqueante. El Revisor de Etapa es el mismo en un paso y en un cambio, y RevisarYCorregir es el techo de la habilidad del mismo nombre.
 const Argumentos = LeerArgumentos(process.argv.slice(2));
-const RutaPreferencias = Argumentos.archivo ?? path.join(Raíz, 'Locales', 'Preferencias.json'); // --archivo sirve para probar el programa con otra copia.
+const RutaPreferencias = Argumentos.archivo ??
+	(Argumentos.integrado ? path.join(Raíz, 'Locales', 'Preferencias.json') : path.join(os.homedir(), '.trabajo-agentico', 'Preferencias.json')); // Por defecto lee ~/.trabajo-agentico/Preferencias.json (paquete de habilidades). --integrado lee Locales/Preferencias.json y --archivo sirve para probar otra copia.
 const Errores = []; // Todo lo que está mal, para decirlo de una vez y no de a uno por corrida.
 
-if (!fs.existsSync(RutaPreferencias)) Detener('Faltan las preferencias:',
-	[`No existe ${RutaPreferencias}. Créalo copiando la plantilla de Plantillas/ que aplica a tus suscripciones, como dice Configuración.md.`], 1);
-
-const Preferencias = LeerJson(RutaPreferencias, 'Las preferencias tienen problemas:');
+const MensajeSiFaltanPreferencias = Argumentos.archivo !== undefined
+	? `No existe ${RutaPreferencias}. Comprueba la ruta pasada con --archivo o crea esa copia de prueba.`
+	: `No existe ${RutaPreferencias}. ${Argumentos.integrado ? 'Créalo copiando la plantilla de Plantillas/ que aplica a tus suscripciones, como dice Configuración.md.' : 'Activa /trabajo-agentico (o $trabajo-agentico:trabajo-agentico / /skills en Codex) para crearlo de forma guiada desde las plantillas del paquete.'}`;
+const Preferencias = LeerJson(RutaPreferencias, 'Las preferencias tienen problemas:', MensajeSiFaltanPreferencias); // Lee directo sin existsSync previo para distinguir ENOENT (archivo ausente) de EACCES/EPERM (sin permiso en la carpeta o archivo).
 if (ComprobarClaves(Preferencias, ['Modelos', 'Paradas', 'VueltasMáximas', 'PruebasGemelas', 'LíneasParaEtapaPropia',
 	'SugerirMcpDiseño', 'ConocimientosDirector'], 'el archivo')) {
 
@@ -34,32 +36,55 @@ if (ComprobarClaves(Preferencias, ['Modelos', 'Paradas', 'VueltasMáximas', 'Pru
 }
 if (Errores.length > 0) Detener('Las preferencias tienen problemas:', Errores, 1);
 if (Argumentos.modelo !== undefined) ComprobarSesión(Argumentos.modelo, Argumentos.razonamiento);
+if (Argumentos.programa !== undefined) ComprobarProgramaDeSesión(Argumentos.programa);
 console.log(Resumen());
 
 
-function LeerArgumentos(argumentos) { // Lee --archivo, --modelo y --razonamiento, cada uno seguido de su valor. El modelo y el razonamiento son los de la sesión del Líder, y van juntos.
+function LeerArgumentos(argumentos) { // Lee --integrado (sin valor) y --archivo, --modelo, --razonamiento y --programa (cada uno seguido de su valor). --modelo puede ir con o sin --razonamiento, --programa no se mezcla con ellos y --integrado no se mezcla con --archivo.
 
-	const leídos = {};
-	for (let i = 0; i < argumentos.length; i += 2) {
+	const leídos = { integrado: false };
+	for (let i = 0; i < argumentos.length; i++) {
 
-		const nombre = argumentos[i].startsWith('--') ? argumentos[i].slice(2) : null; // Sin los dos guiones, o null si no los tiene.
-		const valor = argumentos[i + 1];
-		if (!['archivo', 'modelo', 'razonamiento'].includes(nombre) || valor === undefined) Detener('No entendí cómo me llamaron:',
-			[`${argumentos[i]} no se conoce o le falta su valor. Se usa con --modelo y --razonamiento, y si se prueba otra copia, con --archivo.`], 1);
-		leídos[nombre] = valor;
+		if (argumentos[i] === '--integrado') {
+			leídos.integrado = true;
+		} else {
+
+			const nombre = argumentos[i].startsWith('--') ? argumentos[i].slice(2) : null; // Sin los dos guiones, o null si no los tiene.
+			const valor = argumentos[++i];
+			if (!['archivo', 'modelo', 'razonamiento', 'programa'].includes(nombre) || valor === undefined) Detener('No entendí cómo me llamaron:',
+				[`${argumentos[i - 1]} no se conoce o le falta su valor. Se usa con --modelo (y opcionalmente --razonamiento) o solo --programa, opcionalmente --integrado, y si se prueba otra copia, --archivo.`], 1);
+			leídos[nombre] = valor;
+
+		}
 
 	}
-	if ((leídos.modelo === undefined) !== (leídos.razonamiento === undefined)) Detener('No entendí cómo me llamaron:',
-		['--modelo y --razonamiento van juntos: son el modelo y el razonamiento de la sesión del Líder.'], 1);
+	if (leídos.integrado && leídos.archivo !== undefined) Detener('No entendí cómo me llamaron:',
+		['No mezcles --integrado con --archivo: cada uno elige un archivo de preferencias distinto.'], 1);
+	if (leídos.razonamiento !== undefined && leídos.modelo === undefined) Detener('No entendí cómo me llamaron:',
+		['--razonamiento requiere --modelo: no se puede comprobar el razonamiento sin saber el modelo de la sesión.'], 1);
+	if (leídos.programa !== undefined && leídos.modelo !== undefined) Detener('No entendí cómo me llamaron:',
+		['No mezcles --programa con --modelo ni --razonamiento: usa --modelo cuando conoces el modelo, o solo --programa cuando tu herramienta no lo expone.'], 1);
 	return leídos;
 
 }
 
 
-function LeerJson(ruta, título) { // Lee el archivo como JSON, sea Modelos.json o las preferencias. Si no es un JSON válido, se detiene con el título de su archivo y el mensaje de JSON.parse, que dice dónde está la falla.
+function LeerJson(ruta, título, mensajeSiFalta = null) { // Lee el archivo como JSON, sea Modelos.json o las preferencias. Distingue archivo ausente (ENOENT) de falta de permisos de lectura (EACCES/EPERM) y de un JSON inválido.
 
+	let texto;
 	try {
-		return JSON.parse(fs.readFileSync(ruta, 'utf8'));
+		texto = fs.readFileSync(ruta, 'utf8');
+	} catch (error) {
+
+		if (error.code === 'ENOENT' && mensajeSiFalta !== null) Detener('Faltan las preferencias:', [mensajeSiFalta], 1);
+		const motivo = error.code === 'EACCES' || error.code === 'EPERM'
+			? `No hay permisos para leer ${ruta} (${error.code}).`
+			: `No se pudo leer ${ruta}: ${error.message}`;
+		Detener(título, [motivo], 1);
+
+	}
+	try {
+		return JSON.parse(texto);
 	} catch (error) {
 		Detener(título, [`${ruta} no es un JSON válido: ${error.message}`], 1);
 	}
@@ -89,13 +114,14 @@ function ComprobarModelos(modelos) { // Comprueba la sección de cada programa: 
 
 	const esObjeto = typeof modelos === 'object' && modelos !== null && !Array.isArray(modelos);
 	const programas = esObjeto ? Object.keys(modelos) : [];
+	const nombres = Object.keys(Programas);
 	if (programas.length === 0) Errores.push(
-		`En Modelos tiene que haber al menos una sección, de ${Object.keys(Programas).join(' o de ')}.`);
+		`En Modelos tiene que haber al menos una sección, de ${UnirLista(nombres, 'o')}.`);
 	for (const programa of programas) {
 
 		if (!Object.hasOwn(Programas, programa)) {
 			Errores.push(
-				`En Modelos sobra ${programa}, porque solo puede haber secciones de ${Object.keys(Programas).join(' y de ')}.`);
+				`En Modelos sobra ${programa}, porque solo puede haber secciones de ${UnirLista(nombres, 'y')}.`);
 		} else if (ComprobarClaves(modelos[programa], Papeles, `Modelos.${programa}`)) {
 			for (const papel of Papeles.filter(p => p in modelos[programa])) ComprobarPapel(programa, papel, modelos[programa][papel]);
 		}
@@ -115,7 +141,7 @@ function ComprobarPapel(programa, papel, valor) { // Comprueba un papel. Los rev
 		const delPrograma = conPrograma ? valor.Programa : programa;
 		if (typeof delPrograma !== 'string' || !Object.hasOwn(Programas, delPrograma)) { // Sin el tipo, una lista como ['Claude'] pasaría, porque se vuelve texto al buscarla, y sin hasOwn también pasaría un nombre heredado, como toString.
 			Errores.push( // El valor va con JSON.stringify para que se vea como está en el archivo: una lista con sus corchetes, como ['Claude'], y un texto con sus comillas y sus espacios.
-				`En ${dónde}, el programa ${JSON.stringify(delPrograma)} no se conoce, porque tiene que ser ${Object.keys(Programas).join(' o ')}.`);
+				`En ${dónde}, el programa ${JSON.stringify(delPrograma)} no se conoce, porque tiene que ser ${UnirLista(Object.keys(Programas), 'o')}.`);
 		} else {
 			ComprobarModelo(delPrograma, valor.Modelo, valor.Razonamiento, dónde);
 		}
@@ -125,13 +151,15 @@ function ComprobarPapel(programa, papel, valor) { // Comprueba un papel. Los rev
 }
 
 
-function ComprobarModelo(programa, familia, razonamiento, dónde) { // Comprueba que la familia sea una de las del programa en Modelos.json y que ese razonamiento sea de los que Trabajo Agéntico acepta en el programa.
+function ComprobarModelo(programa, familia, razonamiento, dónde) { // Comprueba que la familia sea una de las del programa en Modelos.json y que ese razonamiento sea de los que Trabajo Agéntico acepta en el programa o en esa familia si tiene su propia lista.
 
-	const { Familias: familias, Razonamientos: razonamientos } = Programas[programa];
-	if (typeof familia !== 'string' || !Object.hasOwn(familias, familia)) Errores.push( // Sin el tipo, una lista como ['opus'] pasaría, porque se vuelve texto al buscarla, y sin hasOwn también pasaría un nombre heredado, como toString. Los valores van con JSON.stringify, como en ComprobarPapel, para que se vea un espacio de más o una lista donde va un texto.
+	const { Familias: familias, Razonamientos: razonamientosGenerales, RazonamientosPorFamilia: porFamilia } = Programas[programa];
+	const familiaVálida = typeof familia === 'string' && Object.hasOwn(familias, familia);
+	if (!familiaVálida) Errores.push( // Sin el tipo, una lista como ['opus'] pasaría, porque se vuelve texto al buscarla, y sin hasOwn también pasaría un nombre heredado, como toString. Los valores van con JSON.stringify, como en ComprobarPapel, para que se vea un espacio de más o una lista donde va un texto.
 		`En ${dónde}, el modelo ${JSON.stringify(familia)} no es una familia de ${programa}: tiene que ser ${Object.keys(familias).join(', ')}, y su nombre exacto lo pone Programas/Preferencias/Modelos.json.`);
+	const razonamientos = familiaVálida && porFamilia && Object.hasOwn(porFamilia, familia) ? porFamilia[familia] : razonamientosGenerales;
 	if (!razonamientos.includes(razonamiento)) Errores.push(
-		`En ${dónde}, el razonamiento ${JSON.stringify(razonamiento)} no es de los que Trabajo Agéntico acepta en ${programa}: tiene que ser ${razonamientos.join(', ')}.`);
+		`En ${dónde}, el razonamiento ${JSON.stringify(razonamiento)} no es válido para ${familiaVálida ? `${programa} (${familia})` : programa}: tiene que ser ${razonamientos.join(', ')}.`);
 
 }
 
@@ -197,25 +225,73 @@ function ComprobarConocimientosDirector(conocimientos) { // Comprueba que las á
 }
 
 
-function ComprobarSesión(modelo, razonamiento) { // Comprueba que la sesión que lidera sea la que piden las preferencias: la versión de hoy de la familia del Líder, según Modelos.json, con su razonamiento. Si no, sale con el código 2, para que la habilidad le ofrezca al Director cambiar el modelo o el razonamiento en la ventana de su programa, o cambiar las preferencias.
+function ComprobarSesión(modelo, razonamiento) { // Comprueba que la sesión que lidera sea la que piden las preferencias: la versión de hoy de la familia del Líder, según Modelos.json, y su razonamiento si se conoce. También reconoce en Antigravity identificadores con el razonamiento al final, como gemini-4-neon-high de agy models. Si no, sale con el código 2.
 
-	const programa = Object.keys(Programas).find(nombre => Object.values(Programas[nombre].Familias).includes(modelo)); // El programa que tiene ese modelo entre sus versiones de hoy. Una versión vieja no la tiene ninguno, y tampoco puede ser la que piden.
-	const líder = programa === undefined ? undefined : Preferencias.Modelos[programa]?.Líder;
+	const resuelto = ResolverModeloDeSesión(modelo);
 	const título = 'La sesión no es la que piden las preferencias:';
-	if (programa === undefined) {
+	if (resuelto === null) {
 
 		const pedidos = Object.entries(Preferencias.Modelos).map(([nombre, papeles]) => // Lo que piden para el Líder en cada sección, para que el Director sepa qué escoger en la ventana de su programa.
 			`${Describir(nombre, papeles.Líder)} en ${nombre}`);
 		Detener(título,
 			[`El modelo ${modelo} no es la versión de hoy de ninguna familia de Programas/Preferencias/Modelos.json. Pasa el nombre completo del modelo, y si es una versión más nueva, actualiza Modelos.json. Las preferencias le piden al Líder ${pedidos.join(', o ')}.`], 2);
 
-	} else if (líder === undefined) {
+	} else if (resuelto.nivel !== null && razonamiento !== undefined && resuelto.nivel !== razonamiento) {
 		Detener(título,
-			[`La sesión es de ${programa}, y Locales/Preferencias.json no tiene su sección. Abre un programa que sí la tenga, o agrégale su sección a las preferencias.`], 2);
-	} else if (Programas[programa].Familias[líder.Modelo] !== modelo || líder.Razonamiento !== razonamiento) {
-		Detener(título,
-			[`La sesión es ${modelo} con ${razonamiento}, y las preferencias le piden al Líder ${Describir(programa, líder)}. Cambia el modelo o el razonamiento en la ventana de ${programa}, o cambia Locales/Preferencias.json.`], 2);
+			[`El identificador ${modelo} indica razonamiento ${resuelto.nivel}, pero se pasó --razonamiento ${razonamiento}.`], 2);
+	} else {
+
+		const { programa, modeloBase, nivel } = resuelto;
+		const razonamientoEfectivo = razonamiento ?? nivel; // Si el identificador trae sufijo de esfuerzo (como gemini-4-neon-high), también sirve para validar el razonamiento aunque falte --razonamiento.
+		const líder = Preferencias.Modelos[programa]?.Líder;
+		if (líder === undefined) {
+			Detener(título,
+				[`La sesión es de ${programa}, y ${RutaPreferencias} no tiene su sección. Abre un programa que sí la tenga, o agrégale su sección a las preferencias.`], 2);
+		} else if (Programas[programa].Familias[líder.Modelo] !== modeloBase ||
+			(razonamientoEfectivo !== null && razonamientoEfectivo !== undefined && líder.Razonamiento !== razonamientoEfectivo)) {
+			const sesiónTexto = razonamientoEfectivo ? `${modeloBase} con ${razonamientoEfectivo}` : modeloBase;
+			Detener(título,
+				[`La sesión es ${sesiónTexto}, y las preferencias le piden al Líder ${Describir(programa, líder)}. Cambia el modelo o el razonamiento en la ventana de ${programa}, o cambia ${RutaPreferencias}.`], 2);
+		}
+
 	}
+
+}
+
+
+function ComprobarProgramaDeSesión(programa) { // Comprueba que el programa de la sesión exista en Modelos.json y tenga su sección en Preferencias.json, para los clientes que no exponen su modelo ni su razonamiento.
+
+	const título = 'La sesión no es la que piden las preferencias:';
+	if (!Object.hasOwn(Programas, programa)) {
+		Detener(título, [`El programa ${programa} no se conoce: tiene que ser ${UnirLista(Object.keys(Programas), 'o')}.`], 1);
+	} else if (Preferencias.Modelos[programa] === undefined) {
+		Detener(título,
+			[`La sesión es de ${programa}, y ${RutaPreferencias} no tiene su sección. Abre un programa que sí la tenga, o agrégale su sección a las preferencias.`], 2);
+	}
+
+}
+
+
+function ResolverModeloDeSesión(modelo) { // Busca el programa y modelo base que corresponden a un identificador exacto (como gemini-4-neon) o, solo en Antigravity, a una variante con sufijo de razonamiento publicada por agy models (como gemini-4-neon-high).
+
+	for (const [programa, datos] of Object.entries(Programas)) {
+
+		for (const [familia, nombreBase] of Object.entries(datos.Familias)) {
+
+			if (modelo === nombreBase) return { programa, modeloBase: nombreBase, nivel: null };
+			if (programa === 'Antigravity') {
+
+				const niveles = datos.RazonamientosPorFamilia?.[familia] ?? datos.Razonamientos;
+				for (const nivel of niveles) {
+					if (modelo === `${nombreBase}-${nivel}`) return { programa, modeloBase: nombreBase, nivel };
+				}
+
+			}
+
+		}
+
+	}
+	return null;
 
 }
 
@@ -223,8 +299,20 @@ function ComprobarSesión(modelo, razonamiento) { // Comprueba que la sesión qu
 function Resumen() { // Lo que dicen las preferencias, en pocas líneas, para que la habilidad lo tenga a la vista sin volver a leer el archivo.
 
 	const líneas = ['Las preferencias están bien.'];
-	if (Argumentos.modelo !== undefined) líneas.push(
-		`La sesión, ${Argumentos.modelo} con ${Argumentos.razonamiento}, es la que piden para el Líder.`);
+	const versión = LeerVersiónDelPaquete();
+	if (versión !== null) líneas.push(`Versión del paquete: ${versión}.`);
+	líneas.push(`Preferencias: ${RutaPreferencias}.`);
+	if (Argumentos.modelo !== undefined) {
+
+		const resuelto = ResolverModeloDeSesión(Argumentos.modelo);
+		const razonamientoConfirmado = Argumentos.razonamiento ?? resuelto?.nivel ?? null;
+		if (razonamientoConfirmado !== null) {
+			líneas.push(`La sesión, ${Argumentos.modelo} con ${razonamientoConfirmado}, es la que piden para el Líder.`);
+		} else {
+			líneas.push(`La sesión, ${Argumentos.modelo}, coincide en modelo con el Líder (el razonamiento de la sesión no estaba disponible).`);
+		}
+
+	}
 	for (const [programa, papeles] of Object.entries(Preferencias.Modelos)) {
 
 		const { Líder: líder, Implementador: implementador, RevisorEtapa: revisorEtapa, RevisorPrincipal: revisorPrincipal } = papeles;
@@ -245,7 +333,7 @@ function Resumen() { // Lo que dicen las preferencias, en pocas líneas, para qu
 	const áreas = Preferencias.ConocimientosDirector.length > 0 ? Preferencias.ConocimientosDirector.join(', ') : 'ninguna'; // Muestra las áreas configuradas o 'ninguna' si la lista está vacía.
 	líneas.push(`Conocimientos del Director: ${áreas}.`);
 	líneas.push(
-		'Ojo: el razonamiento se comprueba por programa y no por modelo. Si un modelo no tiene ese nivel, su programa puede usar uno menor.');
+		'Ojo: el razonamiento se comprueba por programa, salvo en las familias que restringen sus niveles en Modelos.json (como carbon en Antigravity). Si otro modelo no tiene ese nivel, su programa puede usar uno menor.');
 	return líneas.join('\n');
 
 }
@@ -253,6 +341,25 @@ function Resumen() { // Lo que dicen las preferencias, en pocas líneas, para qu
 
 function Describir(programa, papel) { // La familia de un papel con su nombre exacto de hoy y su razonamiento, como opus (claude-opus-5-5) con xhigh. El nombre exacto es el que se usa con Codex, que no entiende la familia, y al llamar a los revisores por la terminal.
 	return `${papel.Modelo} (${Programas[programa].Familias[papel.Modelo]}) con ${papel.Razonamiento}`;
+}
+
+
+function LeerVersiónDelPaquete() { // Devuelve la versión del plugin.json si Comprobar.mjs corre dentro del paquete de habilidades, o null en modo integrado.
+
+	const manifiesto = path.join(Raíz, 'plugin.json');
+	if (!fs.existsSync(manifiesto)) return null;
+	try {
+		const datos = JSON.parse(fs.readFileSync(manifiesto, 'utf8'));
+		return typeof datos?.version === 'string' ? datos.version : null;
+	} catch {
+		return null;
+	}
+
+}
+
+
+function UnirLista(elementos, conjunción) { // Une una lista en español natural, como "Claude, Codex o Antigravity".
+	return elementos.length <= 1 ? (elementos[0] ?? '') : `${elementos.slice(0, -1).join(', ')} ${conjunción} ${elementos.at(-1)}`;
 }
 
 

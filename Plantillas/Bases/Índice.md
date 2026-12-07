@@ -1,4 +1,4 @@
-> **Aviso para la IA:** Esta plantilla está sin llenar. Lo que va entre corchetes dobles se llena con el Director, como dice `<Trabajo Agéntico>/Habilidades/Llenar las Plantillas.md`. Cuando no quede ninguno, borra este aviso.
+> **Aviso para la IA:** Esta plantilla está sin llenar. Lo que va entre corchetes dobles se llena con el Director, como dice el archivo común «Llenar las Plantillas» de Trabajo Agéntico. Cuando no quede ninguno, borra este aviso.
 
 # [[Nombre del proyecto. Lo decide el Director.]]
 

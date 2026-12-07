@@ -1,8 +1,8 @@
 ## Trabajo Agéntico
 
-> **Aviso para la IA:** Esta plantilla está sin llenar. Lo que va entre corchetes dobles se llena con el Director, como dice `<Trabajo Agéntico>/Habilidades/Llenar las Plantillas.md`. Cuando no quede ninguno, borra este aviso.
+> **Aviso para la IA:** Esta plantilla está sin llenar. Lo que va entre corchetes dobles se llena con el Director, como dice el archivo común «Llenar las Plantillas» de Trabajo Agéntico. Cuando no quede ninguno, borra este aviso.
 
-Este proyecto se desarrolla con el flujo de Trabajo Agéntico. Las bases están en la carpeta `Bases`, en la raíz del proyecto, y su `Índice.md` dice dónde está cada tema. La carpeta `Historial/` es el historial de los pasos y los cambios, y no es la fuente de verdad, que son las `Bases` y el trabajo. No la leas ni busques en ella, salvo la carpeta del paso o del cambio en que estás trabajando. Si crees que el historial te sirve, por ejemplo para saber por qué se hizo algo que no explican ni las `Bases` ni el trabajo, pídeme permiso.
+Este proyecto se desarrolla con el flujo de Trabajo Agéntico. Si la sesión todavía no cargó las reglas globales de Trabajo Agéntico (por ejemplo al usar el paquete de habilidades o tras una compactación), lee primero el núcleo desde la habilidad `trabajo-agentico` instalada; tras una compactación, vuelve a leer también la habilidad en curso, su archivo de área y las preferencias si aplica. Las bases están en la carpeta `Bases`, en la raíz del proyecto, y su `Índice.md` dice dónde está cada tema. La carpeta `Historial/` es el historial de los pasos y los cambios, y no es la fuente de verdad, que son las `Bases` y el trabajo. No la leas ni busques en ella, salvo la carpeta del paso o del cambio en que estás trabajando. Si crees que el historial te sirve, por ejemplo para saber por qué se hizo algo que no explican ni las `Bases` ni el trabajo, pídeme permiso.
 
 No guardes en la memoria de tu programa decisiones, reglas ni detalles del proyecto (eso va en `Bases` o en los archivos del proyecto). Si alguna memoria de tu programa contradice a `Bases`, siempre manda `Bases`.
 
@@ -10,9 +10,9 @@ La carpeta `Archivos/` tiene lo del proyecto que no va en git: mis notas, refere
 
 Si el proyecto tiene código, su Verificador ligero se corre con `npm run verificador ligero`, el completo, con `npm run verificador completo`, y la aplicación se inicia con `npm run iniciar`, en la raíz, o en el subproyecto que tocas. Antes de trabajar en un subproyecto, lee su `AGENTS.md`, si tiene.
 
-Si te pido una habilidad y no la tienes, no la improvises: avísame, porque es posible que en este equipo falte configurar las habilidades de Trabajo Agéntico, como explica su `Habilidades/Índice.md`.
+Si te pido una habilidad y no la tienes, no la improvises: avísame, porque es posible que en este equipo falte configurar las habilidades de Trabajo Agéntico, como explica `Configuración.md` de Trabajo Agéntico.
 
-Si te pido cambiar código en una conversación normal, sin que esté corriendo otra habilidad, sigue la habilidad `realizar-ajuste` (`<Trabajo Agéntico>/Habilidades/realizar-ajuste/SKILL.md`) de manera implícita.
+Si te pido cambiar código en una conversación normal, sin que esté corriendo otra habilidad, sigue la habilidad `realizar-ajuste` instalada de manera implícita.
 
 ### Subproyectos
 

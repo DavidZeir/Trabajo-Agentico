@@ -1,6 +1,6 @@
 # Justificación
 
-> **Aviso para la IA:** Esta plantilla está sin llenar. Lo que va entre corchetes dobles se llena con el Director, como dice `<Trabajo Agéntico>/Habilidades/Llenar las Plantillas.md`. Cuando no quede ninguno, borra este aviso.
+> **Aviso para la IA:** Esta plantilla está sin llenar. Lo que va entre corchetes dobles se llena con el Director, como dice el archivo común «Llenar las Plantillas» de Trabajo Agéntico. Cuando no quede ninguno, borra este aviso.
 
 Para qué existe el proyecto, y por qué se hace así. Más adelante pueden ir otras secciones, como los riesgos que se tuvieron en cuenta o lo que el proyecto deja por fuera a propósito, y por qué.
 

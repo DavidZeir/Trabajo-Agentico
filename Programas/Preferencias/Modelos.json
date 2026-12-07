@@ -16,5 +16,16 @@
 			"astra": "gpt-6.2-astra"
 		},
 		"Razonamientos": ["low", "medium", "high", "xhigh", "max"]
+	},
+	"Antigravity": {
+		"Familias": {
+			"hydrogen": "gemini-4-hydrogen",
+			"carbon": "gemini-4-carbon",
+			"neon": "gemini-4-neon"
+		},
+		"Razonamientos": ["low", "medium", "high", "xhigh"],
+		"RazonamientosPorFamilia": {
+			"carbon": ["low", "medium", "high"]
+		}
 	}
 }

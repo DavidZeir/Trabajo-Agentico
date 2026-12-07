@@ -10,4 +10,4 @@ El Director decide por separado cuánto conservar de la marca y cuánto arriesga
 
 La página elegida queda como muestra y su composición se recoge en «Dirección visual» de `Diseño.md`. El Director también decide qué cambios son de toda la marca, porque un color elegido para la web podría afectar a la aplicación y al manual. Llevar la propuesta al sitio queda como idea aprobada para convertirla en pasos.
 
-[Ver el diagrama](Explorar%20Dise%C3%B1o%20Web.html) · [Consultar la habilidad](../Habilidades/explorar-diseno-web/SKILL.md) · [Consultar las rondas de diseño](../Habilidades/Rondas%20de%20Dise%C3%B1o.md)
+[Ver el diagrama](Explorar%20Dise%C3%B1o%20Web.html) · [Consultar la habilidad](../skills/explorar-diseno-web/SKILL.md) · [Consultar las rondas de diseño](../Comunes/Rondas%20de%20Dise%C3%B1o.md)

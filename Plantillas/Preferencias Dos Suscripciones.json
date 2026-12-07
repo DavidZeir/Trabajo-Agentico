@@ -1,16 +1,22 @@
 {
 	"Modelos": {
 		"Claude": {
-			"Líder": { "Modelo": "opus", "Razonamiento": "medium" },
-			"Implementador": { "Modelo": "sonnet", "Razonamiento": "medium" },
-			"RevisorEtapa": { "Programa": "Codex", "Modelo": "terra", "Razonamiento": "high" },
+			"Líder": { "Modelo": "opus", "Razonamiento": "high" },
+			"Implementador": { "Modelo": "opus", "Razonamiento": "high" },
+			"RevisorEtapa": { "Programa": "Codex", "Modelo": "sol", "Razonamiento": "high" },
 			"RevisorPrincipal": { "Programa": "Codex", "Modelo": "sol", "Razonamiento": "high" }
 		},
 		"Codex": {
-			"Líder": { "Modelo": "sol", "Razonamiento": "medium" },
-			"Implementador": { "Modelo": "terra", "Razonamiento": "medium" },
-			"RevisorEtapa": { "Programa": "Claude", "Modelo": "sonnet", "Razonamiento": "high" },
-			"RevisorPrincipal": { "Programa": "Claude", "Modelo": "opus", "Razonamiento": "high" }
+			"Líder": { "Modelo": "sol", "Razonamiento": "high" },
+			"Implementador": { "Modelo": "sol", "Razonamiento": "high" },
+			"RevisorEtapa": { "Programa": "Antigravity", "Modelo": "neon", "Razonamiento": "high" },
+			"RevisorPrincipal": { "Programa": "Antigravity", "Modelo": "neon", "Razonamiento": "high" }
+		},
+		"Antigravity": {
+			"Líder": { "Modelo": "neon", "Razonamiento": "high" },
+			"Implementador": { "Modelo": "neon", "Razonamiento": "high" },
+			"RevisorEtapa": { "Programa": "Codex", "Modelo": "sol", "Razonamiento": "high" },
+			"RevisorPrincipal": { "Programa": "Codex", "Modelo": "sol", "Razonamiento": "high" }
 		}
 	},
 	"Paradas": {

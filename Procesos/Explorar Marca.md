@@ -18,4 +18,4 @@ El encargo recoge a quién se dirige la marca y qué quiere transmitir. Sirve de
 
 Una marca se reconoce también en sus proporciones. Con el mismo nombre y la misma paleta, una página de títulos grandes y espacios amplios transmite algo distinto de una página de letra pequeña y bloques apretados. Guardar esas decisiones juntas en `Diseño.md` permite que quien diseñe una web, una aplicación o un correo sepa qué conservar. La muestra elegida queda en las bases como ejemplo. El dibujo del logo tiene su propia exploración.
 
-[Ver el diagrama](Explorar%20Marca.html) · [Consultar la habilidad](../Habilidades/explorar-marca/SKILL.md) · [Consultar las rondas de diseño](../Habilidades/Rondas%20de%20Dise%C3%B1o.md)
+[Ver el diagrama](Explorar%20Marca.html) · [Consultar la habilidad](../skills/explorar-marca/SKILL.md) · [Consultar las rondas de diseño](../Comunes/Rondas%20de%20Dise%C3%B1o.md)

@@ -4,4 +4,4 @@ Aquí se reúnen las tareas puntuales que se completaron, de la más reciente a 
 
 Las tareas periódicas no llegan aquí: se quedan en `Tareas Pendientes.md`, con la fecha y el nombre de quien las hizo la última vez.
 
-Las reglas para completar una tarea están en `<Trabajo Agéntico>/Habilidades/Gestión de Tareas.md`.
+Las reglas para completar una tarea están en el archivo común «Gestión de Tareas» de Trabajo Agéntico.

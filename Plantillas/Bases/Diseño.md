@@ -1,6 +1,6 @@
 # Diseño
 
-> **Aviso para la IA:** Esta plantilla está sin llenar. Lo que va entre corchetes dobles se llena con el Director, como dice `<Trabajo Agéntico>/Habilidades/Llenar las Plantillas.md`. Cuando no quede ninguno, borra este aviso.
+> **Aviso para la IA:** Esta plantilla está sin llenar. Lo que va entre corchetes dobles se llena con el Director, como dice el archivo común «Llenar las Plantillas» de Trabajo Agéntico. Cuando no quede ninguno, borra este aviso.
 
 Lo que identifica al proyecto y cómo se ve en todos sus medios: su esencia, su voz, su logo, sus colores, sus letras, sus espacios y sus formas, y las reglas que siguen sus piezas. Lo aplican sus páginas y todos sus textos, como los correos y los mensajes, y cualquier cambio de diseño conserva su esencia.
 

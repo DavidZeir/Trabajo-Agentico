@@ -1,0 +1,22 @@
+{
+	"name": "trabajo-agentico",
+	"interface": {
+		"displayName": "Trabajo Agéntico"
+	},
+	"plugins": [
+		{
+			"name": "trabajo-agentico",
+			"version": "1.1.0",
+			"description": "Método abierto para dirigir proyectos y negocios con agentes de IA en archivos propios, comprobaciones sin IA y revisión independiente.",
+			"source": {
+				"source": "local",
+				"path": "./"
+			},
+			"policy": {
+				"installation": "AVAILABLE",
+				"authentication": "ON_USE"
+			},
+			"category": "Productivity"
+		}
+	]
+}

@@ -8,4 +8,4 @@ Un dibujo muy pulido puede gustar aunque su idea diga poco del proyecto. Los boc
 
 El dibujo elegido queda en las bases y su concepto se recoge en `Diseño.md`. Su legibilidad en tamaños pequeños se comprueba más adelante, al preparar versiones como el icono de la pestaña del navegador.
 
-[Ver el diagrama](Explorar%20Logo.html) · [Consultar la habilidad](../Habilidades/explorar-logo/SKILL.md) · [Explorar Marca](Explorar%20Marca.md)
+[Ver el diagrama](Explorar%20Logo.html) · [Consultar la habilidad](../skills/explorar-logo/SKILL.md) · [Explorar Marca](Explorar%20Marca.md)
