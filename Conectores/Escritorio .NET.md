@@ -6,6 +6,10 @@ Lo que hace falta saber en las aplicaciones de escritorio hechas con .NET, como 
 
 - **El SDK de .NET, en su última versión:** Desde su página, o con `winget install --id Microsoft.DotNet.SDK.[versión] -e`, con el número de la última, que muestra `winget search Microsoft.DotNet.SDK`. Se instala desde un PowerShell como administrador, abierto desde el menú Inicio.
 
+## Cómo empieza el proyecto
+
+Al configurar un proyecto nuevo con `/configurar-proyecto` se crean solo las bases y la estructura del método. La solución de .NET, `package.json`, `verificador.mjs` y los comandos `npm run alistar` y `npm run iniciar` se crean en el primer paso con código, siguiendo «Cómo entra en el primer paso» en `../Comunes/Verificador.md` y `../Comunes/Copias de Trabajo.md`.
+
 ## Copias de trabajo
 
 ### Alistar

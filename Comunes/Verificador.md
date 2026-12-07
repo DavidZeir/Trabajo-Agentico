@@ -8,6 +8,14 @@ En el primer paso con código, el plan incluye crear el Verificador, los registr
 
 La subsección «Verificador» ya viene en la sección de Trabajo Agéntico del `AGENTS.md`, desde la plantilla, o en el de cada subproyecto. Llena lo que tiene entre corchetes dobles, que es dónde van las pruebas de aceptación y cuáles son los archivos del Verificador. Lo demás va después de la línea con la que termina esa sección. Lo que es igual en todos los proyectos, como el modelo del Revisor Principal, se queda en la carpeta de Trabajo Agéntico: no lo copies al proyecto.
 
+## Cómo entra en el primer paso
+
+Cuando un proyecto o un subproyecto de código nuevo todavía no tiene `npm run alistar` ni `npm run verificador`, el Líder sigue este orden dentro de `/realizar-paso`:
+
+- **Primera etapa base:** Una primera etapa crea la estructura mínima del proyecto, `npm run alistar`, `npm run iniciar`, el Verificador y llena las subsecciones «Copias de trabajo» y «Verificador» del `AGENTS.md` (siguiendo `./Copias de Trabajo.md` y el conector de la tecnología en `../Conectores/`, si aplica).
+- **Orden con las pruebas de aceptación y las demás etapas:** Si todavía no existe el corredor de pruebas en la rama principal y el paso tiene criterios automatizables, esa primera etapa entrega solo la base y las herramientas (sin implementar aún la funcionalidad del paso). El Líder crea la copia de integración, ejecuta y fusiona esa primera etapa base, escribe y comprueba las pruebas de aceptación en la rama de integración justo después de fusionarla, y luego lanza la etapa o etapas de funcionalidad (que solo esperan esa fusión y luego corren en paralelo o en serie según el plan). Solo si el paso no tiene criterios automatizables puede ir todo en una sola etapa, creando la base al principio y corriendo `npm run alistar` y el Verificador ligero antes de entregarla.
+- **Comandos pendientes:** Mientras `npm run alistar` o el Verificador todavía no existan, se omite cada corrida que pida `realizar-paso` hasta que se creen. En cuanto `npm run alistar` exista en una copia donde se omitió, se corre allí antes de la primera comprobación del Verificador.
+
 ## Cómo funciona
 
 El Verificador corre, con un solo comando en la raíz del proyecto o en la de su subproyecto:

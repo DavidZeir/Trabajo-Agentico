@@ -7,6 +7,7 @@ La IA lee el archivo de la tecnología del proyecto al empezarlo y al crear su V
 Los que hay hoy:
 
 - `Web Core.md`: Los proyectos web hechos desde Web Core, con TypeScript y Cloudflare.
+- `Web Estática.md`: Los sitios web estáticos en HTML, CSS y JavaScript sencillo, sin servidor de aplicación ni dependencias pesadas.
 - `Escritorio .NET.md`: Las aplicaciones de escritorio hechas con .NET, como las de C#.
 
 Cada conector entra cuando un proyecto usa esa tecnología, y este archivo dice cuáles hay.

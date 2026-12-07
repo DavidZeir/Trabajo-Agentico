@@ -38,7 +38,7 @@ Nunca prepares ni confirmes nada, y no toques lo que el Director ya preparó. Cu
 4. Sigue «Hallazgos y correcciones» de `Llamar a Revisores.md` para tratar los hallazgos y hacer las correcciones.
 5. Si hiciste correcciones en código y el proyecto tiene Verificador, corre el ligero hasta que pase. Si sigue fallando después de 10 vueltas, detente y avísale al Director.
 6. Al cerrar el ciclo con el revisor, pasa a «3. El final».
-7. Vuelve a llamarlo, repitiendo desde el punto 1. En el pedido van lo mismo de la primera vuelta, tus respuestas y, aparte, tus correcciones: el `git diff` sin preparar más el texto completo de los archivos nuevos o ignorados por git que hayas cambiado.
+7. De lo contrario, vuelve a llamarlo, repitiendo desde el punto 1. En el pedido van lo mismo de la primera vuelta, tus respuestas y, aparte, tus correcciones: el `git diff` sin preparar más el texto completo de los archivos nuevos o ignorados por git que hayas cambiado.
 
 ## 3. El final
 
