@@ -4,11 +4,41 @@ Lo que se hace una sola vez: configurar Trabajo Agéntico en cada computador y e
 
 ## Configurar 'Trabajo Agéntico'
 
-Una sola vez en cada computador. Hay dos modos: el **paquete de habilidades** (recomendado y predeterminado, funciona en Windows, macOS y Linux sin tocar tus reglas globales de IA) y **Trabajo Agéntico Integrado** (opcional, para quien trabaja todo su computador con el método o quiere un único `Agents Personal.md` compartido).
+Una sola vez en cada computador. El modo predeterminado y recomendado es el **paquete de habilidades**, para Windows, macOS y Linux.
 
-### Requisitos previos (ambos modos)
+### Instalación rápida (recomendada)
 
-Si vas a usar el **paquete de habilidades** (Modo 1, recomendado), puedes ir directo a su instalación rápida de una línea más abajo: comprueba qué falta e instala lo necesario automáticamente. Los comandos manuales de esta lista sirven si prefieres instalar cada requisito por tu cuenta o si usas el Modo 2.
+1. **Correr el instalador de una sola línea:**
+   - **Windows** (en un PowerShell abierto desde el menú Inicio, sin administrador, y nunca desde la terminal interna de una app de IA):
+     ```powershell
+     irm https://raw.githubusercontent.com/DavidZeir/Trabajo-Agentico/main/Instalar.ps1 | iex
+     ```
+   - **macOS y Linux** (en la Terminal):
+     ```bash
+     curl -fsSL https://raw.githubusercontent.com/DavidZeir/Trabajo-Agentico/main/Instalar.sh | bash
+     ```
+
+   El instalador comprueba qué ya tienes en el computador e instala solo lo que falte (Git, Node.js 22 o superior, preferiblemente LTS, la directiva de PowerShell en Windows, los comandos de terminal de los programas de IA que elijas y el plugin desde `DavidZeir/Trabajo-Agentico`). Si en Linux o en macOS sin Homebrew tu sistema no trae Node.js 22+, te indica desde dónde instalarlo antes de continuar. No clona el repositorio a mano, no exige Modo de Programador en Windows para instalarlo (solo hace falta si un proyecto crea enlaces simbólicos para claves en copias de trabajo o carpetas compartidas de `Archivos/`) ni toca tus reglas globales de IA (`~/.codex/AGENTS.md`, `~/.gemini/` ni `~/.claude/CLAUDE.md`). Tus preferencias quedan en `~/.trabajo-agentico/Preferencias.json`, compartidas entre los tres programas. Ambos instaladores son de código abierto y se pueden revisar completos antes de correrlos en [Instalar.ps1](https://github.com/DavidZeir/Trabajo-Agentico/blob/main/Instalar.ps1) e [Instalar.sh](https://github.com/DavidZeir/Trabajo-Agentico/blob/main/Instalar.sh).
+
+2. **Primera configuración guiada:** Si todavía no tienes la aplicación de Codex/ChatGPT, Antigravity/Gemini o Claude instalada en el computador, descárgala desde su página. Si todavía no has iniciado sesión en el comando de terminal de algún revisor (`codex`, `agy` o `claude`), ábrelo una vez antes de continuar. Abre Codex/ChatGPT, Antigravity/Gemini o Claude y activa la habilidad núcleo (`$trabajo-agentico:trabajo-agentico` o desde `/skills` en Codex/ChatGPT; `/trabajo-agentico` en Antigravity/Gemini y Claude). La IA te pregunta tus suscripciones, revisores y áreas que dominas (`ConocimientosDirector`), crea `~/.trabajo-agentico/Preferencias.json` desde la plantilla correspondiente, lo valida con `Programas/Preferencias/Comprobar.mjs` y comprueba los comandos de terminal de los revisores elegidos. Si además usas varios de esos programas y detecta instrucciones personales globales distintas entre ellos, te explica cómo unificarlas manualmente con importaciones nativas y las rutas exactas de tu computador, sin tocar ningún archivo global por su cuenta ni crear enlaces del sistema operativo.
+
+   En `Preferencias.json` se ajustan las siguientes claves: `Modelos` (familia de modelo y razonamiento de Líder, Implementador, RevisorEtapa y RevisorPrincipal en cada programa), `Paradas` (momentos en que la IA se detiene a esperarte: `RevisarPruebas`, `AprobarPlan`, `RevisarCadaEtapa` y `AprobarAntesDeSubir`, que siempre permanece activa), `VueltasMáximas` (techo de iteraciones de cada revisor), `PruebasGemelas` (si el Líder corre pruebas gemelas tras cada etapa), `LíneasParaEtapaPropia` (tamaño orientativo para separar una etapa propia), `SugerirMcpDiseño` (si las habilidades de diseño sugieren conectar MCP gratis opcionales) y `ConocimientosDirector` (lista de áreas que dominas, o `[]` si ninguna, para adaptar las explicaciones).
+
+3. **Pasos finales:** Revisa «Pasos finales (ambos modos)» más abajo.
+
+**Actualizar o desinstalar el paquete:**
+
+- **Actualizar:** Vuelve a correr el instalador de una línea, o actualiza a mano en cada programa:
+  - **Codex/ChatGPT:** `codex plugin marketplace upgrade trabajo-agentico` y luego `codex plugin add trabajo-agentico@trabajo-agentico`.
+  - **Antigravity/Gemini:** `agy plugin install https://github.com/DavidZeir/Trabajo-Agentico` (o actualiza desde Customizations).
+  - **Claude:** `/plugin marketplace update trabajo-agentico`, luego `claude plugin update trabajo-agentico@trabajo-agentico` en la terminal (o elige **Update now** desde `/plugin`) y `/reload-plugins` o reinicia la sesión.
+- **Desinstalar:** Desactiva o desinstala el plugin desde el gestor de cada programa. Si además deseas limpiar tus preferencias locales, borra `~/.trabajo-agentico/Preferencias.json` (o toda la carpeta `~/.trabajo-agentico/` si tampoco quieres conservar `Proyectos.md` ni `reglas-personales.mts`). Como el modo paquete nunca toca tus reglas globales ni las guarda ahí, tus instrucciones personales quedan intactas.
+
+### Instalación manual (paso a paso)
+
+Si prefieres instalar cada requisito por tu cuenta en vez de usar el instalador rápido (o si vas a usar el modo avanzado de abajo):
+
+#### Requisitos previos
 
 Con una sola suscripción (de Codex/ChatGPT, Antigravity/Gemini o Claude) se instala solo lo de ese programa. En Windows, todo se instala desde un PowerShell abierto desde el menú Inicio, como administrador o sin administrador según diga cada programa, y nunca desde la terminal de una app de Codex/ChatGPT, Antigravity/Gemini o Claude. Esas apps pueden guardar dentro de su propio paquete lo que se instala desde sus terminales, dejando copias escondidas que el resto de Windows no ve y que se borran si la app se reinstala.
 
@@ -24,55 +54,33 @@ Con una sola suscripción (de Codex/ChatGPT, Antigravity/Gemini o Claude) se ins
 - **MarkText:** Es opcional, y sirve para leer los `.md` con su formato.
 - **Lo de cada tecnología:** Lo que solo necesitan los proyectos de una tecnología, como el SDK de un lenguaje, la sesión de un servicio o los navegadores de Playwright, está en el archivo de esa tecnología en `Conectores/`. Se instala la primera vez que se trabaja en uno de esos proyectos en este computador.
 
-### Modo 1: Paquete de habilidades (predeterminado y recomendado)
+Si elegiste **Trabajo Agéntico Integrado**, salta directo a la sección **Modo avanzado** más abajo en vez de instalar el plugin.
 
-No clona el repositorio a mano, no exige Modo de Programador en Windows para instalarlo (solo hace falta si un proyecto crea enlaces simbólicos para claves en copias de trabajo o carpetas compartidas de `Archivos/`) ni modifica tus reglas globales (`~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md` ni `~/.gemini/`). Tus preferencias quedan en `~/.trabajo-agentico/Preferencias.json`, compartidas entre los tres programas.
+#### Instalar el plugin a mano
 
-#### Instalación rápida (un solo comando)
+Con los requisitos previos listos, agrega el plugin desde `DavidZeir/Trabajo-Agentico` en cada programa que uses, sigue el paso 2 (**Primera configuración guiada**) de arriba y termina con **Pasos finales (ambos modos)**:
 
-Comprueba qué tienes ya instalado en el computador, instala solo lo que falte (Git, Node.js 22 o superior, preferiblemente LTS, la directiva de PowerShell en Windows, los comandos de terminal de las plataformas que elijas y el plugin desde `DavidZeir/Trabajo-Agentico`) y te deja listo para la configuración guiada. Si en Linux o en macOS sin Homebrew tu sistema no trae Node.js 22+, te indica desde dónde instalarlo antes de continuar. Ambos archivos son de código abierto y se pueden revisar completos antes de correrlos en [Instalar.ps1](https://github.com/DavidZeir/Trabajo-Agentico/blob/main/Instalar.ps1) e [Instalar.sh](https://github.com/DavidZeir/Trabajo-Agentico/blob/main/Instalar.sh).
+- **Codex/ChatGPT:** En una terminal normal, corre `codex plugin marketplace add DavidZeir/Trabajo-Agentico` y luego `codex plugin add trabajo-agentico@trabajo-agentico`.
+- **Antigravity/Gemini:** En una terminal normal, corre `agy plugin install https://github.com/DavidZeir/Trabajo-Agentico` (o colócalo en `~/.gemini/config/plugins/`).
+- **Claude:** En una sesión o CLI de Claude, corre `/plugin marketplace add DavidZeir/Trabajo-Agentico` y luego `/plugin install trabajo-agentico@trabajo-agentico`.
 
-- **Windows** (en un PowerShell abierto desde el menú Inicio, sin administrador):
-  ```powershell
-  irm https://raw.githubusercontent.com/DavidZeir/Trabajo-Agentico/main/Instalar.ps1 | iex
-  ```
-- **macOS y Linux** (en la Terminal):
-  ```bash
-  curl -fsSL https://raw.githubusercontent.com/DavidZeir/Trabajo-Agentico/main/Instalar.sh | bash
-  ```
+### Modo avanzado: Trabajo Agéntico Integrado (opcional, clon local en Windows)
 
-#### Instalación manual (paso a paso)
-
-Si prefieres instalar los requisitos previos de arriba por tu cuenta y agregar el plugin a mano desde `DavidZeir/Trabajo-Agentico`, corre los comandos de cada plataforma que uses:
-
-- **Codex/ChatGPT:** En una terminal normal, corre `codex plugin marketplace add DavidZeir/Trabajo-Agentico` y luego `codex plugin add trabajo-agentico@trabajo-agentico`. Para actualizar: `codex plugin marketplace upgrade trabajo-agentico` y luego `codex plugin add trabajo-agentico@trabajo-agentico`.
-- **Antigravity/Gemini:** En una terminal normal, corre `agy plugin install https://github.com/DavidZeir/Trabajo-Agentico` (o colócalo en `~/.gemini/config/plugins/`). Para actualizar, vuelve a correr el comando de instalación o actualiza desde Customizations.
-- **Claude:** En una sesión o CLI de Claude, corre `/plugin marketplace add DavidZeir/Trabajo-Agentico` y luego `/plugin install trabajo-agentico@trabajo-agentico`. Para actualizar: corre `/plugin marketplace update trabajo-agentico` y luego `claude plugin update trabajo-agentico@trabajo-agentico` en la terminal (o elige **Update now** sobre el plugin instalado desde `/plugin`) y `/reload-plugins` o reinicia la sesión.
-
-#### Primera configuración guiada y desinstalación
-
-1. **Primera configuración guiada:** Abre Codex/ChatGPT, Antigravity/Gemini o Claude y activa la habilidad núcleo (`$trabajo-agentico:trabajo-agentico` o desde `/skills` en Codex/ChatGPT; `/trabajo-agentico` en Antigravity/Gemini y Claude). La IA te pregunta tus suscripciones, revisores y áreas que dominas (`ConocimientosDirector`), crea `~/.trabajo-agentico/Preferencias.json` desde la plantilla correspondiente, lo valida con `Programas/Preferencias/Comprobar.mjs` y comprueba los comandos de terminal de los revisores elegidos. Si además usas varias plataformas y detecta instrucciones personales globales distintas entre ellas, te explica cómo unificarlas manualmente con importaciones nativas y las rutas exactas de tu computador, sin tocar ningún archivo global por su cuenta ni crear enlaces del sistema operativo.
-
-   En `Preferencias.json` se ajustan las siguientes claves: `Modelos` (familia de modelo y razonamiento de Líder, Implementador, RevisorEtapa y RevisorPrincipal en cada plataforma), `Paradas` (momentos en que la IA se detiene a esperarte: `RevisarPruebas`, `AprobarPlan`, `RevisarCadaEtapa` y `AprobarAntesDeSubir`, que siempre permanece activa), `VueltasMáximas` (techo de iteraciones de cada revisor), `PruebasGemelas` (si el Líder corre pruebas gemelas tras cada etapa), `LíneasParaEtapaPropia` (tamaño orientativo para separar una etapa propia), `SugerirMcpDiseño` (si las habilidades de diseño sugieren conectar MCP gratis opcionales) y `ConocimientosDirector` (lista de áreas que dominas, o `[]` si ninguna, para adaptar las explicaciones).
-2. **Desinstalar:** Desactiva o desinstala el plugin desde el gestor de cada plataforma. Si además deseas limpiar tus preferencias locales, borra `~/.trabajo-agentico/Preferencias.json` (o toda la carpeta `~/.trabajo-agentico/` si tampoco quieres conservar `Proyectos.md` ni `reglas-personales.mts`). Como el modo paquete nunca toca tus reglas globales ni las guarda ahí, tus instrucciones personales quedan intactas.
-
-### Modo 2: Trabajo Agéntico Integrado (opcional, clon local en Windows)
-
-Pensado para quien trabaja todo su computador con Trabajo Agéntico, desarrolla el método o prefiere un único `AGENTS.md` global siempre cargado con su `Agents Personal.md`. Usa el repositorio `DavidZeir/Trabajo-Agentico-Integrado`:
+Pensado para quien trabaja todo su computador con Trabajo Agéntico, desarrolla el método o prefiere un único `AGENTS.md` global siempre cargado con su `Agents Personal.md`. Requiere los mismos requisitos previos de la instalación manual y usa el repositorio `DavidZeir/Trabajo-Agentico-Integrado`:
 
 1. Activar el modo de programador de Windows, que deja crear enlaces simbólicos sin ser administrador. Lo necesitan el enlace del `AGENTS.md` de Codex, los enlaces de las reglas de Antigravity y el de las claves en las copias de trabajo. En Windows 10 está en Configuración, Actualización y seguridad, Para programadores, y en Windows 11, en Configuración, Sistema, Para programadores.
 
 2. Crear la carpeta donde va a quedar Trabajo Agéntico, fuera de OneDrive y de Dropbox.
 
-3. Abrir Claude, Codex o Antigravity en esa carpeta y pegarle este pedido:
+3. Abrir Codex/ChatGPT, Antigravity/Gemini o Claude en esa carpeta y pegarle este pedido:
 
    > Clona el repositorio https://github.com/DavidZeir/Trabajo-Agentico-Integrado directamente en esta carpeta, sin crear otra adentro. Pregúntame si tengo `Agents Personal.md`, `reglas-personales.mts` y `Preferencias.json` en la carpeta `Locales/` de otro computador, y si los tengo, espera a que los copie en la de aquí. Si ya tengo `Preferencias.json`, comprueba que incluya las secciones de todas las suscripciones que voy a usar en este computador (por ejemplo `Antigravity` si el archivo venía de antes) y, si falta alguna, agrégala desde la plantilla ajustando sus modelos y revisores sin tocar el resto. Si no tengo `Preferencias.json`, pregúntame qué suscripciones tengo (Claude, Codex o Antigravity, una o varias), y créalo partiendo de la plantilla que aplica: `Plantillas/Preferencias.json` si tengo una sola, que pone los revisores en el mismo programa, o `Plantillas/Preferencias Dos Suscripciones.json` si tengo varias, dejando únicamente las secciones de las suscripciones que sí tengo y apuntando los revisores de cada una a otra suscripción que tenga (para que miren el trabajo con otros ojos). Después pregúntame qué áreas domino (como software, diseño, finanzas, mercadeo, ventas o legal, o ninguna) si `Locales/Preferencias.json` se acaba de crear desde la plantilla, y guarda esa lista en `ConocimientosDirector` (o `[]` si no domino ninguna). Después conéctalo a Claude, Codex y Antigravity: corre `node "Programas/Agents Global/Instalar.mjs"`, que comprueba esas preferencias, construye su `AGENTS.md` y las dos reglas de Antigravity, guarda el `AGENTS.md` que ya tenga Codex, hace el enlace de Codex, los enlaces de reglas de Antigravity en `.gemini\config\rules`, la línea de Claude, los enlaces de cada habilidad en `.claude\skills` y `.codex\skills`, y registra la carpeta de habilidades en `.gemini\config\skills.json`. Ese programa abre una ventana para que yo apruebe lo que va a hacer: espera a que la conteste, y si la ventana no aparece, pídeme que lo corra yo en un PowerShell sin administrador.
 
-   Con eso, las habilidades y las reglas del `AGENTS.md` quedan disponibles en cualquier carpeta del computador. Lo que este paso conecta a Claude, Codex y Antigravity se deshace con `node "Programas/Agents Global/Restaurar.mjs"`, como explica `Programas/Índice.md`.
+   Con eso, las habilidades y las reglas del `AGENTS.md` quedan disponibles en cualquier carpeta del computador. Lo que este paso conecta a Codex/ChatGPT, Antigravity/Gemini y Claude se deshace con `node "Programas/Agents Global/Restaurar.mjs"`, como explica `Programas/Índice.md`. Al terminar, revisa **Pasos finales (ambos modos)**.
 
 ### Pasos finales (ambos modos)
 
-1. Para evitar que el computador se suspenda por inactividad en medio de un paso, revisar la configuración de cada programa que se use. En Claude de escritorio, activar la opción de mantener el computador despierto. En Codex de escritorio, activar 'Prevent sleep while running' en Configuración → General, disponible por el momento solo en macOS y Linux.
+1. Para evitar que el computador se suspenda por inactividad en medio de un paso, revisar la configuración de cada programa que se use. En Codex de escritorio, activar 'Prevent sleep while running' en Configuración → General, disponible por el momento solo en macOS y Linux. En Claude de escritorio, activar la opción de mantener el computador despierto.
 
 2. Leer `Prácticas del Director.md`: unos consejos cortos para trabajar con el agente principal, que no son parte del método, pero que hacen la diferencia en el día a día.
 
@@ -82,7 +90,7 @@ Pensado para quien trabaja todo su computador con Trabajo Agéntico, desarrolla 
 
 2. En el computador crear la carpeta donde va a quedar todo el proyecto, con el nombre del proyecto, que es el que van a usar sus bases. No debe quedar dentro de OneDrive ni de Dropbox, porque sincronizar una carpeta con git da problemas.
 
-3. Abrir Claude, Codex o Antigravity en esa carpeta e invocar `/configurar-proyecto` (o elegir `configurar-proyecto` desde `/skills` en Codex, con la dirección del repositorio si es un proyecto nuevo). La habilidad detecta si se trata de un proyecto nuevo, uno existente que todavía no usa el flujo, uno recién clonado en otro computador o uno ya conectado cuyas plantillas conviene poner al día, revisa los requisitos del computador sin instalar nada y guía el proceso según el tipo de proyecto elegido, con su conector si es de una tecnología que lo tiene. Si es la primera vez en ese computador, git pide entrar a GitHub.
+3. Abrir Codex/ChatGPT, Antigravity/Gemini o Claude en esa carpeta e invocar `/configurar-proyecto` (o elegir `configurar-proyecto` desde `/skills` en Codex/ChatGPT, con la dirección del repositorio si es un proyecto nuevo). La habilidad detecta si se trata de un proyecto nuevo, uno existente que todavía no usa el flujo, uno recién clonado en otro computador o uno ya conectado cuyas plantillas conviene poner al día, revisa los requisitos del computador sin instalar nada y guía el proceso según el tipo de proyecto elegido, con su conector si es de una tecnología que lo tiene. Si es la primera vez en ese computador, git pide entrar a GitHub.
 
 4. Al terminar, revisar el resumen y pedirle a la IA «Prepara los cambios» y «Sube los cambios».
 

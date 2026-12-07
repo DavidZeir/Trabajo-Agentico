@@ -14,7 +14,7 @@ existe_comando() { # Comprueba si un programa está disponible en el PATH actual
 }
 
 version_mayor_node() { # Devuelve la versión mayor de Node.js instalada o 0 si falta o no responde.
-	if ! (existe_comando node && existe_comando npm); then
+	if ! existe_comando node; then
 		printf '0'
 		return
 	fi
@@ -25,6 +25,10 @@ version_mayor_node() { # Devuelve la versión mayor de Node.js instalada o 0 si 
 	else
 		printf '0'
 	fi
+}
+
+npm_funciona() { # Comprueba que npm responda de verdad.
+	existe_comando npm && npm --version >/dev/null 2>&1
 }
 
 git_funciona() { # Comprueba que Git responda de verdad (en macOS evita el lanzador vacío de Apple si faltan las herramientas CLT).
@@ -99,69 +103,111 @@ asegurar_git() { # Comprueba que Git funcione y lo instala solo si falta.
 	printf '[OK] Git instalado.\n'
 }
 
-asegurar_node() { # Comprueba que exista Node.js 22+ y npm; lo instala con Homebrew, apt (si la candidata es 22+), dnf o pacman cuando ofrecen una versión compatible.
-	local mayor
+es_node_gestor_versiones() { # Comprueba si el binario de Node.js pertenece a un gestor de versiones para no mezclarlo con paquetes del sistema.
+	local ruta_node="$1"
+	{ [[ -n "${NVM_BIN:-}" ]] && [[ "$ruta_node" == "$NVM_BIN/"* ]]; } ||
+		{ [[ -n "${FNM_MULTISHELL_PATH:-}" ]] && [[ "$ruta_node" == "$FNM_MULTISHELL_PATH/"* ]]; } ||
+		{ [[ -n "${VOLTA_HOME:-}" ]] && [[ "$ruta_node" == "$VOLTA_HOME/"* ]]; } ||
+		{ [[ -n "${ASDF_DATA_DIR:-}" ]] && [[ "$ruta_node" == "$ASDF_DATA_DIR/"* ]]; } ||
+		[[ "$ruta_node" =~ /\.?(nvm|fnm|fnm_multishells|volta|asdf|mise)/ ]]
+}
+
+verificar_npm_en_nodejs_apt() { # Evita instalar el paquete npm en conflicto cuando NodeSource ya incluye /usr/bin/npm dentro de nodejs.
+	if existe_comando dpkg && [[ "$(dpkg -S /usr/bin/npm 2>/dev/null || true)" == nodejs:* ]]; then
+		if [[ -x "/usr/bin/npm" ]] && /usr/bin/npm --version >/dev/null 2>&1; then
+			printf 'Node.js (%s) ya incluye /usr/bin/npm, pero tu terminal ejecuta %s y falla. Quita esa copia o corrige tu PATH y vuelve a correr este instalador.\n' "$(node --version)" "$(command -v npm 2>/dev/null || printf 'npm')" >&2
+		else
+			printf 'Node.js (%s) ya incluye npm en su paquete nodejs, pero npm no responde. Repara ese paquete y vuelve a correr este instalador.\n' "$(node --version)" >&2
+		fi
+		exit 1
+	fi
+}
+
+asegurar_node() { # Comprueba que exista Node.js 22+ y npm funcional; instala solo npm si Node.js del sistema ya cumple el mínimo, o ambos con el gestor del sistema.
+	local mayor ruta_node
 	mayor="$(version_mayor_node)"
-	if (( mayor >= NODE_MINIMO )); then
+	if (( mayor >= NODE_MINIMO )) && npm_funciona; then
 		printf '[OK] Node.js ya está instalado (%s).\n' "$(node --version)"
 		return
 	fi
-	if (( mayor > 0 )); then
-		local ruta_node
+	if (( mayor >= NODE_MINIMO )); then
 		ruta_node="$(command -v node 2>/dev/null || true)"
-		if { [[ -n "${NVM_BIN:-}" ]] && [[ "$ruta_node" == "$NVM_BIN/"* ]]; } ||
-			{ [[ -n "${FNM_MULTISHELL_PATH:-}" ]] && [[ "$ruta_node" == "$FNM_MULTISHELL_PATH/"* ]]; } ||
-			{ [[ -n "${VOLTA_HOME:-}" ]] && [[ "$ruta_node" == "$VOLTA_HOME/"* ]]; } ||
-			{ [[ -n "${ASDF_DATA_DIR:-}" ]] && [[ "$ruta_node" == "$ASDF_DATA_DIR/"* ]]; } ||
-			[[ "$ruta_node" =~ /\.?(nvm|fnm|fnm_multishells|volta|asdf|mise)/ ]]; then
-			printf 'Se encontró Node.js v%s gestionado por %s, pero se requiere v%s+. Activa Node.js %s+ (se recomienda LTS) en tu gestor de versiones y vuelve a correr este instalador.\n' "$mayor" "$ruta_node" "$NODE_MINIMO" "$NODE_MINIMO" >&2
+		if [[ "$SISTEMA" == "Linux" ]] && [[ "$ruta_node" == "/usr/bin/node" ]]; then
+			printf 'Node.js ya cumple el mínimo (%s), pero falta npm.\n' "$(node --version)"
+			if existe_comando apt-get; then
+				verificar_npm_en_nodejs_apt
+				printf 'Instalando npm con apt (puede pedir tu contraseña)...\n'
+				sudo apt-get update
+				sudo apt-get install -y npm
+			elif existe_comando dnf; then
+				printf 'Instalando npm con dnf (puede pedir tu contraseña)...\n'
+				sudo dnf install -y npm
+			elif existe_comando pacman; then
+				printf 'Instalando npm con pacman (puede pedir tu contraseña)...\n'
+				sudo pacman -S --needed npm < /dev/tty || true
+			fi
+		else
+			printf 'Node.js (%s) está instalado en %s, pero falta npm funcional. Repara o reinstala esa instalación de Node.js y vuelve a correr este instalador.\n' "$(node --version)" "$ruta_node" >&2
 			exit 1
 		fi
-		printf 'Se encontró Node.js v%s, pero se requiere v%s o superior.\n' "$mayor" "$NODE_MINIMO"
-	fi
-	if [[ "$SISTEMA" == "Darwin" ]] && existe_comando brew; then
-		printf 'Instalando o actualizando Node.js con Homebrew...\n'
-		brew install node || brew upgrade node
-	elif [[ "$SISTEMA" == "Linux" ]]; then
-		if existe_comando apt-get; then
-			printf 'Consultando la versión de Node.js disponible en apt (puede pedir tu contraseña)...\n'
-			sudo apt-get update
-			local candidata mayor_apt
-			candidata="$(LC_ALL=C apt-cache policy nodejs 2>/dev/null | awk '/Candidate:/ {print $2; exit}' || true)"
-			mayor_apt="${candidata#*:}"
-			mayor_apt="${mayor_apt%%.*}"
-			if [[ "$mayor_apt" =~ ^[0-9]+$ ]] && (( mayor_apt >= NODE_MINIMO )); then
-				printf 'Instalando Node.js %s con apt...\n' "$mayor_apt"
-				sudo apt-get install -y nodejs
-				if ! existe_comando npm; then
-					sudo apt-get install -y npm
+	else
+		if (( mayor > 0 )); then
+			ruta_node="$(command -v node 2>/dev/null || true)"
+			if es_node_gestor_versiones "$ruta_node"; then
+				printf 'Se encontró Node.js v%s gestionado por %s, pero se requiere v%s+. Activa Node.js %s+ (se recomienda LTS) en tu gestor de versiones y vuelve a correr este instalador.\n' "$mayor" "$ruta_node" "$NODE_MINIMO" "$NODE_MINIMO" >&2
+				exit 1
+			fi
+			printf 'Se encontró Node.js v%s, pero se requiere v%s o superior.\n' "$mayor" "$NODE_MINIMO"
+		fi
+		if [[ "$SISTEMA" == "Darwin" ]] && existe_comando brew; then
+			printf 'Instalando o actualizando Node.js con Homebrew...\n'
+			brew install node || brew upgrade node
+		elif [[ "$SISTEMA" == "Linux" ]]; then
+			if existe_comando apt-get; then
+				printf 'Consultando la versión de Node.js disponible en apt (puede pedir tu contraseña)...\n'
+				sudo apt-get update
+				local candidata mayor_apt
+				candidata="$(LC_ALL=C apt-cache policy nodejs 2>/dev/null | awk '/Candidate:/ {print $2; exit}' || true)"
+				mayor_apt="${candidata#*:}"
+				mayor_apt="${mayor_apt%%.*}"
+				if [[ "$mayor_apt" =~ ^[0-9]+$ ]] && (( mayor_apt >= NODE_MINIMO )); then
+					printf 'Instalando Node.js %s con apt...\n' "$mayor_apt"
+					sudo apt-get install -y nodejs
+					if ! npm_funciona; then
+						verificar_npm_en_nodejs_apt
+						sudo apt-get install -y npm
+					fi
 				fi
+			elif existe_comando dnf; then
+				local candidata_dnf mayor_dnf
+				candidata_dnf="$(LC_ALL=C dnf info --available nodejs 2>/dev/null | awk -F': *' '/^Version/ {print $2; exit}' || true)"
+				mayor_dnf="${candidata_dnf#*:}"
+				mayor_dnf="${mayor_dnf%%.*}"
+				if [[ "$mayor_dnf" =~ ^[0-9]+$ ]] && (( mayor_dnf >= NODE_MINIMO )); then
+					printf 'Instalando Node.js %s y npm con dnf (puede pedir tu contraseña)...\n' "$mayor_dnf"
+					sudo dnf install -y nodejs npm
+				fi
+			elif existe_comando pacman; then
+				printf 'Instalando Node.js y npm con pacman (puede pedir tu contraseña)...\n'
+				sudo pacman -S --needed nodejs npm < /dev/tty || true
 			fi
-		elif existe_comando dnf; then
-			local candidata_dnf mayor_dnf
-			candidata_dnf="$(LC_ALL=C dnf info nodejs 2>/dev/null | awk -F': *' '/^Version/ {print $2; exit}' || true)"
-			mayor_dnf="${candidata_dnf#*:}"
-			mayor_dnf="${mayor_dnf%%.*}"
-			if [[ "$mayor_dnf" =~ ^[0-9]+$ ]] && (( mayor_dnf >= NODE_MINIMO )); then
-				printf 'Instalando Node.js %s y npm con dnf (puede pedir tu contraseña)...\n' "$mayor_dnf"
-				sudo dnf install -y nodejs npm
-			fi
-		elif existe_comando pacman; then
-			printf 'Instalando Node.js y npm con pacman (puede pedir tu contraseña)...\n'
-			sudo pacman -S --needed nodejs npm < /dev/tty || true
 		fi
 	fi
-	if (( $(version_mayor_node) >= NODE_MINIMO )); then
+	if (( $(version_mayor_node) >= NODE_MINIMO )) && npm_funciona; then
 		printf '[OK] Node.js instalado (%s).\n' "$(node --version)"
 		return
+	fi
+	if (( $(version_mayor_node) >= NODE_MINIMO )); then
+		printf 'Node.js está instalado, pero falta npm funcional. Instala npm con el gestor de paquetes de tu sistema y vuelve a correr este instalador.\n' >&2
+		exit 1
 	fi
 	printf 'Se requiere Node.js %s+ (se recomienda versión LTS). Instálalo desde https://nodejs.org (o con Homebrew/nvm) y vuelve a correr este instalador.\n' "$NODE_MINIMO" >&2
 	exit 1
 }
 
-perfil_shell() { # Elige el archivo de inicio del shell activo respetando el orden real de lectura de Bash en macOS y Linux.
+perfil_shell() { # Elige el archivo de inicio del shell activo respetando ZDOTDIR en zsh y el orden real de lectura de Bash en macOS y Linux.
 	case "${SHELL:-}" in
-		*/zsh) printf '%s' "$HOME/.zshrc" ;;
+		*/zsh) printf '%s' "${ZDOTDIR:-$HOME}/.zshrc" ;;
 		*/bash)
 			if [[ "$SISTEMA" == "Darwin" ]]; then
 				if [[ -f "$HOME/.bash_profile" ]]; then
@@ -179,7 +225,7 @@ perfil_shell() { # Elige el archivo de inicio del shell activo respetando el ord
 			;;
 		*)
 			if [[ "$SISTEMA" == "Darwin" ]]; then
-				printf '%s' "$HOME/.zshrc"
+				printf '%s' "${ZDOTDIR:-$HOME}/.zshrc"
 			else
 				printf '%s' "$HOME/.profile"
 			fi
@@ -187,12 +233,13 @@ perfil_shell() { # Elige el archivo de inicio del shell activo respetando el ord
 	esac
 }
 
-es_gestor_shims() { # Detecta si el Node.js activo lo gestiona asdf o mise para usar reshim en vez de fijar una versión concreta al inicio del PATH.
+es_gestor_shims() { # Detecta si el Node.js activo lo gestiona asdf, mise o Volta para no fijar una versión concreta al inicio del PATH.
 	local ruta_node
 	ruta_node="$(command -v node 2>/dev/null || true)"
 	{ [[ -n "${ASDF_DATA_DIR:-}" ]] && [[ "$ruta_node" == "$ASDF_DATA_DIR/"* ]]; } ||
 		{ [[ -n "${MISE_DATA_DIR:-}" ]] && [[ "$ruta_node" == "$MISE_DATA_DIR/"* ]]; } ||
-		[[ "$ruta_node" =~ /\.?(asdf|mise)/ ]]
+		{ [[ -n "${VOLTA_HOME:-}" ]] && [[ "$ruta_node" == "$VOLTA_HOME/"* ]]; } ||
+		[[ "$ruta_node" =~ /\.?(asdf|mise|volta)/ ]]
 }
 
 actualizar_shims_si_aplica() { # Regenera los shims de asdf o mise tras instalar un paquete global de npm sin alterar el PATH del perfil.
@@ -258,6 +305,8 @@ asegurar_permisos_npm() { # Configura ~/.npm-global si el prefijo global pertene
 instalar_plugin_codex() { # Instala el CLI de Codex/ChatGPT si falta o su shim no responde y registra o actualiza siempre el catálogo y el plugin.
 	if ! (existe_comando codex && codex --version >/dev/null 2>&1); then
 		asegurar_permisos_npm
+	fi
+	if ! (existe_comando codex && codex --version >/dev/null 2>&1); then
 		printf 'Instalando el comando de terminal de Codex/ChatGPT...\n'
 		npm install -g @openai/codex@latest
 		actualizar_shims_si_aplica
@@ -279,7 +328,12 @@ instalar_plugin_codex() { # Instala el CLI de Codex/ChatGPT si falta o su shim n
 		exit 1
 	fi
 	printf 'Instalando o actualizando el plugin en Codex/ChatGPT...\n'
-	if codex plugin marketplace list 2>/dev/null | grep -Eq '^trabajo-agentico([[:space:]]|$)'; then
+	local catalogos_codex
+	if ! catalogos_codex="$(codex plugin marketplace list)"; then
+		printf 'No se pudo consultar los catálogos de Codex/ChatGPT.\n' >&2
+		exit 1
+	fi
+	if printf '%s\n' "$catalogos_codex" | grep -Eq '^trabajo-agentico([[:space:]]|$)'; then
 		codex plugin marketplace upgrade trabajo-agentico
 	else
 		codex plugin marketplace add "$REPOSITORIO"
@@ -289,7 +343,17 @@ instalar_plugin_codex() { # Instala el CLI de Codex/ChatGPT si falta o su shim n
 }
 
 instalar_plugin_antigravity() { # Instala el CLI de Antigravity/Gemini si falta e instala o actualiza el plugin desde GitHub.
+	local comando_agy="agy"
 	if ! existe_comando agy; then
+		if [[ -x "$HOME/.local/bin/agy" ]] && "$HOME/.local/bin/agy" --version >/dev/null 2>&1; then
+			comando_agy="$HOME/.local/bin/agy"
+			CLI_FUERA_PATH+=("$HOME/.local/bin (agy)")
+		elif [[ -x "$HOME/.antigravity/bin/agy" ]] && "$HOME/.antigravity/bin/agy" --version >/dev/null 2>&1; then
+			comando_agy="$HOME/.antigravity/bin/agy"
+			CLI_FUERA_PATH+=("$HOME/.antigravity/bin (agy)")
+		fi
+	fi
+	if [[ "$comando_agy" == "agy" ]] && ! existe_comando agy; then
 		printf 'Instalando el comando de terminal de Antigravity/Gemini...\n'
 		curl -fsSL https://antigravity.google/cli/install.sh | bash
 		if ! existe_comando agy; then
@@ -302,43 +366,67 @@ instalar_plugin_antigravity() { # Instala el CLI de Antigravity/Gemini si falta 
 		fi
 		CLI_NUEVOS+=("$(command -v agy)")
 	else
-		printf '[OK] Antigravity/Gemini CLI ya está instalado.\n'
+		printf '[OK] Antigravity/Gemini CLI ya está instalado (%s).\n' "$comando_agy"
 	fi
 	printf 'Instalando o actualizando el plugin en Antigravity/Gemini...\n'
-	agy plugin install "$URL_REPOSITORIO"
+	"$comando_agy" plugin install "$URL_REPOSITORIO"
 	printf '[OK] Plugin instalado en Antigravity/Gemini.\n'
 }
 
 instalar_plugin_claude() { # Instala el CLI de Claude si falta o su shim no responde y registra o actualiza siempre el catálogo y el plugin.
+	local comando_claude="claude"
 	if ! (existe_comando claude && claude --version >/dev/null 2>&1); then
-		asegurar_permisos_npm
+		if [[ -x "$HOME/.local/bin/claude" ]] && "$HOME/.local/bin/claude" --version >/dev/null 2>&1; then
+			comando_claude="$HOME/.local/bin/claude" # Reutiliza la instalación nativa oficial de Claude aunque ~/.local/bin no esté en PATH.
+			CLI_FUERA_PATH+=("$HOME/.local/bin (claude)")
+		else
+			asegurar_permisos_npm
+		fi
+	fi
+	if [[ "$comando_claude" == "claude" ]] && ! (existe_comando claude && claude --version >/dev/null 2>&1); then
 		printf 'Instalando el comando de terminal de Claude...\n'
 		npm install -g @anthropic-ai/claude-code@latest
 		actualizar_shims_si_aplica
 		CLI_NUEVOS+=("claude")
 	else
-		printf '[OK] Claude CLI ya está instalado.\n'
+		printf '[OK] Claude CLI ya está instalado (%s).\n' "$comando_claude"
 	fi
 	local ayuda_claude
-	ayuda_claude="$(claude plugin --help 2>&1 || true)"
+	ayuda_claude="$("$comando_claude" plugin --help 2>&1 || true)"
 	if [[ "$ayuda_claude" != *"claude plugin"* ]] || [[ "$ayuda_claude" != *"marketplace"* ]]; then
-		printf 'Tu versión de Claude CLI no soporta plugins. Actualízala con npm install -g @anthropic-ai/claude-code@latest y vuelve a correr este instalador.\n' >&2
+		if [[ "$comando_claude" == "$HOME/.local/bin/claude" ]] || [[ "$(command -v claude 2>/dev/null || true)" == "$HOME/.local/bin/claude" ]]; then
+			printf 'Tu versión de Claude CLI no soporta plugins. Actualízala con %s update y vuelve a correr este instalador.\n' "$comando_claude" >&2
+		else
+			printf 'Tu versión de Claude CLI no soporta plugins. Actualízala con npm install -g @anthropic-ai/claude-code@latest y vuelve a correr este instalador.\n' >&2
+		fi
 		exit 1
 	fi
 	printf 'Instalando o actualizando el plugin en Claude...\n'
-	if claude plugin marketplace list 2>/dev/null | grep -Eq '(^|[[:space:]])trabajo-agentico([[:space:]]|$)'; then
-		claude plugin marketplace update trabajo-agentico
-	else
-		claude plugin marketplace add "$REPOSITORIO"
+	local catalogos_claude
+	if ! catalogos_claude="$("$comando_claude" plugin marketplace list)"; then
+		printf 'No se pudo consultar los catálogos de Claude.\n' >&2
+		exit 1
 	fi
-	local estado_claude
-	estado_claude="$(claude plugin list --json 2>/dev/null | node -e "try { const d = JSON.parse(require('fs').readFileSync(0,'utf8')); const p = Array.isArray(d) ? d.find(x => x.id === 'trabajo-agentico@trabajo-agentico' && x.scope === 'user') : null; console.log(!p ? 'ausente' : (p.enabled === false ? 'desactivado' : 'activo')); } catch { console.log('ausente'); }")"
-	if [[ "$estado_claude" == "ausente" ]]; then
-		claude plugin install trabajo-agentico@trabajo-agentico --scope user
+	if printf '%s\n' "$catalogos_claude" | grep -Eq '(^|[[:space:]])trabajo-agentico([[:space:]]|$)'; then
+		"$comando_claude" plugin marketplace update trabajo-agentico
 	else
-		claude plugin update trabajo-agentico@trabajo-agentico --scope user
+		"$comando_claude" plugin marketplace add "$REPOSITORIO"
+	fi
+	local salida_lista_claude estado_claude
+	if ! salida_lista_claude="$("$comando_claude" plugin list --json)"; then
+		printf 'No se pudo consultar la lista de plugins de Claude.\n' >&2
+		exit 1
+	fi
+	if ! estado_claude="$(printf '%s' "$salida_lista_claude" | node -e "const d = JSON.parse(require('fs').readFileSync(0,'utf8')); if (!Array.isArray(d)) process.exit(1); const p = d.find(x => x.id === 'trabajo-agentico@trabajo-agentico' && x.scope === 'user'); console.log(!p ? 'ausente' : (p.enabled === false ? 'desactivado' : 'activo'));")"; then
+		printf 'Claude devolvió una respuesta inesperada al listar plugins:\n%s\n' "$salida_lista_claude" >&2
+		exit 1
+	fi
+	if [[ "$estado_claude" == "ausente" ]]; then
+		"$comando_claude" plugin install trabajo-agentico@trabajo-agentico --scope user
+	else
+		"$comando_claude" plugin update trabajo-agentico@trabajo-agentico --scope user
 		if [[ "$estado_claude" == "desactivado" ]]; then
-			claude plugin enable trabajo-agentico@trabajo-agentico --scope user
+			"$comando_claude" plugin enable trabajo-agentico@trabajo-agentico --scope user
 		fi
 	fi
 	printf '[OK] Plugin instalado en Claude.\n'
@@ -346,6 +434,7 @@ instalar_plugin_claude() { # Instala el CLI de Claude si falta o su shim no resp
 
 SELECCION=""
 CLI_NUEVOS=()
+CLI_FUERA_PATH=()
 RUTA_ACTUALIZADA=0
 
 pedir_plataformas
@@ -360,6 +449,9 @@ if [[ "$SELECCION" == *",3,"* ]]; then instalar_plugin_claude; fi
 printf '\n=== Instalación completa ===\n'
 if (( RUTA_ACTUALIZADA == 1 )); then
 	printf -- '- Abre una terminal nueva para que los comandos globales recién instalados estén disponibles en tu PATH.\n'
+fi
+if (( ${#CLI_FUERA_PATH[@]} > 0 )); then
+	printf -- '- Agrega a tu PATH las carpetas donde ya estaban instalados estos comandos y comprueba con --version que respondan: %s.\n' "${CLI_FUERA_PATH[*]}"
 fi
 if (( ${#CLI_NUEVOS[@]} > 0 )); then
 	printf -- '- Abre una vez cada comando recién instalado (%s) para iniciar sesión si todavía no lo has hecho.\n' "${CLI_NUEVOS[*]}"

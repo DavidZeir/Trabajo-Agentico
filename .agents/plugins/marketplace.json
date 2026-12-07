@@ -6,7 +6,7 @@
 	"plugins": [
 		{
 			"name": "trabajo-agentico",
-			"version": "1.1.0",
+			"version": "1.2.0",
 			"description": "Método abierto para dirigir proyectos y negocios con agentes de IA en archivos propios, comprobaciones sin IA y revisión independiente.",
 			"source": {
 				"source": "local",
