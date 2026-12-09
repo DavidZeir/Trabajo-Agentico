@@ -2,7 +2,7 @@
 
 Para un trabajo pequeño en un proyecto de software, que se comprueba con solo mirarlo (un texto, un estilo, un valor, un nombre o unas pocas líneas de código), se usa `/realizar-ajuste`, en una sola sesión y directo en la rama principal. También se activa de manera implícita cuando el Director pide cambiar código en una conversación normal sin invocar otra habilidad (según `Plantillas/Agents Proyecto.md`), para que ningún cambio suelto salga sin revisar su frontera ni correr el Verificador ligero.
 
-Su diagrama es `Realizar Ajuste.html`. Cada ajuste es de una sola área y el procedimiento operativo de software está en [skills/realizar-ajuste/SKILL.md](../skills/realizar-ajuste/SKILL.md) y [skills/realizar-ajuste/Software.md](../skills/realizar-ajuste/Software.md). Por defecto, cuando el Director lo invoca explícitamente exige no tener cambios sin preparar para que pueda revisar el ajuste aislado. En modo implícito trabaja sobre los cambios actuales para encadenar ajustes en conversación sin tener que preparar el primero.
+Su diagrama es `Realizar Ajuste.html`. Cada ajuste es de una sola área y el procedimiento operativo de software está en [skills/realizar-ajuste/SKILL.md](../skills/realizar-ajuste/SKILL.md) y [skills/realizar-ajuste/Software.md](../skills/realizar-ajuste/Software.md). Trabaja siempre en la rama principal y, si ya hay cambios sin preparar o preparados, no los toca ni altera nada ajeno al ajuste, tanto en invocación explícita como en modo implícito.
 
 ## Por qué se salta casi todo
 
