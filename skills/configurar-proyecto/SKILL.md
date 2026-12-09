@@ -33,7 +33,7 @@ En los casos 1 y 2, pregúntale al Director qué tipo de proyecto es, con estas 
 
 Si elige un conector, léelo completo antes de seguir: dice cómo se configura ese tipo de proyecto, y donde indique algo distinto a los pasos generales de abajo, vale lo que dice el conector.
 
-En los casos 3 y 4, identifica qué conector usa el proyecto, si usa alguno (o pregúntaselo si no es evidente), y léelo completo antes de seguir, para comprobar los requisitos locales del computador, la ruta de las reglas personales del linter y los cambios del conector.
+En los casos 3 y 4, identifica qué conector usa el proyecto, si usa alguno (o pregúntaselo si no es evidente), y léelo completo antes de seguir, para comprobar los requisitos locales del computador y los cambios del conector.
 
 ## 3. Ejecutar según el caso
 
@@ -63,8 +63,7 @@ En los casos 3 y 4, identifica qué conector usa el proyecto, si usa alguno (o p
 ### Caso 3: Proyecto recién clonado en otro computador
 
 1. Si existe `~/.trabajo-agentico/`, anota el proyecto en `~/.trabajo-agentico/Proyectos.md` si todavía no está.
-2. Si existen reglas personales del linter en `~/.trabajo-agentico/` y el conector del proyecto indica dónde van, cópialas a esa carpeta.
-3. Lee `Fuera de Git.md` si existe en la raíz del proyecto, e indícale al Director qué archivos debe copiar desde el otro computador y qué enlaces de `Archivos/` faltan por crear (como dice «Las carpetas compartidas de Archivos», en `../../Configuración.md`).
+2. Lee `Fuera de Git.md` si existe en la raíz del proyecto, e indícale al Director qué archivos debe copiar desde el otro computador y qué enlaces de `Archivos/` faltan por crear (como dice «Las carpetas compartidas de Archivos», en `../../Configuración.md`).
 
 ### Caso 4: Proyecto ya conectado (poner al día)
 

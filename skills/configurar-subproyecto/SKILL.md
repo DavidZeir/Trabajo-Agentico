@@ -62,7 +62,7 @@ Cada subproyecto tiene una letra, en el orden en que se crean: A para el primero
 3. **Ordenar lo que ya había (solo en el Caso 2):** Si las bases ya tenían cosas del subproyecto, sueltas en otros documentos o en una subcarpeta que no tiene la forma de un subproyecto, repártelas en los documentos de su carpeta sin perder nada, y quítalas de donde estaban:
    - **Lo que hoy vale:** A un documento dueño del subproyecto, escrito en presente.
    - **Las decisiones:** Las que ya tienen número en unas `Decisiones.md` se quedan ahí, con su número, porque son historia y otros documentos las pueden citar. Solo se actualiza a dónde apuntan, si su documento dueño pasa a la carpeta del subproyecto. Si arriba hay otro documento con el mismo nombre, como `Justificación.md`, la flecha lleva un enlace relativo con la sección, como `→ [Justificación](MarcaY/ProductoZ/Justificaci%C3%B3n.md#el-propósito)`, porque el nombre solo llevaría al de arriba. Las que estaban sueltas en otros documentos, sin número, pasan a sus `Decisiones.md`, con los números de su letra, cada una apuntando a la sección de su documento dueño.
-   - **Las opciones abiertas:** A sus `Ideas por Decidir.md`.
+   - **Las opciones abiertas:** A sus `Ideas Propuestas.md`.
    - **Los pendientes:** A sus `Tareas Pendientes.md`.
 4. **Conectar con las bases de arriba:**
    - **El índice:** Agrega el subproyecto a la tabla «Por tema» del índice de arriba, con un enlace a su `Índice.md`. El índice de arriba es el `Índice.md` de la carpeta que contiene al subproyecto. Si esa carpeta no tiene uno, como `Bases/MarcaY/` cuando solo agrupa subproyectos, es el de la siguiente carpeta hacia arriba que sí lo tenga, como el de `Bases/`.

@@ -1,4 +1,4 @@
-# Ideas por Decidir
+# Ideas Propuestas
 
 Aquí se guardan las ideas que el Director quiere retomar antes de decidir si las incluye en el proyecto, cada una bajo la prioridad para volver a considerarla, con la duda que quedó abierta, si la hay.
 

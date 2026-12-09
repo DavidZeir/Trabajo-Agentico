@@ -28,7 +28,7 @@ Si no viene nada, haz una revisión general de las bases. Si viene un tema o un 
 - También son contradicciones: una idea que `Ideas Descartadas.md` ya descartó pero sigue apareciendo en otro documento, un concepto con un nombre distinto al que le da el Glosario y lo que un subproyecto contradiga de las bases de arriba.
 - Si las bases tienen subproyectos, revisa también sus carpetas junto con las de arriba.
 - Comprueba si alguna decisión de las bases contradice una idea de `Ideas Aprobadas.md`. Señala también si falta la referencia en su documento dueño o si una referencia apunta a una idea que ya salió de `Ideas Aprobadas.md`.
-- No leas `Ideas por Decidir.md` durante la revisión.
+- No leas `Ideas Propuestas.md` durante la revisión.
 - **Corrección automática solo para lo mecánico:** Puedes corregir en bucle (hasta 5 vueltas, volviendo a correr «Comprobar las citas» y revisando las secciones tocadas en cada vuelta) únicamente los fallos mecánicos inequívocos que no alteran ninguna decisión del proyecto, por ejemplo citas rotas cuyo destino correcto es evidente, erratas claras, nombres escritos distinto al Glosario sin cambiar el sentido o referencias vencidas a ideas que ya salieron de `Ideas Aprobadas.md`. Nunca edites ni resuelvas por tu cuenta contradicciones de fondo, huecos de lógica de negocio, cambios de arquitectura o tecnologías, ni ningún caso con ambigüedad: todo eso se reporta para que el Director decida.
 
 ## Qué entregar

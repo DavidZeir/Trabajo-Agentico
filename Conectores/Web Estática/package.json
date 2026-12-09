@@ -1,0 +1,8 @@
+{
+  "private": true,
+  "scripts": {
+    "verificador": "node Programas/verificador.mjs",
+    "alistar": "node Programas/alistar.mjs",
+    "iniciar": "node Programas/iniciar.mjs"
+  }
+}

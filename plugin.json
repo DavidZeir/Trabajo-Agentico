@@ -1,8 +1,8 @@
 {
 	"$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
 	"name": "trabajo-agentico",
-	"version": "1.3.0",
-	"description": "Método abierto para dirigir proyectos y negocios con agentes de IA en archivos propios, comprobaciones sin IA y revisión independiente.",
+	"version": "1.4.0",
+	"description": "Un método de trabajo para realizar proyectos de cualquier tipo (negocios, software, diseño, contenido y más) con cualquier agente de IA. Guarda tus decisiones, reglas y hoja de ruta en archivos propios de texto, ordena tus ideas, ejecuta paso a paso y comprueba cada resultado.",
 	"author": {
 		"name": "DavidZeir"
 	},

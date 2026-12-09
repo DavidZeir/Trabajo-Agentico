@@ -1,0 +1,9 @@
+# Bloque base para proyectos de .NET. Agrega estas líneas al .gitignore del proyecto, conservando los bloques de Plantilla .gitignore de Trabajo Agéntico.
+[Bb]in/
+[Oo]bj/
+[Tt]est[Rr]esult*/
+publish/
+*.user
+*.suo
+*.rsuser
+*.pubxml

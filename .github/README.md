@@ -1,10 +1,10 @@
 # Trabajo Agéntico
 
-**Dirige proyectos y negocios con agentes de IA, en archivos que son tuyos.**
+**Un método de trabajo para realizar proyectos de cualquier tipo (negocios, software, diseño, contenido y más) con cualquier agente de IA. Guarda tus decisiones, reglas y hoja de ruta en archivos propios de texto, ordena tus ideas, ejecuta paso a paso y comprueba cada resultado.**
 
-La mayoría usa la IA como un chat al que le pregunta algo y le copia la respuesta, o paga una docena de herramientas que se quedan con sus datos y su forma de trabajar. Trabajo Agéntico propone otra cosa: escribir cómo se hace tu trabajo en archivos propios, en español claro, y dejar que los agentes lo ejecuten de principio a fin, mientras tú decides el rumbo y apruebas cada resultado.
+La mayoría usa la IA como un chat al que le pregunta algo y le copia la respuesta, o paga una docena de herramientas que se quedan con sus datos y su forma de trabajar. Trabajo Agéntico propone otra cosa: dirigir tus proyectos y negocios desde archivos propios, en español claro, dejando que los agentes ejecuten de principio a fin mientras tú decides el rumbo y apruebas cada entrega.
 
-El método es abierto y viene listo para **Claude Code**, **Codex** y **Antigravity** (Google), con una suscripción desde unos 20 dólares al mes, sin servidores propios ni cuotas por cada área. Además, no te amarra a ninguno: si mañana sale un modelo o una herramienta mejor, cambias de herramienta y conservas tus bases, tus procesos y todo lo aprendido.
+El método es abierto y viene listo para **Codex/ChatGPT**, **Antigravity/Gemini** y **Claude**, con una suscripción desde unos 20 dólares al mes, sin servidores propios ni cuotas por cada área. Además, no te amarra a ninguno: si mañana sale un modelo o una herramienta mejor, cambias de herramienta y conservas tus bases, tus procesos y todo lo aprendido.
 
 ---
 
@@ -37,7 +37,7 @@ Imagina que quieres agregar un buscador a tu tienda en línea:
 
 | Si quieres...                                                | Empieza aquí                                            |
 | ------------------------------------------------------------ | ------------------------------------------------------- |
-| Instalar el método y arrancar tu primer proyecto             | [Configuración](../Configuración.md)                       |
+| Instalar el método e iniciar tu primer proyecto              | [Configuración](../Configuración.md)                       |
 | Conocer la filosofía completa y cómo está armado por dentro  | [Introducción al método](../Introducción.md)               |
 | Ver los procesos paso a paso con sus diagramas               | [Procesos](../Procesos/)                                   |
 | Explorar las instrucciones en español que siguen los agentes | [Habilidades](../Comunes/Índice.md)                    |

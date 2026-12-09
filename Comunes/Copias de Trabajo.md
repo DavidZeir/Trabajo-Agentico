@@ -13,7 +13,7 @@ La subsección «Copias de trabajo» ya viene en la sección de Trabajo Agéntic
 Ninguno de los dos necesita pasos a mano. Si algo falla, cada uno se detiene con un mensaje que dice qué hacer. Si el proyecto tiene subproyectos, `npm run alistar` se corre dentro de cada uno que trae la copia.
 
 - **`npm run alistar`:** Deja una copia de trabajo lista, y nunca se corre en la carpeta principal:
-  - **Archivos que se copian de la carpeta principal:** Los que hacen falta y no están en git, porque una copia de trabajo nueva solo trae lo que está en git. Por ejemplo, `USE Scribe/USE Scribe.exe`, que la aplicación necesita, y las reglas personales del linter, para que el Verificador de la copia de trabajo también las use. Nunca las claves.
+  - **Archivos que se copian de la carpeta principal:** Los que hacen falta y no están en git, porque una copia de trabajo nueva solo trae lo que está en git. Por ejemplo, `USE Scribe/USE Scribe.exe`, que la aplicación necesita. Nunca las claves.
   - **Archivos que se enlazan:** Las claves de desarrollo, con un enlace simbólico a las de la carpeta principal, para que nunca se copien. El enlace se crea, como con `cmd /c mklink`, sin permisos de administrador, cuando Windows tiene activo el modo de programador. Si no se puede crear, el comando se detiene y dice que hay que activar ese modo, en vez de copiarlas.
   - **Dependencias:** Los paquetes que el proyecto descarga, como `node_modules`, que git no trae: el comando que los instala en la copia de trabajo, como `npm ci`, y la carpeta donde se corre.
   - **Base de datos:** El comando que crea la base de datos local y le carga datos de prueba inventados, nunca los de producción. Si la aplicación no tiene base de datos, esta parte no va.

@@ -23,7 +23,7 @@ Los documentos dueños especifican cada parte del proyecto en presente («se gua
 | Orden de los pasos, objetivo, criterios de aceptación y razón de su lugar en el plan | [Pasos Pendientes](Pasos%20Pendientes.md) |
 | Pasos completados, con sus criterios de aceptación y la fecha de cierre | [Pasos Terminados](Pasos%20Terminados.md) |
 | Registro de decisiones, con su fecha y su porqué | [Decisiones](Decisiones.md) |
-| Propuestas por decidir, ordenadas por su prioridad de revisión | [Ideas por Decidir](Ideas%20por%20Decidir.md) |
+| Propuestas por decidir, ordenadas por su prioridad de revisión | [Ideas Propuestas](Ideas%20Propuestas.md) |
 | Ideas aprobadas, con su prioridad | [Ideas Aprobadas](Ideas%20Aprobadas.md) |
 | Ideas que se discutieron y se descartaron, con su porqué | [Ideas Descartadas](Ideas%20Descartadas.md) |
 | Diseño: la marca y cómo se ve en cada medio, con la esencia, los lineamientos, la voz y el tono, el logo, los colores, las letras, los espacios, las formas, la interfaz que comparten todos los medios, con sus controles, y lo propio de la web, como su ancho | [Diseño](Diseño.md) |

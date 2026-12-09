@@ -10,7 +10,7 @@ const Programas = LeerJson(path.join(Carpeta, 'Modelos.json'), 'Modelos.json tie
 const Papeles = ['Líder', 'Implementador', 'RevisorEtapa', 'RevisorPrincipal']; // Los papeles de cada programa.
 const PapelesConPrograma = ['RevisorEtapa', 'RevisorPrincipal']; // Los revisores dicen además de qué programa son, porque se llaman por la terminal y pueden ser de cualquiera: si son del mismo programa de su sección, no hay revisor externo. El Líder es la sesión y el Implementador es un agente suyo, así que son del programa de su sección.
 const Paradas = ['RevisarPruebas', 'AprobarPlan', 'RevisarCadaEtapa', 'AprobarAntesDeSubir']; // Las paradas del Director en el flujo. Todas se pueden apagar, salvo la de antes de subir.
-const VueltasMáximas = ['RevisorPlan', 'RevisorPruebas', 'RevisorEtapa', 'RevisorPuerta', 'RevisorFinal', 'RevisarYCorregir']; // Los revisores con vueltas máximas: cuántas veces vuelve a revisar cada uno mientras siga encontrando algo bloqueante. El Revisor de Etapa es el mismo en un paso y en un cambio, y RevisarYCorregir es el techo de la habilidad del mismo nombre.
+const VueltasMáximas = ['RevisorPlan', 'RevisorPruebas', 'RevisorEtapa', 'RevisorFinal', 'RevisarYCorregir']; // Los revisores con vueltas máximas: cuántas veces vuelve a revisar cada uno mientras siga encontrando algo bloqueante. El Revisor de Etapa es el mismo en un paso y en un cambio, y RevisarYCorregir es el techo de la habilidad del mismo nombre.
 const Argumentos = LeerArgumentos(process.argv.slice(2));
 const RutaPreferencias = Argumentos.archivo ??
 	(Argumentos.integrado ? path.join(Raíz, 'Locales', 'Preferencias.json') : path.join(os.homedir(), '.trabajo-agentico', 'Preferencias.json')); // Por defecto lee ~/.trabajo-agentico/Preferencias.json (paquete de habilidades). --integrado lee Locales/Preferencias.json y --archivo sirve para probar otra copia.
@@ -178,7 +178,7 @@ function ComprobarParadas(paradas) { // Comprueba que estén las cuatro paradas,
 }
 
 
-function ComprobarVueltasMáximas(vueltas) { // Comprueba que estén las vueltas máximas de los cinco revisores y de revisar-y-corregir, cada una un número entero de 1 en adelante, para que ninguna revisión se apague sin querer con un 0.
+function ComprobarVueltasMáximas(vueltas) { // Comprueba cada clave de VueltasMáximas, exigiendo un número entero de 1 en adelante para que ninguna revisión se apague sin querer con un 0.
 
 	if (ComprobarClaves(vueltas, VueltasMáximas, 'VueltasMáximas')) {
 

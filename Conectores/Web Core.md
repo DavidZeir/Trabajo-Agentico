@@ -41,9 +41,9 @@ Lo que hace falta saber en los proyectos web hechos desde Web Core, la plantilla
 - **Los controles básicos:** `static/css/global.css` trae el botón, los campos, los enlaces y el foco, con el estilo de Web Core. El primer paso que toque la interfaz los rehace en el estilo de la marca, como dice «Los controles» de `Diseño.md`.
 - **Las reglas generales de TypeScript del linter:** El original está en Web Core, en `Programas/reglas-typescript.mts`, y cada proyecto hecho desde Web Core guarda una copia idéntica. Cuando cambian, el cambio se lleva a los proyectos de `~/.trabajo-agentico/Proyectos.md` que están hechos desde Web Core.
 
-## Las reglas personales
+## Las reglas de estilo
 
-Si hay reglas personales del linter en `~/.trabajo-agentico/reglas-personales.mts`, su copia va en `Programas/reglas-personales.mts` del proyecto (como dice `../Comunes/Verificador.md`), y el `.gitignore` de la raíz las deja fuera de git, estén donde estén.
+Si el Director tiene reglas de estilo del linter en `~/.trabajo-agentico/reglas-estilo.mts`, se copian en `Programas/reglas-estilo.mts` del proyecto (como dice `../Comunes/Verificador.md`) y entran al repositorio como parte de las reglas del proyecto. Al publicar una copia para terceros con `Copiar.mjs`, ese archivo se incluye por defecto junto con el resto del código en git, así que si no se quiere publicar, se excluye en la copia pública.
 
 ## Pruebas enfocadas
 

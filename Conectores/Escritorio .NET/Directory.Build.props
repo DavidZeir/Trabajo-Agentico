@@ -1,0 +1,16 @@
+<Project>
+
+  <PropertyGroup Condition="'$(UsingMicrosoftNETSdk)' == 'true'"> <!-- Aplica solo a proyectos del SDK de .NET, sin tocar proyectos de .NET Framework o empaquetadores clásicos. -->
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors> <!-- Cualquier aviso, del compilador o de los analizadores, detiene la compilación. -->
+    <AnalysisLevel>latest-recommended</AnalysisLevel> <!-- Reglas de calidad de .NET recomendadas en su versión más reciente. -->
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild> <!-- Las reglas de estilo IDE de .editorconfig también se revisan al compilar, no solo en el editor. -->
+  </PropertyGroup>
+
+  <!-- Si el proyecto usa un analizador propio de reglas de estilo en C#, descomenta y apunta a sus DLL:
+  <ItemGroup Condition="'$(UsingMicrosoftNETSdk)' == 'true'">
+    <Analyzer Include="$(MSBuildThisFileDirectory)Programas\ReglasEstilo\ReglasEstiloCSharp.dll" />
+    <Analyzer Include="$(MSBuildThisFileDirectory)Programas\ReglasEstilo\ReglasEstiloCSharp.Arreglos.dll" />
+  </ItemGroup>
+  -->
+
+</Project>

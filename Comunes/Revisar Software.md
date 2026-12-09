@@ -2,7 +2,7 @@
 
 Complementa `./Revisores.md` con lo propio del software: se envían los dos juntos en cada pedido a un revisor de software, como dice `./Llamar a Revisores.md`.
 
-## Qué buscar como Revisor de Etapa, de Puerta, Final o Puntual
+## Qué buscar como Revisor de Etapa, Final o Puntual
 
 - Errores y regresiones en la lógica de negocio.
 - Si el código tiene sentido y si la lógica de negocio está bien integrada con el resto del repositorio.

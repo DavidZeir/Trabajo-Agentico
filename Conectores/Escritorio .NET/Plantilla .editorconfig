@@ -1,0 +1,31 @@
+# Bloque base para proyectos de C#. Agrega esta sección al .editorconfig de la raíz del proyecto (después de [*]).
+[*.cs]
+indent_style = space
+indent_size = 4
+tab_width = 4
+
+# IDE0007: var cuando el tipo es evidente por el lado derecho de la asignación.
+csharp_style_var_when_type_is_apparent = true
+dotnet_diagnostic.IDE0007.severity = warning
+
+# IDE0161: Namespace de archivo, sin bloque de llaves.
+csharp_style_namespace_declarations = file_scoped
+dotnet_diagnostic.IDE0161.severity = warning
+
+# IDE0028, IDE0301 e IDE0305: Expresiones de colección modernas, como [.. elementos] en vez de elementos.ToList().
+dotnet_style_prefer_collection_expression = when_types_loosely_match
+dotnet_style_collection_initializer = true
+dotnet_diagnostic.IDE0028.severity = warning
+dotnet_diagnostic.IDE0301.severity = warning
+dotnet_diagnostic.IDE0305.severity = warning
+
+# IDE0040: Los tipos y los miembros declaran explícitamente su accesibilidad, salvo los miembros de las interfaces.
+dotnet_style_require_accessibility_modifiers = for_non_interface_members
+dotnet_diagnostic.IDE0040.severity = warning
+
+# Reglas propias del proyecto de pruebas. Reemplaza MiApp.Pruebas por el nombre de tu proyecto de pruebas.
+[MiApp.Pruebas/**.cs]
+# IDE0130: Permite que las subcarpetas de pruebas (como pesadas/aceptacion/) usen el namespace de su categoría.
+dotnet_diagnostic.IDE0130.severity = none
+# CA1707: Permite guiones bajos en los nombres de las pruebas, como Sumar_CasosCríticos.
+dotnet_diagnostic.CA1707.severity = none

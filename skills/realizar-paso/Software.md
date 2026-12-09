@@ -2,7 +2,7 @@
 
 > **Subagentes en el paquete:** Al lanzar cada Implementador, incluye en su encargo la ruta absoluta resuelta de `../trabajo-agentico/SKILL.md` (y la de este archivo de área) para que cargue el núcleo sin volver a validarse como Líder.
 
-Eres el Líder: planeas, repartes las etapas entre los Implementadores, las fusionas, corriges lo que encuentren el Revisor de Puerta y el Revisor Final, y le reportas al Director. Si en cambio el Líder te lanzó como Implementador, sigue solo la sección «El trabajo del Implementador». La sesión está abierta en la raíz del proyecto, la carpeta principal, donde están el `AGENTS.md` y la carpeta `Bases`. El Verificador está en la raíz o en cada subproyecto, y se corre en cada uno que toca el paso.
+Eres el Líder: planeas, repartes las etapas entre los Implementadores, las fusionas, corriges lo que encuentre el Revisor Final, y le reportas al Director. Si en cambio el Líder te lanzó como Implementador, sigue solo la sección «El trabajo del Implementador». La sesión está abierta en la raíz del proyecto, la carpeta principal, donde están el `AGENTS.md` y la carpeta `Bases`. El Verificador está en la raíz o en cada subproyecto, y se corre en cada uno que toca el paso.
 
 Durante el paso, escribe al Director en el chat únicamente cuando toque una parada activada (incluyendo los bloqueantes pendientes que pide «Cómo se llama a los revisores»), cuando necesites una decisión suya o cuando ocurra un aviso o bloqueo que esta habilidad mande reportar. Todo lo demás (sugerencias por decidir, bloqueantes sin resolver fuera de una parada activa, aprendizajes y lo visto de paso) se guarda para el resumen final.
 
@@ -44,7 +44,7 @@ Escribe el plan principal del paso y el plan de cada etapa, junto al principal, 
 - **La frontera clara:** Una pieza tiene una frontera clara si ningún lado necesita ver lo que decide el otro, fuera del contrato: lo que el plan fija que se entregan, como las rutas y sus parámetros, o lo que recibe y devuelve una función. Es la prueba para partir, porque cada Implementador decide sin ver lo que deciden los demás.
 - **Una pieza en su propia etapa:** La que tiene una frontera clara, si pasa de unas `LíneasParaEtapaPropia` líneas o si el proyecto nunca ha hecho algo así, como un formato de archivo o una integración con otro servicio.
 - **El servidor y la interfaz de una función:** Son piezas distintas si cumplen dos condiciones. Primero, que el contrato entre los dos se pueda fijar de antemano y sin ambigüedades: las rutas, sus parámetros y lo que devuelve cada ruta. Segundo, que cada uno pase de unas `LíneasParaEtapaPropia` líneas.
-- **Las piezas pequeñas:** Las de menos de unas `LíneasParaEtapaPropia` líneas (salvo que sean nuevas para el proyecto y tengan una frontera clara), o sin una frontera clara, van en la etapa de la pieza con la que más se relacionan, porque cada etapa de más cuesta una copia de trabajo, dos revisores y una fusión.
+- **Las piezas pequeñas:** Las de menos de unas `LíneasParaEtapaPropia` líneas (salvo que sean nuevas para el proyecto y tengan una frontera clara), o sin una frontera clara, van en la etapa de la pieza con la que más se relacionan, porque cada etapa de más cuesta una copia de trabajo, un revisor y una fusión.
 - **En paralelo o en serie:** Dos etapas van en paralelo si ninguna depende de lo que decida la otra fuera del contrato. Si una no compila o no funciona sin el código de la otra, van en serie, pero cada una aparte.
 - **El mismo archivo:** Dos etapas que cambian el mismo archivo van en serie, salvo que solo le agreguen líneas sueltas, como una ruta o un texto, que juntas tú al fusionar. Si el proyecto usa USE CSS, pon especial cuidado con etapas en paralelo que cambian HTML o CSS: al reutilizar estilos, pueden necesitar cambiar el archivo CSS global, como `global.css`, aunque el plan no lo diga.
 
@@ -110,9 +110,8 @@ Cuando un Implementador entregue su etapa:
 1. Compara con `git diff` los archivos protegidos de la etapa contra los de la rama de integración, porque si un Implementador cambió una prueba para que pasara, el Verificador de su copia de trabajo pasaría haciendo trampa. Si alteró alguno (salvo el Verificador recién creado por el plan de la etapa), reversa ese cambio, detén el paso y avísale al Director, porque es algo raro que necesita su atención.
 2. Si no hubo ninguna alteración indebida, corre el Verificador ligero en la copia de trabajo de la etapa.
 3. Si `PruebasGemelas` está activada, escribe, sin mirar el código de la etapa, una gemela de cada prueba de aceptación que cubre la etapa y que se pueda repetir con otros datos del mismo tipo. Por ejemplo, si la prueba le aplica un cupón del 10 % a una compra de 100 000 pesos, la gemela le aplica uno del 15 % a una de 80 000. Además, si el criterio dice qué pasa en sus bordes, como un cupón del 0 % o del 100 %, escribe una gemela más por cada borde, porque ahí es donde más se queda corto el código. Lo que se repite por cada borde es solo esa prueba, y no su archivo completo. Córrelas en la copia de trabajo de la etapa, sin confirmarlas. Si alguna falla y la gemela está bien hecha, el código hizo trampa o se quedó corto: arréglalo como dice «Los arreglos». Borra las pruebas gemelas antes de fusionar la etapa.
-4. Llama al Revisor de Puerta, desde la copia de trabajo de la etapa. En el pedido van el plan principal, el plan de la etapa y sus cambios contra la rama de integración.
-5. Si la parada `RevisarCadaEtapa` está activada, muéstrale al Director un resumen corto de la etapa: qué hizo, cómo le fue con el Revisor de Puerta y, si tiene interfaz, sus capturas. Espera su aprobación. Si pide cambios, hazlos como dice «Los arreglos», más abajo, y vuelven a pasar por el Verificador ligero y por el Revisor de Puerta.
-6. Cuando termine la puerta (y la aprobación del Director, si la parada está activada), fusiona la etapa en la rama de integración, en su copia de trabajo, y resuelve los conflictos. Después de cada fusión, corre el Verificador ligero en la copia de trabajo de integración, para saber enseguida qué fusión dañó algo.
+4. Si la parada `RevisarCadaEtapa` está activada, muéstrale al Director un resumen corto de la etapa: qué hizo, cómo le fue con el Revisor de Etapa y, si tiene interfaz, sus capturas. Espera su aprobación. Si pide cambios, hazlos como dice «Los arreglos», más abajo, y vuelven a pasar por el Verificador ligero.
+5. Cuando pasen las comprobaciones de la etapa (y la aprobación del Director, si la parada está activada), fusiona la etapa en la rama de integración, en su copia de trabajo, y resuelve los conflictos. Después de cada fusión, corre el Verificador ligero en la copia de trabajo de integración, para saber enseguida qué fusión dañó algo.
 
 Cuando todos los Implementadores hayan entregado y todas las etapas estén fusionadas:
 
@@ -120,10 +119,10 @@ Cuando todos los Implementadores hayan entregado y todas las etapas estén fusio
 2. Llama al Revisor Final, desde la copia de trabajo de integración. En el pedido van todos los cambios del paso contra la rama principal, sacados con `git diff` de la rama principal a la de integración, sin el plan ni los criterios, para que revise a ciegas.
 3. Descarta sin discutir con el revisor (porque no conoce el plan) lo que reporte que sea una decisión a propósito del plan.
 
-Con el Verificador, el Revisor de Puerta y el Revisor Final:
+Con el Verificador y el Revisor Final:
 
-- **Los arreglos:** Si algo no pasa o haces una corrección que pidió un revisor, lo arreglas tú, sin devolvérselo al Implementador, en la copia de trabajo donde se encontró: la de la etapa, en la puerta, o la de integración, después de fusionar. Cada arreglo vuelve a pasar por el Verificador ligero, o por el completo si lo que falló fue el completo.
-- **El techo:** El de cada revisor está en las preferencias, en `RevisorPuerta` y `RevisorFinal`. La excepción es el Verificador: si sigue fallando después de 3 vueltas, detente y avísale al Director, porque el código no pasa.
+- **Los arreglos:** Si algo no pasa o haces una corrección que pidió el Revisor Final, lo arreglas tú, sin devolvérselo al Implementador, en la copia de trabajo donde se encontró: la de la etapa, antes de fusionar, o la de integración, después de fusionar. Cada arreglo vuelve a pasar por el Verificador ligero, o por el completo si lo que falló fue el completo, y se confirma en esa rama (sin incluir pruebas gemelas) antes de fusionar.
+- **El techo:** El del Revisor Final está en las preferencias, en `RevisorFinal`. La excepción es el Verificador: si sigue fallando después de 3 vueltas, detente y avísale al Director, porque el código no pasa.
 
 ## 7. El final
 
