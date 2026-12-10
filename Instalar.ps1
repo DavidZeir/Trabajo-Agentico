@@ -44,19 +44,19 @@
 
 	function PedirPlataformas { # Pregunta al usuario que programas de IA usa para instalar solo sus CLI y su plugin.
 		Write-Host ''
-		Write-Host '=== Instalador de Trabajo Agéntico ===' -ForegroundColor Cyan
-		Write-Host 'Solo se instalará lo que falte en tu computador.'
+		Write-Host '=== Instalador de Trabajo Agentico ===' -ForegroundColor Cyan
+		Write-Host 'Solo se instalara lo que falte en tu computador.'
 		Write-Host ''
-		Write-Host '¿Qué programas vas a usar? Escribe los números separados por coma (ejemplo: 1 o 1,2):'
+		Write-Host 'Que programas vas a usar? Escribe los numeros separados por coma (ejemplo: 1 o 1,2):'
 		Write-Host '  1. Codex/ChatGPT'
 		Write-Host '  2. Antigravity/Gemini'
 		Write-Host '  3. Claude'
 		while ($true) {
-			$entrada = (Read-Host 'Tu elección').Trim()
+			$entrada = (Read-Host 'Tu eleccion').Trim()
 			$partes = $entrada -split ',' | ForEach-Object { $_.Trim() } | Where-Object { $_ -ne '' }
 			$validas = $partes | Where-Object { $_ -in @('1', '2', '3') } | Select-Object -Unique
 			if ($partes.Count -gt 0 -and $validas.Count -eq $partes.Count) { return @($validas) }
-			Write-Host 'Escribe solo números entre 1 y 3 separados por coma (ejemplo: 1 o 1,3).' -ForegroundColor Yellow
+			Write-Host 'Escribe solo numeros entre 1 y 3 separados por coma (ejemplo: 1 o 1,3).' -ForegroundColor Yellow
 		}
 	}
 
@@ -67,21 +67,21 @@
 			return
 		}
 		if ($efectiva -eq 'AllSigned') {
-			throw 'Este equipo exige scripts firmados (AllSigned). Para evitar rebajar esa política por tu cuenta, consulta con el administrador o ajústala manualmente antes de continuar.'
+			throw 'Este equipo exige scripts firmados (AllSigned). Para evitar rebajar esa politica por tu cuenta, consulta con el administrador o ajustala manualmente antes de continuar.'
 		}
-		Write-Host 'Configurando la directiva de ejecución de PowerShell (RemoteSigned para tu usuario)...'
+		Write-Host 'Configurando la directiva de ejecucion de PowerShell (RemoteSigned para tu usuario)...'
 		Set-ExecutionPolicy -Scope CurrentUser RemoteSigned -Force
 		Write-Host '[OK] Directiva de PowerShell configurada.' -ForegroundColor Green
 	}
 
 	function InstalarConWinget([string]$idPaquete, [string]$nombreVisible, [string]$urlManual) { # Instala un requisito con winget, que solo pide permiso de Windows si hace falta.
 		if (-not (ExisteComando 'winget')) {
-			throw "Falta $nombreVisible y no se encontró winget en este computador. Instálalo desde $urlManual y vuelve a correr este instalador."
+			throw "Falta $nombreVisible y no se encontro winget en este computador. Instalalo desde $urlManual y vuelve a correr este instalador."
 		}
 		Write-Host "Instalando $nombreVisible con winget (puede aparecer una ventana de permiso de Windows)..."
 		& winget install --id $idPaquete -e --accept-source-agreements --accept-package-agreements | Out-Host
 		if ($LASTEXITCODE -ne 0) {
-			throw "No se pudo instalar $nombreVisible con winget. Instálalo desde $urlManual y vuelve a correr este instalador."
+			throw "No se pudo instalar $nombreVisible con winget. Instalalo desde $urlManual y vuelve a correr este instalador."
 		}
 		ActualizarPath
 	}
@@ -90,14 +90,14 @@
 		if (ExisteComando 'git') {
 			EjecutarSilencioso { & git --version } | Out-Null
 			if ($LASTEXITCODE -eq 0) {
-				Write-Host '[OK] Git ya está instalado.' -ForegroundColor Green
+				Write-Host '[OK] Git ya esta instalado.' -ForegroundColor Green
 				return $false
 			}
 		}
 		InstalarConWinget 'Git.Git' 'Git' 'https://git-scm.com'
 		EjecutarSilencioso { & git --version } | Out-Null
 		if ($LASTEXITCODE -ne 0) {
-			throw 'Git se instaló pero esta ventana todavía no lo encuentra. Abre un PowerShell nuevo y vuelve a correr este instalador.'
+			throw 'Git se instalo pero esta ventana todavia no lo encuentra. Abre un PowerShell nuevo y vuelve a correr este instalador.'
 		}
 		Write-Host '[OK] Git instalado.' -ForegroundColor Green
 		return $true
@@ -106,7 +106,7 @@
 	function AsegurarNode { # Comprueba si Node.js 22+ y npm estan disponibles y los instala o actualiza solo si faltan.
 		$mayor = VersionMayorNode
 		if ($mayor -ge $NodeMinimo) {
-			Write-Host "[OK] Node.js ya está instalado ($(& node --version))." -ForegroundColor Green
+			Write-Host "[OK] Node.js ya esta instalado ($(& node --version))." -ForegroundColor Green
 			return $false
 		}
 		if ($mayor -gt 0) {
@@ -116,13 +116,13 @@
 				($env:NVM_SYMLINK -and $carpetaNode.StartsWith($env:NVM_SYMLINK, [System.StringComparison]::OrdinalIgnoreCase)) -or
 				($env:FNM_MULTISHELL_PATH -and $carpetaNode.StartsWith($env:FNM_MULTISHELL_PATH, [System.StringComparison]::OrdinalIgnoreCase))
 			if ($esGestor) {
-				throw "Se encontró Node.js v$mayor gestionado por '$origenNode', pero se requiere v$NodeMinimo+. Activa Node.js $NodeMinimo+ (se recomienda LTS) en tu gestor de versiones y vuelve a correr este instalador."
+				throw "Se encontro Node.js v$mayor gestionado por '$origenNode', pero se requiere v$NodeMinimo+. Activa Node.js $NodeMinimo+ (se recomienda LTS) en tu gestor de versiones y vuelve a correr este instalador."
 			}
-			Write-Host "Se encontró Node.js v$mayor, pero se requiere v$NodeMinimo o superior. Instalando Node.js LTS..." -ForegroundColor Yellow
+			Write-Host "Se encontro Node.js v$mayor, pero se requiere v$NodeMinimo o superior. Instalando Node.js LTS..." -ForegroundColor Yellow
 		}
 		InstalarConWinget 'OpenJS.NodeJS.LTS' 'Node.js LTS' 'https://nodejs.org'
 		if ((VersionMayorNode) -lt $NodeMinimo) {
-			throw "Node.js LTS se instaló pero esta ventana todavía no encuentra la versión $NodeMinimo+. Abre un PowerShell nuevo y vuelve a correr este instalador."
+			throw "Node.js LTS se instalo pero esta ventana todavia no encuentra la version $NodeMinimo+. Abre un PowerShell nuevo y vuelve a correr este instalador."
 		}
 		Write-Host "[OK] Node.js instalado ($(& node --version))." -ForegroundColor Green
 		return $true
@@ -137,7 +137,7 @@
 			ActualizarPath
 			$instaloCli = $true
 		} else {
-			Write-Host '[OK] Codex/ChatGPT CLI ya está instalado.' -ForegroundColor Green
+			Write-Host '[OK] Codex/ChatGPT CLI ya esta instalado.' -ForegroundColor Green
 		}
 		$ayudaCodex = (EjecutarSilencioso { & codex plugin --help }) -join "`n"
 		$versionCodex = (EjecutarSilencioso { & codex --version }) -join ' '
@@ -146,16 +146,16 @@
 			$codexCompatible = ([int]$Matches[1] -gt 0) -or ([int]$Matches[2] -ge 142) # El catalogo en raiz (source.path "./") exige Codex 0.142.0 o superior.
 		}
 		if ($LASTEXITCODE -ne 0 -or -not $codexCompatible -or $ayudaCodex -notmatch 'codex plugin' -or $ayudaCodex -notmatch '\bmarketplace\b') {
-			throw 'Tu versión de Codex/ChatGPT CLI es anterior a 0.142.0 o no soporta este formato de plugin. Actualízala con npm install -g @openai/codex@latest y vuelve a correr este instalador.'
+			throw 'Tu version de Codex/ChatGPT CLI es anterior a 0.142.0 o no soporta este formato de plugin. Actualizala con npm install -g @openai/codex@latest y vuelve a correr este instalador.'
 		}
 		Write-Host 'Instalando o actualizando el plugin en Codex/ChatGPT...'
 		$catalogos = (EjecutarSilencioso { & codex plugin marketplace list }) -join "`n"
 		if ($catalogos -match '(?m)^trabajo-agentico\b') {
 			& codex plugin marketplace upgrade trabajo-agentico | Out-Host
-			if ($LASTEXITCODE -ne 0) { throw 'No se pudo actualizar el catálogo de Trabajo Agéntico en Codex/ChatGPT.' }
+			if ($LASTEXITCODE -ne 0) { throw 'No se pudo actualizar el catalogo de Trabajo Agentico en Codex/ChatGPT.' }
 		} else {
 			& codex plugin marketplace add $Repositorio | Out-Host
-			if ($LASTEXITCODE -ne 0) { throw 'No se pudo registrar el catálogo de Trabajo Agéntico en Codex/ChatGPT.' }
+			if ($LASTEXITCODE -ne 0) { throw 'No se pudo registrar el catalogo de Trabajo Agentico en Codex/ChatGPT.' }
 		}
 		& codex plugin add 'trabajo-agentico@trabajo-agentico' | Out-Host
 		if ($LASTEXITCODE -ne 0) { throw 'No se pudo instalar ni actualizar el plugin en Codex/ChatGPT.' }
@@ -170,11 +170,11 @@
 			Invoke-RestMethod 'https://antigravity.google/cli/install.ps1' | Invoke-Expression | Out-Host
 			ActualizarPath
 			if (-not (ExisteComando 'agy')) {
-				throw 'Antigravity/Gemini CLI se instaló pero esta ventana todavía no encuentra agy. Abre un PowerShell nuevo y vuelve a correr este instalador.'
+				throw 'Antigravity/Gemini CLI se instalo pero esta ventana todavia no encuentra agy. Abre un PowerShell nuevo y vuelve a correr este instalador.'
 			}
 			$instaloCli = $true
 		} else {
-			Write-Host '[OK] Antigravity/Gemini CLI ya está instalado.' -ForegroundColor Green
+			Write-Host '[OK] Antigravity/Gemini CLI ya esta instalado.' -ForegroundColor Green
 		}
 		Write-Host 'Instalando o actualizando el plugin en Antigravity/Gemini...'
 		& agy plugin install $UrlRepositorio | Out-Host
@@ -192,20 +192,20 @@
 			ActualizarPath
 			$instaloCli = $true
 		} else {
-			Write-Host '[OK] Claude CLI ya está instalado.' -ForegroundColor Green
+			Write-Host '[OK] Claude CLI ya esta instalado.' -ForegroundColor Green
 		}
 		$ayudaClaude = (EjecutarSilencioso { & claude plugin --help }) -join "`n"
 		if ($LASTEXITCODE -ne 0 -or $ayudaClaude -notmatch 'claude plugin' -or $ayudaClaude -notmatch '\bmarketplace\b') {
-			throw 'Tu versión de Claude CLI no soporta plugins. Actualízala con npm install -g @anthropic-ai/claude-code@latest y vuelve a correr este instalador.'
+			throw 'Tu version de Claude CLI no soporta plugins. Actualizala con npm install -g @anthropic-ai/claude-code@latest y vuelve a correr este instalador.'
 		}
 		Write-Host 'Instalando o actualizando el plugin en Claude...'
 		$catalogos = (EjecutarSilencioso { & claude plugin marketplace list }) -join "`n"
 		if ($catalogos -match '(?m)\btrabajo-agentico\b') {
 			& claude plugin marketplace update trabajo-agentico | Out-Host
-			if ($LASTEXITCODE -ne 0) { throw 'No se pudo actualizar el catálogo de Trabajo Agéntico en Claude.' }
+			if ($LASTEXITCODE -ne 0) { throw 'No se pudo actualizar el catalogo de Trabajo Agentico en Claude.' }
 		} else {
 			& claude plugin marketplace add $Repositorio | Out-Host
-			if ($LASTEXITCODE -ne 0) { throw 'No se pudo registrar el catálogo de Trabajo Agéntico en Claude.' }
+			if ($LASTEXITCODE -ne 0) { throw 'No se pudo registrar el catalogo de Trabajo Agentico en Claude.' }
 		}
 		$listaJson = (EjecutarSilencioso { & claude plugin list --json }) -join "`n"
 		$registroUsuario = $null
@@ -218,7 +218,7 @@
 			if ($LASTEXITCODE -ne 0) { throw 'No se pudo actualizar el plugin en Claude.' }
 			if ($registroUsuario.enabled -eq $false) {
 				& claude plugin enable 'trabajo-agentico@trabajo-agentico' --scope user | Out-Host
-				if ($LASTEXITCODE -ne 0) { throw 'El plugin se actualizó, pero no se pudo volver a activar en Claude.' }
+				if ($LASTEXITCODE -ne 0) { throw 'El plugin se actualizo, pero no se pudo volver a activar en Claude.' }
 			}
 		} else {
 			& claude plugin install 'trabajo-agentico@trabajo-agentico' --scope user | Out-Host
@@ -240,13 +240,13 @@
 	if ($plataformas -contains '3') { if (InstalarPluginClaude) { $cliNuevos += 'claude' } }
 
 	Write-Host ''
-	Write-Host '=== Instalación completa ===' -ForegroundColor Cyan
+	Write-Host '=== Instalacion completa ===' -ForegroundColor Cyan
 	if ($instaloBase) {
 		Write-Host '- Si vas a seguir usando comandos en la terminal, abre una ventana nueva de PowerShell.'
 	}
 	if ($cliNuevos.Count -gt 0) {
-		Write-Host "- Abre una vez cada comando recién instalado ($($cliNuevos -join ', ')) para iniciar sesión si todavía no lo has hecho."
+		Write-Host "- Abre una vez cada comando recien instalado ($($cliNuevos -join ', ')) para iniciar sesion si todavia no lo has hecho."
 	}
-	Write-Host '- Siguiente paso: abre tu programa de IA y escribe $trabajo-agentico:trabajo-agentico (en Codex/ChatGPT) o /trabajo-agentico (en Antigravity/Gemini o Claude) para terminar la configuración guiada.'
+	Write-Host '- Siguiente paso: abre tu programa de IA y escribe $trabajo-agentico:trabajo-agentico (en Codex/ChatGPT) o /trabajo-agentico (en Antigravity/Gemini o Claude) para terminar la configuracion guiada.'
 	Write-Host ''
 }

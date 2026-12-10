@@ -14,7 +14,7 @@ Después, según el tema.
 
 ## Por tema
 
-Cada tema tiene un solo documento dueño, y los demás lo enlazan en vez de repetirlo. Si otro documento dice algo distinto sobre ese tema, vale lo que dice el documento dueño, y el otro se corrige.
+Cada tema tiene un solo documento dueño, y los demás lo enlazan en vez de repetirlo. Si otro documento dice algo distinto sobre ese tema, vale lo que dice el documento dueño, y el otro se corrige. Esta tabla es solo el punto de partida: cada proyecto suma aquí sus propios documentos dueños según sus temas (como producto, tecnología, arquitectura u operación).
 
 Los documentos dueños especifican cada parte del proyecto en presente («se guarda», no «se guardará»).
 

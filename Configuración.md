@@ -9,11 +9,11 @@ Una sola vez en cada computador. El modo predeterminado y recomendado es el **pa
 ### Instalación rápida (recomendada)
 
 1. **Correr el instalador de una sola línea:**
-   - **Windows** (en un PowerShell abierto desde el menú Inicio, sin administrador, y nunca desde la terminal interna de una app de IA):
+   - **Windows:** Presiona la tecla Windows (o haz clic en **Inicio**), escribe **PowerShell**, ábrelo normal (sin elegir «Ejecutar como administrador», y nunca desde la terminal interna de una app de IA), pega este comando y presiona **Enter**:
      ```powershell
      irm https://raw.githubusercontent.com/DavidZeir/Trabajo-Agentico/main/Instalar.ps1 | iex
      ```
-   - **macOS y Linux** (en la Terminal):
+   - **macOS y Linux:** Abre la aplicación **Terminal** (en macOS presiona `Cmd + Espacio`, escribe **Terminal** y pulsa **Enter**. En Linux presiona `Ctrl + Alt + T` o búscala en el menú de aplicaciones), pega este comando y presiona **Enter**:
      ```bash
      curl -fsSL https://raw.githubusercontent.com/DavidZeir/Trabajo-Agentico/main/Instalar.sh | bash
      ```
@@ -86,13 +86,11 @@ Pensado para quien trabaja todo su computador con Trabajo Agéntico, desarrolla 
 
 ## Inicio de un proyecto
 
-1. Crear el repositorio en GitHub, privado y vacío: sin README, sin `.gitignore` y sin licencia. Es privado porque las bases y el historial de los pasos van en él. Si algún día quieres compartir el código, se publica una copia sin ellos en otro repositorio, como explica `Plantilla .gitignore`.
+1. En el computador, crea la carpeta donde va a quedar todo el proyecto, con el nombre del proyecto, que es el que van a usar sus bases. No debe quedar dentro de OneDrive ni de Dropbox, porque sincronizar una carpeta con git da problemas.
 
-2. En el computador crear la carpeta donde va a quedar todo el proyecto, con el nombre del proyecto, que es el que van a usar sus bases. No debe quedar dentro de OneDrive ni de Dropbox, porque sincronizar una carpeta con git da problemas.
+2. Abre Codex/ChatGPT, Antigravity/Gemini o Claude en esa carpeta e invoca `/configurar-proyecto` (o elige `configurar-proyecto` desde `/skills` en Codex/ChatGPT). La habilidad te guía paso a paso para elegir si empiezas solo en este computador o conectado a un repositorio privado de GitHub (y cómo crearlo o iniciar sesión), copia las plantillas del método y configura el conector si el proyecto usa una tecnología con conector propio. Si ya creaste un repositorio privado y vacío en GitHub (sin README, `.gitignore` ni licencia, porque las bases entran a git), puedes pegarle su dirección desde el principio.
 
-3. Abrir Codex/ChatGPT, Antigravity/Gemini o Claude en esa carpeta e invocar `/configurar-proyecto` (o elegir `configurar-proyecto` desde `/skills` en Codex/ChatGPT, con la dirección del repositorio si es un proyecto nuevo). La habilidad detecta si se trata de un proyecto nuevo, uno existente que todavía no usa el flujo, uno recién clonado en otro computador o uno ya conectado cuyas plantillas conviene poner al día, revisa los requisitos del computador sin instalar nada y guía el proceso según el tipo de proyecto elegido, con su conector si es de una tecnología que lo tiene. Si es la primera vez en ese computador, git pide entrar a GitHub.
-
-4. Al terminar, revisar el resumen y pedirle a la IA «Prepara los cambios» y «Sube los cambios».
+3. Al terminar, revisa el resumen y guarda los primeros cambios: si conectaste GitHub, dile a la IA «Prepara los cambios» y «Sube los cambios». Si empezaste solo en este computador, dile «Prepara los cambios» y confírmalos para crear la primera versión en el historial.
 
 Desde ahí, las sesiones se abren siempre en la carpeta del proyecto. Si «El propósito» de `Justificación.md` quedó para después, es la primera idea que conviene incluir, con `/incluir-idea`.
 

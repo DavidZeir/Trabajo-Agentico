@@ -16,6 +16,7 @@ Cuando el Director aprueba una idea, guárdala en `Ideas Aprobadas.md`. Escribe 
 - Conserva las medidas, fórmulas y condiciones que definen el resultado. Omite las mediciones, los cálculos y las pruebas que solo sirvieron para elegirlo.
 - Omite lo que ya dicen las bases, los recordatorios de lo que sigue igual y las observaciones que no cambian el resultado.
 - Si el Director dio una razón para elegir esa solución, recógela en una frase.
+- Si hace falta una aclaración temporal para realizar la idea que no debe quedar en el documento definitivo (por ejemplo, comentarios sobre el estado anterior o instrucciones de migración), escríbela al final en un bloque de cita con `> **Solo para realizar esta idea:** ...`.
 
 En la entrada de `Ideas Aprobadas.md`, anota también por qué puede esperar y en qué documento dueño y sección va a quedar. Incluye solo las preguntas que quedaron abiertas en la conversación. Lo aprobado forma parte del diseño y el proyecto puede funcionar mientras espera su realización.
 
@@ -33,7 +34,7 @@ Si el Director solo cambia la prioridad, mueve la entrada a la sección correspo
 
 Trasladar una idea es moverla a su documento dueño:
 
-- En el documento dueño se sustituye la referencia por la especificación de la entrada, con los ajustes que pida su lugar en el documento.
+- En el documento dueño se sustituye la referencia por la especificación de la entrada, con los ajustes que pida su lugar en el documento, y sin trasladar los bloques `> **Solo para realizar esta idea:** ...`.
 - Los demás documentos de las bases enlazan el documento dueño en vez de repetir la especificación.
 - Se retira la entrada de `Ideas Aprobadas.md`.
 - La decisión escrita cuando se aprobó la idea se conserva sin cambios en `Decisiones.md`, y no se agrega una decisión nueva por el traslado.

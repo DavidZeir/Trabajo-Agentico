@@ -39,7 +39,11 @@ En los casos 3 y 4, identifica qué conector usa el proyecto, si usa alguno (o p
 
 ### Caso 1: Proyecto nuevo
 
-1. Antes de copiar archivos, define el repositorio git con el Director: si dio la URL de un repositorio vacío (o quiere conectarlo a GitHub desde ya), comprueba que sea privado (o pregúntaselo si no se puede consultar, porque `Bases/` entra a git) y clónalo directamente en la carpeta actual, sin crear otra carpeta adentro. Si elige empezar todavía sin repositorio remoto, inicializa un repositorio local con `git init`.
+1. Antes de copiar archivos, define el repositorio git con el Director. Explica que es un repositorio en palabras simples: es la carpeta donde se guarda el proyecto junto con el historial de todos sus cambios, y puede quedarse solo en este computador o conectarse a GitHub para tener respaldo en la nube y trabajar desde otros equipos. Ofrécele las dos opciones:
+   - **Solo en este computador por ahora:** Ideal si está probando o todavía no tiene cuenta ni repositorio en GitHub. Inicializa la carpeta con `git init`.
+   - **Conectado a GitHub desde ya:** Si ya tiene un repositorio privado y vacío en GitHub y tiene su dirección o si quiere crearlo, guía al Director para hacerlo. Cuando recibas la dirección del repositorio, comprueba que sea privado (o pregúntaselo si no se puede consultar) y clónalo directamente en la carpeta actual, sin crear otra carpeta adentro. Si el repositorio no es privado, confirma claramente y contundentemente con el Director si eso es lo que realmente quiere y las implicaciones de un repositorio público, considerando que las `Bases/` con todas las decisiones del proyecto entran a git.
+
+   **Inicio de sesión en GitHub:** Nunca intentes iniciar sesión en GitHub por tu cuenta (ni abriendo navegador ni con automatización de pantalla). Si `git` pide iniciar sesión o falla por falta de autenticación en este computador, detente y muéstrale al Director cómo iniciar sesión él mismo en PowerShell o Terminal (en Windows con `git credential-manager github login`, eligiendo el navegador y autorizando en GitHub, o autenticando git en su sistema) y que te avise al terminar para continuar.
 2. Copia desde `../../Plantillas/`:
    - `Bases/` y `Archivos/`, con esos nombres.
    - `Agents Proyecto.md` como `AGENTS.md`.
@@ -48,22 +52,26 @@ En los casos 3 y 4, identifica qué conector usa el proyecto, si usa alguno (o p
    - `Plantilla .claude/` como `.claude/`.
 3. Pon el nombre del proyecto (el nombre de la carpeta actual) en el título de `Bases/Índice.md`.
 4. Pregúntale al Director por el propósito del proyecto y escríbelo en «El propósito» de `Bases/Justificación.md`, siguiendo `../../Comunes/Llenar las Plantillas.md`. Si todavía no lo tiene claro, déjalo para después.
-5. Pregúntale con qué nombre y correo se firman las confirmaciones de este proyecto, y configúralos solo en este repositorio (`git config user.name` y `git config user.email`).
+5. Configura `git config user.name` y `git config user.email` solo si faltan (conservando el campo que ya exista):
+   - Si ambos ya están configurados en git, úsalos sin preguntar.
+   - Si falta alguno y conectó GitHub, obtén el usuario con `git credential-manager github list` (si hay varias cuentas pregúntale cuál usar, y si no hay ninguna o falta el gestor pídele su usuario de GitHub), consulta `https://api.github.com/users/<usuario>` (público) para leer su `id` y su `name` (o el propio `<usuario>` si no tiene `name`), y configura lo que falte en este repositorio: `git config user.name "<nombre>"` y `git config user.email "<id>+<usuario>@users.noreply.github.com"`.
+   - Si falta alguno y empezó sin GitHub, pídele en lenguaje sencillo un nombre (o nombre de usuario) para anotar quién guarda cada cambio en el proyecto, y configura lo que falte en este repositorio (`git config user.name` con ese nombre y/o `git config user.email` con `local+<nombre-sin-espacios-en-minúsculas>@users.noreply.github.com`).
 6. Si existe `~/.trabajo-agentico/`, anota el nombre de esta carpeta en `~/.trabajo-agentico/Proyectos.md` (créalo si no existe).
 
 ### Caso 2: Proyecto existente sin el flujo completo
 
-1. **Repositorio git y privacidad:** Si la carpeta todavía no es un repositorio git, pregúntale al Director si quiere inicializarlo con `git init` (y conectar un remoto privado si lo tiene) antes de configurar la firma local. Si ya tiene un remoto, comprueba que sea privado (o pregúntaselo al Director si no se puede consultar) antes de incorporar `Bases/`, porque las bases entran a git y nunca deben publicarse en un repositorio público.
+1. **Repositorio git y privacidad:** Si la carpeta todavía no es un repositorio git, sigue la explicación simple de repositorio, las opciones y las reglas de privacidad e inicio de sesión del paso 1 del Caso 1 antes de configurar la firma local; como la carpeta ya tiene archivos, en lugar de `git clone`, inicialízala con `git init` y, si conecta a un remoto de GitHub, enlázalo con `git remote add origin <dirección>`. Si ya tiene un remoto, comprueba que sea privado (o pregúntaselo al Director si no se puede consultar), y si es público aplica la misma confirmación clara y contundente del paso 1 del Caso 1 antes de incorporar `Bases/` a git.
 2. **`Bases/` y `Archivos/`:** Si alguna de las dos carpetas no existe, cópiala desde `../../Plantillas/`. Si ya existe, compárala con su plantilla y copia únicamente los documentos de plantilla que falten (como `Bases/Índice.md`), conservando intactos los archivos que el Director ya llenó. Si creaste `Bases/Índice.md`, pon el nombre del proyecto en su título.
 3. **`AGENTS.md` y `CLAUDE.md`:** Comprueba por separado si ya existe cada pieza antes de agregarla. Si no existe `AGENTS.md`, copia `../../Plantillas/Agents Proyecto.md`. Si ya existe y todavía no tiene la sección `## Trabajo Agéntico`, agrégala al principio y deja el contenido previo después de la línea separadora final (si ya la tiene, no la dupliques). Si no existe `CLAUDE.md`, créalo con `@AGENTS.md`. Si ya existe y no contiene `@AGENTS.md`, agrega esa línea al principio.
 4. **`.gitignore`, `.ignore`, `.gitattributes`, `.editorconfig` y `.claude/settings.json`:** Si alguno no existe, cópialo desde su plantilla con su nombre real. Si ya existe, agrega únicamente los bloques o reglas que falten, conservando intactos los bloques de `Plantilla .gitignore` (porque `Programas/Compartir/Copiar.mjs` los busca por su texto). Si el proyecto ya tenía archivos de texto en CRLF, pásalos a LF (y anota en el resumen final cuántos se normalizaron).
-5. Pregunta por el propósito para `Bases/Justificación.md` (si sigue vacío y quiere llenarlo ahora) y, si hay repositorio git y aún no están configurados, por nombre y correo locales de git.
+5. Pregunta por el propósito para `Bases/Justificación.md` (si sigue vacío y quiere llenarlo ahora) y, si hay repositorio git, aplica el paso 5 del Caso 1.
 6. Si existe `~/.trabajo-agentico/`, anota el proyecto en `~/.trabajo-agentico/Proyectos.md`.
 
 ### Caso 3: Proyecto recién clonado en otro computador
 
 1. Si existe `~/.trabajo-agentico/`, anota el proyecto en `~/.trabajo-agentico/Proyectos.md` si todavía no está.
 2. Lee `Fuera de Git.md` si existe en la raíz del proyecto, e indícale al Director qué archivos debe copiar desde el otro computador y qué enlaces de `Archivos/` faltan por crear (como dice «Las carpetas compartidas de Archivos», en `../../Configuración.md`).
+3. Si en este computador todavía faltan `user.name` o `user.email` en git para este repositorio, aplica la misma regla del paso 5 del Caso 1.
 
 ### Caso 4: Proyecto ya conectado (poner al día)
 

@@ -6,12 +6,12 @@ Cómo se escriben, se numeran, se corrigen y se cambian las decisiones de las ba
 
 Registra en `Decisiones.md` solo lo que cambia las bases de un proyecto, ya sea en un documento dueño o en `Ideas Descartadas.md`. Las erratas y los retoques de redacción se corrigen sin registrar una decisión.
 
-Escribe cada entrada en una sola línea. Empieza con un titular que exprese lo decidido en presente y como regla. Omite el trámite de aprobación, la prioridad de la idea y el relato de cómo se llegó a decidir. Añade la razón central en pocas palabras si no es obvia y termina con la flecha `→` al documento y la sección que correspondan.
+Escribe cada entrada en una sola línea: un titular corto (una frase en presente que exprese lo decidido como regla), seguido de una única frase corta con el porqué si no es obvio, y la flecha `→` al documento y la sección que correspondan. Nunca agregues más de una frase para el porqué ni incluyas el relato de cómo se llegó a decidir.
 
 Deja los detalles de la especificación y el argumento completo del descarte en los documentos que indica `Gestión de Ideas.md`. Si falta algún detalle, complétalo en el documento que corresponda. Así el Director puede leer cada decisión de un vistazo y se mantiene breve el registro que `incluir-idea` lee entero.
 
 - **Idea aprobada o regla vigente:** Enlaza al documento dueño y su sección, incluso mientras la especificación esté en `Ideas Aprobadas.md`. Así el enlace sigue sirviendo cuando la idea se traslada. La especificación se guarda y se traslada como dice `Gestión de Ideas.md`.
-- **Idea descartada:** Enlaza a `Ideas Descartadas.md` y su sección, dejando en `Decisiones.md` solo la razón resumida en pocas palabras sin duplicar la explicación completa.
+- **Idea descartada:** Enlaza a `Ideas Descartadas.md` y su sección, con el titular de qué se descartó y una única frase corta con la razón, sin duplicar la explicación completa.
 
 ## Numerar una decisión
 
