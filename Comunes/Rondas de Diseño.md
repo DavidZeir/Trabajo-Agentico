@@ -44,6 +44,7 @@ Antes de la primera ronda, busca en las fuentes de abajo una referencia distinta
 - **[SiteInspire](https://www.siteinspire.com/) y [One Page Love](https://onepagelove.com/):** Cómo se ven los sitios de una industria, por tema, género, color y letra, para ver qué lenguaje visual habla ese público.
 - **[The Component Gallery](https://component.gallery/):** Para la voz y el tono, porque marca cuáles sistemas de diseño documentan el suyo.
 - **[Identity Designed](https://identitydesigned.com/) y [Typewolf](https://www.typewolf.com/):** Archivos de casos de identidad y de parejas de letras, que se detuvieron en 2024 y en 2025.
+- **[Parejas tipográficas de UI/UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/src/ui-ux-pro-max/data/typography.csv):** Combinaciones de Google Fonts para títulos y cuerpo de texto, por carácter.
 - **[Color Hunt](https://colorhunt.co/):** Ánimos de color, sin contexto de marca. Comprueba el contraste.
 - **[Cosmos](https://www.cosmos.so/explore):** Imágenes sueltas, sin encargo ni autor claro, para el carácter, cuando el proyecto no encaja en una industria, como lo rebelde o lo político.
 - **[3dicons](https://3dicons.co):** Íconos 3D con licencia CC0, que se pueden usar directo.

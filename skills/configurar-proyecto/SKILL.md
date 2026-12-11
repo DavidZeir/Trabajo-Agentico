@@ -84,3 +84,4 @@ En los casos 3 y 4, identifica qué conector usa el proyecto, si usa alguno (o p
 1. Si el proyecto tiene `Bases`, comprueba sus citas como dice «Comprobar las citas», en `../../Comunes/Gestión de Bases.md`.
 2. Resume en pocas líneas qué caso se detectó, qué se creó o actualizó y qué requisitos o pasos manuales quedaron pendientes (si hubo).
 3. Si en los casos 1 o 2 el Director eligió **Proyecto general**, pregúntale si quiere crear ya un subproyecto, como un sitio web o una aplicación, porque casi todos terminan teniendo al menos un sitio web. Dile que también lo puede dejar para después, cuando el proyecto lo necesite. Si dice que sí, sigue enseguida con `../configurar-subproyecto/SKILL.md`: su respuesta vale como si la hubiera invocado.
+4. Termina recordándole en una línea que, cuando no sepa qué hacer o qué habilidad usar, puede usar la habilidad `ayuda`.
