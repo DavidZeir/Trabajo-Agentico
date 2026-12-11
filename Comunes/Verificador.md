@@ -32,6 +32,8 @@ Siempre se corre en uno de sus dos modos, para no esperar las pruebas lentas cad
 - **El Verificador ligero, `npm run verificador ligero`:** Corre todo, menos la revisión de los tipos de las pruebas, las pruebas pesadas, las de interfaz y las de errores ya arreglados.
 - **El Verificador completo, `npm run verificador completo`:** Corre todo, también la revisión de los tipos de las pruebas, las pesadas, las de interfaz y las de errores. Las habilidades dicen en qué momentos se corre.
 
+**Codex en Windows.** Si Playwright termina las pruebas pero se queda colgado al cerrar el servidor local y confirmas que el entorno restringido bloquea `taskkill`, repite solo la ejecución de las pruebas de interfaz fuera de ese entorno con el permiso correspondiente.
+
 Las pruebas se organizan dentro de `pruebas/` en carpetas por clase (`ligeras/`, `pesadas/` e `interfaz/`, con `aceptacion/` dentro de cada una) y las de errores ya arreglados llevan el prefijo «Error arreglado:» en el nombre, según los criterios de `../skills/limpiar-pruebas/SKILL.md`. Los archivos que no son pruebas y sirven a más de una carpeta, como `tsconfig.json`, van en la raíz de `pruebas/`.
 
 El modo `ligero` filtra por exclusión (excluye las carpetas `pesadas/` e `interfaz/` y las pruebas cuyo nombre empiece con «Error arreglado:»), sin una lista manual que mantener: así, cualquier prueba fuera de las carpetas excluidas igual se corre, y una de error arreglado puede vivir en cualquiera de las tres carpetas porque la carpeta indica el costo o el entorno de ejecución y la marca indica para qué existe la prueba.

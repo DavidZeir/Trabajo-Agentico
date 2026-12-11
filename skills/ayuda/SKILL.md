@@ -32,10 +32,21 @@ Muestra al Director una guía rápida de los comandos disponibles, sin muros de 
      - `/limpiar-pruebas`: Limpia o reorganiza pruebas acumuladas.
      - `/explorar-marca`, `/explorar-logo`, `/explorar-diseno-web`: Exploran opciones visuales de marca, logotipo o diseño web.
 
-2. **Sugiere el siguiente paso según el proyecto actual:**
+2. **Incluye este glosario breve**, con una frase por término.
+
+   - **Director:** Tú. Quien define qué se quiere lograr, toma las decisiones y aprueba el trabajo.
+   - **Bases:** Documentos que dicen qué es el proyecto, qué se decidió y qué se va a hacer.
+   - **Habilidad:** Instrucciones que sigue la IA para hacer una tarea con el método, como convertir una idea aprobada en un paso con `/crear-paso`.
+   - **Paso:** Tanda grande de trabajo planeada, con un resultado claro y criterios para comprobarlo.
+   - **Cambio:** Trabajo mediano que necesita pruebas, como corregir una fórmula.
+   - **Ajuste:** Trabajo pequeño que se comprueba con solo mirarlo, como corregir una errata.
+   - **Criterios de aceptación:** Condiciones que deben cumplirse para dar un paso por terminado.
+   - **Verificador:** Programa que comprueba automáticamente si el trabajo cumple las reglas del proyecto y pasa sus pruebas, e indica qué falló.
+
+3. **Sugiere el siguiente paso según el proyecto actual:**
    - Si estás en una carpeta sin `Bases/`, dile que puede empezar con `/configurar-proyecto`.
    - Si hay `Bases/Pasos Pendientes.md` con un paso pendiente, menciónalo y sugiere `/realizar-paso`.
    - Si no hay pasos pendientes pero sí ideas en `Bases/Ideas Aprobadas.md` o `Bases/Ideas Propuestas.md`, sugiere `/crear-paso` o `/incluir-idea`.
 
-3. **Cierra invitando a preguntar:**
+4. **Cierra invitando a preguntar:**
    - Termina con algo como: «Pregúntame sobre cualquiera de estos comandos si quieres saber más o ver un ejemplo».
