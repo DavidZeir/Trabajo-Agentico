@@ -2,6 +2,8 @@
 
 El futuro del trabajo es un método que cualquier persona puede instalar, ejecutar y mejorar.
 
+En Trabajo Agéntico, eres el **Director** de tus agentes cuando defines qué quieres lograr, decides qué delegarles y revisas el resultado.
+
 Hoy, por cada tarea hay una empresa nueva que promete hacerla con IA: una para atender a los clientes, otra para la contabilidad, otra para la publicidad, otra para las ventas, otra para el código. Cada una con su cuota, sus servidores, sus límites y su manera de hacer las cosas. Al final, un negocio paga una docena de suscripciones que no se hablan entre sí, tiene sus datos repartidos en una docena de lugares, y una docena de empresas deciden cómo trabaja algo que no es de ellas.
 
 Y hay algo más caro que la cuota: el saber de cada negocio, lo que lo hace distinto, queda dentro del producto de otro. Si esa empresa sube el precio, cambia el producto o cierra, ese saber se va con ella. Ya pasó con el ERP y con el CRM: el negocio terminaba trabajando a la medida del programa, y salirse costaba tanto que nadie se salía.
@@ -14,7 +16,7 @@ Dentro de ese método, la IA deja de ser un chat al que se le pregunta algo y se
 
 Trabajo Agéntico no es una colección de habilidades ni de instrucciones sueltas, sino un método completo con comprobaciones objetivas y control del Director:
 
-- **Unas bases:** Los documentos de cada proyecto, con lo que el proyecto ya es y lo que se va a hacer, y por qué. Son su fuente de verdad, y nada entra a ellas sin la aprobación del Director.
+- **Unas bases:** Los documentos de cada proyecto, con lo que el proyecto ya es y lo que se va a hacer, y por qué. Junto con el trabajo, son la fuente de verdad del proyecto. Nada entra en las bases sin la aprobación del Director.
 - **Un plan por pasos:** Cada paso tiene sus criterios para darlo por terminado.
 - **Agentes que hacen el trabajo:** Planean, ejecutan y corrigen cada paso.
 - **Programas propios:** Hacen sin IA lo que no necesita criterio, siempre igual y sin gastar IA: comprobar que el trabajo cumple, como que pasen las pruebas del código, hacer cálculos, ordenar datos o procesar archivos. Los agentes los corren cuando los necesitan, y la IA queda para lo que de verdad pide criterio.
@@ -66,7 +68,7 @@ Por eso nació en el software, donde ya está probado en proyectos reales. Lo ap
 
 Trabajo Agéntico se organiza en tres piezas:
 
-- **Documentos:** Archivos `.md` con las reglas, las explicaciones de los procesos y las bases de cada proyecto, que son su fuente de verdad. Cada idea entra a las bases con la aprobación del Director (`Procesos/Incluir Idea.md`), `Pasos Pendientes.md` indica qué sigue y `Pasos Terminados.md` conserva los pasos finalizados con sus criterios de aceptación.
+- **Documentos:** Archivos `.md` con las reglas, las explicaciones de los procesos y las bases de cada proyecto. Cada idea entra a las bases con la aprobación del Director (`Procesos/Incluir Idea.md`), `Pasos Pendientes.md` indica qué sigue y `Pasos Terminados.md` conserva los pasos finalizados con sus criterios de aceptación.
 - **Habilidades:** Programas escritos en español que ejecuta la IA, como `/incluir-idea`. Están en `skills/`.
 - **Programas:** Código que hace sin IA lo que no necesita criterio, como el Verificador, que comprueba el trabajo de cada proyecto. Los que sirven a todos los proyectos van en `Programas/`. En cualquier área sirven igual los scripts propios, las bibliotecas o los servidores MCP que hagan lo que haría un programa pequeño, y un proceso puede empezar como un programa, por ejemplo en TypeScript o JavaScript, que le da el esqueleto y llama a la IA solo en las partes que necesitan criterio.
 
@@ -119,7 +121,7 @@ Cada lugar lo tiene a la vista alguien distinto:
 Trabajo Agéntico está pensado para crecer sobre el mismo principio (saber escrito en archivos propios, comprobaciones sin IA y revisión independiente), resolviendo de forma gradual sus límites actuales:
 
 - **Más áreas fuera del software (en progreso):** El flujo completo está maduro en software y ya cuenta con habilidades de exploración de marca, logo y diseño web en rondas. El siguiente paso es llevar el mismo esquema de bases, verificador determinista y revisor independiente a analítica con métricas certificadas, piezas gráficas y programas operativos del negocio.
-- **Colaboración en equipo y tiempo real (sin soltar git):** Desde control de permisos por carpetas y propuestas en GitHub para equipos pequeños, hasta un servicio ligero, abierto y autoalojable de coordinación en vivo (empezando sobre Cloudflare con Durable Objects y abriendo después opciones de despliegue en otra infraestructura) para empresas con áreas no técnicas, manteniendo siempre git como respaldo y fuente de verdad.
+- **Colaboración en equipo y tiempo real (sin soltar git):** Desde control de permisos por carpetas y propuestas en GitHub para equipos pequeños, hasta un servicio ligero, abierto y autoalojable de coordinación en vivo (empezando sobre Cloudflare con Durable Objects y abriendo después opciones de despliegue en otra infraestructura) para empresas con áreas no técnicas, conservando en git el historial de cambios de las bases y del trabajo.
 - **Poda continua basada en evidencia:** Auditar periódicamente `Métricas.csv` y las revisiones guardadas para simplificar o desactivar puertas de revisión que dejen de rendir a medida que los modelos mejoran, evitando quedar atrapados en ceremonia innecesaria.
 
 ## Licencia

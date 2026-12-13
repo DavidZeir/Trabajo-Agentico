@@ -59,5 +59,6 @@ Lo que el Director ya no quiere no vuelve a su lista: una idea se descarta como 
 
 ## 6. Cerrar
 
-1. Comprueba las citas de las bases, como dice «Comprobar las citas», en `../../Comunes/Gestión de Bases.md`.
-2. Resume en pocas líneas qué pasos quedaron en la cola, en qué orden, qué ideas y tareas junta cada uno y en qué archivos.
+1. Compara cada idea aprobada original con lo que quedó escrito en su documento dueño y en los pasos pendientes. Comprueba que se conserve todo lo aprobado, que los criterios de aceptación cubran lo que corresponde a cada paso y que lo que todavía no tiene turno siga en `Ideas Aprobadas.md`. Corrige cualquier pérdida de información.
+2. Comprueba las citas de las bases, como dice «Comprobar las citas», en `../../Comunes/Gestión de Bases.md`.
+3. Resume en pocas líneas qué pasos quedaron en la cola, en qué orden, qué ideas y tareas junta cada uno y en qué archivos.
