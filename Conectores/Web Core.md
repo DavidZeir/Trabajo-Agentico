@@ -4,14 +4,16 @@ Lo que hace falta saber en los proyectos web hechos desde Web Core, la plantilla
 
 ## Cómo se empieza un proyecto
 
-- **Con el generador de Core:** El proyecto se crea con `Programas/crear-proyecto.mts` de Web Core Público, el clon de `github.com/DavidZeir/Web-Core`, que tiene lo que se copió desde Web Core con `Programas/Compartir/Copiar.mjs`. En la copia privada de Web Core, la que tiene sus bases, el generador se detiene sin crear nada. Si en el computador no hay un clon de Web Core Público, se clona antes, en cualquier carpeta. El comentario del principio de ese archivo dice cómo se corre y qué valores pide. Los que no sepas, pregúntaselos al Director.
-- **Antes de clonar:** El generador solo escribe en una carpeta vacía, así que se corre antes de clonar el repositorio. Como después ya no se puede clonar en ella, se conecta con el repositorio vacío de GitHub con `git init` y `git remote add origin [dirección del repositorio]`.
-- **Lo que sigue:** Al final, el generador dice lo que falta hacer a mano. El resto de la configuración se hace siguiendo el Caso 2 («Proyecto existente sin el flujo completo») de `../skills/configurar-proyecto/SKILL.md`, porque la copia de Web Core ya trae su `AGENTS.md`, su `CLAUDE.md` y su `.gitignore`.
-- **La marca:** Como Web Core no conoce las bases, al copiarlas se declara su documento de diseño en `Programas/reglas-diseno-proyecto.mts`, con `export const DocumentoDeDiseño = "Bases/Diseño.md";`. Desde ahí, la regla de diseño compara sola apenas ese documento tenga valores. Sus nombres son los mismos de `static/css/global.css`, uno a uno. La plantilla de ese documento trae como predeterminados los mismos valores de `static/css/global.css`, así que si cambia uno, cambia el otro.
+La web es un subproyecto, incluso si es lo único que se va a construir. Usa `Web/` para el sitio y `Bases/Web/` para sus documentos, salvo que el Director indique otra ruta. El repositorio de git y las bases del proyecto quedan en la raíz.
+
+- **Desde `/configurar-proyecto`:** Si el Director eligió Web Core, configura la raíz como proyecto general. Al cierre, pasa directamente a `../skills/configurar-subproyecto/SKILL.md` con la ruta y la tecnología ya elegidas.
+- **Desde `/configurar-subproyecto`:** Si el sitio ya existe, conserva sus archivos y servicios. Para un sitio nuevo, sigue `Crear un sitio.md` de [Web Core Público](https://github.com/DavidZeir/Web-Core). Si falta el clon, créalo fuera del destino. Pasa a `Programas/crear-proyecto.mts` la ruta absoluta de la carpeta del sitio dentro del proyecto actual. Solo esa carpeta debe estar vacía. El generador deja allí `AGENTS.md`, `CLAUDE.md` y `.gitignore`.
+- **Los comandos:** Ejecuta los del sitio desde la carpeta de la web y los del worker desde la suya.
+- **La marca:** En `Web/Programas/reglas-diseno-proyecto.mts` declara `export const DocumentoDeDiseño = "../Bases/Diseño.md";`. La ruta se calcula desde la carpeta del sitio. La regla compara los valores de las tablas con las variables del mismo nombre en `static/css/global.css` a medida que se llenan.
 
 ## En cada computador
 
-- **La sesión de Cloudflare:** Se inicia una vez por computador con `npx wrangler login`, desde la carpeta del worker de cualquiera de esos proyectos. Sin ella falla lo que usa los recursos remotos, como la IA de Cloudflare, que nunca corre en local.
+- **La sesión de Cloudflare:** Compruébala con `cf auth whoami`. Si falta, inicia sesión con `cf auth login`. Desde la carpeta del worker, después de instalar las dependencias, usa `npx cf` para ejecutar la versión del proyecto.
 - **Los navegadores de Playwright:** Los baja el Director desde un PowerShell sin administrador, con `cd [carpeta del worker]` y después `npx playwright install chromium firefox webkit`. Se vuelven a bajar cuando cambia la versión de Playwright.
 
 ## Lo que el proyecto ya trae

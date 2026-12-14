@@ -34,9 +34,10 @@ Cada subproyecto tiene una letra, en el orden en que se crean: A para el primero
 ### Casos 1 y 2: Crear la carpeta, ordenar lo que ya había y conectar
 
 1. **Preguntar lo que falte (una cosa a la vez):**
-   - **La ruta:** Dentro de `Bases`, como `MarcaY/ProductoZ`. Si el subproyecto ya tiene una subcarpeta, la ruta es la suya.
+   - **La tecnología, si es de código:** Si el Director aún no la eligió, muéstrale las opciones que correspondan de `../../Conectores/Índice.md`. Si la tecnología tiene conector, léelo antes de definir la ruta.
+   - **La ruta:** Dentro de `Bases`, como `MarcaY/ProductoZ`. Conserva la ruta del subproyecto si ya existe. Para uno nuevo, usa la que indicó el Director o la que propone el conector. Pregunta solo si falta.
    - **La justificación:** Las partes de su `Justificación.md`, en el punto siguiente.
-   - **Una carpeta en la raíz:** Si el subproyecto la necesita para su trabajo, como unos diseños en HTML o su código. Si no es de código, no se anota en la sección «Subproyectos» del `AGENTS.md` del proyecto, que es solo para los de código, ni mueve nada de ella. Si es de código, su `AGENTS.md` y su Verificador se hacen como en un proyecto nuevo: el `AGENTS.md`, como dice esa misma sección, y el Verificador, en su primer paso con código, como dice `../../Comunes/Verificador.md`.
+   - **Una carpeta en la raíz:** Si el subproyecto la necesita para su trabajo, como unos diseños en HTML o su código. Si no es de código, no se anota en la sección «Subproyectos» del `AGENTS.md` del proyecto ni se mueve nada de ella.
 2. **Crear la carpeta `Bases/[ruta]/` con tres documentos:**
    - **`Índice.md`:** Su índice. Dice qué es el subproyecto y cuál es su letra, con la que se numeran sus decisiones y sus pasos, enlaza el Glosario y tiene su tabla «Por tema», como la del `Índice.md` del proyecto.
    - **`Justificación.md`:** Con estas secciones:
@@ -58,7 +59,9 @@ Cada subproyecto tiene una letra, en el orden en que se crean: A para el primero
 
    Esto vale también para los que se crean después, la primera vez que hacen falta.
 
-   Si el Director quiere una carpeta en la raíz, créala con la misma ruta de su carpeta en las bases, como `MarcaY/ProductoZ/`.
+   Si el subproyecto necesita una carpeta en la raíz, créala con la misma ruta de su carpeta en las bases, como `MarcaY/ProductoZ/`.
+
+   Si es de código, sigue primero las instrucciones de inicio de su conector, si lo tiene. Después, sigue la sección «Subproyectos» del `AGENTS.md` del proyecto. Si el conector ya dejó un `AGENTS.md` en el subproyecto, conserva sus instrucciones al completarlo. En el primer paso con código, completa lo que falte del Verificador, como dice `../../Comunes/Verificador.md`.
 3. **Ordenar lo que ya había (solo en el Caso 2):** Si las bases ya tenían cosas del subproyecto, sueltas en otros documentos o en una subcarpeta que no tiene la forma de un subproyecto, repártelas en los documentos de su carpeta sin perder nada, y quítalas de donde estaban:
    - **Lo que hoy vale:** A un documento dueño del subproyecto, escrito en presente.
    - **Las decisiones:** Las que ya tienen número en unas `Decisiones.md` se quedan ahí, con su número, porque son historia y otros documentos las pueden citar. Solo se actualiza a dónde apuntan, si su documento dueño pasa a la carpeta del subproyecto. Si arriba hay otro documento con el mismo nombre, como `Justificación.md`, la flecha lleva un enlace relativo con la sección, como `→ [Justificación](MarcaY/ProductoZ/Justificaci%C3%B3n.md#el-propósito)`, porque el nombre solo llevaría al de arriba. Las que estaban sueltas en otros documentos, sin número, pasan a sus `Decisiones.md`, con los números de su letra, cada una apuntando a la sección de su documento dueño.
