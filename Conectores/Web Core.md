@@ -6,15 +6,13 @@ Lo que hace falta saber en los proyectos web hechos desde Web Core, la plantilla
 
 La web es un subproyecto, incluso si es lo único que se va a construir. Usa `Web/` para el sitio y `Bases/Web/` para sus documentos, salvo que el Director indique otra ruta. El repositorio de git y las bases del proyecto quedan en la raíz.
 
-- **Desde `/configurar-proyecto`:** Si el Director eligió Web Core, configura la raíz como proyecto general. Al cierre, pasa directamente a `../skills/configurar-subproyecto/SKILL.md` con la ruta y la tecnología ya elegidas.
-- **Desde `/configurar-subproyecto`:** Si el sitio ya existe, conserva sus archivos y servicios. Para un sitio nuevo, sigue `Crear un sitio.md` de [Web Core Público](https://github.com/DavidZeir/Web-Core). Si falta el clon, créalo fuera del destino. Pasa a `Programas/crear-proyecto.mts` la ruta absoluta de la carpeta del sitio dentro del proyecto actual. Solo esa carpeta debe estar vacía. El generador deja allí `AGENTS.md`, `CLAUDE.md` y `.gitignore`.
-- **Los comandos:** Ejecuta los del sitio desde la carpeta de la web y los del worker desde la suya.
+- **Desde `/configurar-proyecto`:** Si el Director eligió Web Core en el caso 1 o 2, configura la raíz como proyecto general. Al cierre, pasa directamente a `../skills/configurar-subproyecto/SKILL.md` con la ruta y la tecnología ya elegidas.
+- **Desde `/configurar-subproyecto`:** Para un sitio nuevo, sigue la [guía de Web Core](https://raw.githubusercontent.com/DavidZeir/Web-Core/main/Crear%20un%20sitio.md) en la carpeta elegida. Aplica las personalizaciones después de la confirmación inicial de Web Core y déjalas sin preparar junto con tus cambios en las bases. Si el sitio ya existe, conserva sus archivos y servicios.
 - **La marca:** En `Web/Programas/reglas-diseno-proyecto.mts` declara `export const DocumentoDeDiseño = "../Bases/Diseño.md";`. La ruta se calcula desde la carpeta del sitio. La regla compara los valores de las tablas con las variables del mismo nombre en `static/css/global.css` a medida que se llenan.
 
 ## En cada computador
 
-- **La sesión de Cloudflare:** Compruébala con `cf auth whoami`. Si falta, inicia sesión con `cf auth login`. Desde la carpeta del worker, después de instalar las dependencias, usa `npx cf` para ejecutar la versión del proyecto.
-- **Los navegadores de Playwright:** Los baja el Director desde un PowerShell sin administrador, con `cd [carpeta del worker]` y después `npx playwright install chromium firefox webkit`. Se vuelven a bajar cuando cambia la versión de Playwright.
+Al configurar un proyecto recién clonado con `/configurar-proyecto`, sigue «Preparar un sitio existente en otro computador» de `Crear un sitio.md` en la carpeta del sitio.
 
 ## Lo que el proyecto ya trae
 
@@ -45,7 +43,7 @@ La web es un subproyecto, incluso si es lo único que se va a construir. Usa `We
 
 ## Las reglas de estilo
 
-Si el Director tiene reglas de estilo del linter en `~/.trabajo-agentico/reglas-estilo.mts`, se copian en `Programas/reglas-estilo.mts` del proyecto (como dice `../Comunes/Verificador.md`) y entran al repositorio como parte de las reglas del proyecto. Al publicar una copia para terceros con `Copiar.mjs`, ese archivo se incluye por defecto junto con el resto del código en git, así que si no se quiere publicar, se excluye en la copia pública.
+Al crear un sitio, si existe `~/.trabajo-agentico/reglas-estilo.mts`, cópialo sin preguntar a `Programas/reglas-estilo.mts` del sitio. `Copiar.mjs` lo incluye en la copia pública salvo que se excluya.
 
 ## Pruebas enfocadas
 

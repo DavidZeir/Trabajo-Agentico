@@ -90,7 +90,7 @@ Pensado para quien trabaja todo su computador con Trabajo Agéntico, desarrolla 
 
 2. Abre Codex/ChatGPT, Antigravity/Gemini o Claude en esa carpeta e invoca `/configurar-proyecto` (o elige `configurar-proyecto` desde `/skills` en Codex/ChatGPT). La habilidad te guía paso a paso para elegir si empiezas solo en este computador o conectado a un repositorio privado de GitHub (y cómo crearlo o iniciar sesión), copia las plantillas del método y configura el conector si el proyecto usa una tecnología con conector propio. Si ya creaste un repositorio privado y vacío en GitHub (sin README, `.gitignore` ni licencia, porque las bases entran a git), puedes pegarle su dirección desde el principio.
 
-3. Al terminar, revisa el resumen y guarda los primeros cambios: si conectaste GitHub, dile a la IA «Prepara los cambios» y «Sube los cambios». Si empezaste solo en este computador, dile «Prepara los cambios» y confírmalos para crear la primera versión en el historial.
+3. En un proyecto nuevo, la instalación inicial ya queda confirmada en tu computador. Revisa el resumen y, si quedan cambios por guardar, dile a la IA «Prepara los cambios». Si conectaste GitHub, dile «Sube los cambios» cuando quieras subirlos. Si trabajas solo en tu computador, confirma los cambios que preparaste.
 
 Desde ahí, las sesiones se abren siempre en la carpeta del proyecto. Si «El propósito» de `Justificación.md` quedó para después, es la primera idea que conviene incluir, con `/incluir-idea`.
 

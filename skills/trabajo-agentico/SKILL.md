@@ -68,10 +68,19 @@ Una autorización que te haya dado antes no vale para cambios nuevos.
 
 En el flujo de Trabajo Agéntico, los agentes tienen estos permisos de git, sin preguntarme:
 
+- **`/configurar-proyecto`:** Solo en un proyecto nuevo, el agente prepara y confirma localmente la instalación inicial de Trabajo Agéntico antes de escribir el propósito del proyecto.
+- **`/configurar-subproyecto`:** Al crear un sitio nuevo con Web Core, incluso en un proyecto existente, el agente prepara y confirma localmente solo los archivos que genera Web Core.
 - **`/realizar-paso`:** Los agentes crean y borran sus ramas y sus copias de trabajo, confirman en ellas y las fusionan en la rama de integración. Al terminar el paso, el Líder trae sus cambios a la rama principal, sin prepararlos ni confirmarlos, para que yo los revise.
 - **`/realizar-cambio`:** La misma sesión hace de Líder y de Implementador, y trabaja directo en la rama principal, sin rama ni copia de trabajo. Nunca prepara ni confirma nada: lo que yo ya preparé se queda como está, y sus cambios quedan sin preparar.
 
-En los dos, nada se confirma en la rama principal ni se sube sin mis frases.
+Salvo esas dos instalaciones iniciales, nada se confirma en la rama principal sin mis frases. Nunca se sube sin que yo lo pida.
+
+Al terminar una tarea, comprueba el total de líneas agregadas y eliminadas solo si por lo que ya viste parece que se acerca al límite correspondiente o lo supera.
+
+- Si los cambios sin preparar suman 500 líneas o más según `git diff --shortstat`, sugiéreme revisarlos y prepararlos.
+- Si los cambios preparados suman 1.000 líneas o más según `git diff --cached --shortstat`, sugiéreme subirlos si hay un remoto o confirmarlos si el proyecto es solo local.
+
+Haz la sugerencia en una línea, sin interrumpir el trabajo ni insistir si decido continuar.
 
 No agregues ninguna atribución a Claude ni a Codex: ni la línea 'Co-Authored-By' al final de los mensajes de las confirmaciones, ni el 'Generated with Claude Code' en lo que se publique en GitHub.
 
